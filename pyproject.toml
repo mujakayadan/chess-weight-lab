@@ -14,6 +14,14 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
+    "chess>=2.1.0",
+    "numpy>=2.6.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch==2.15.0",
+    "transformers>=5.27.1",
 ]
 
 [dependency-groups]
@@ -50,3 +58,11 @@ ignore = ["E501"]
 
 [tool.ty.environment]
 python-version = "3.14"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132", marker = "sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
