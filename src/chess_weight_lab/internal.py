@@ -11,12 +11,11 @@ import numpy as np
 import torch
 from torch import nn
 
-from .capture import ARMS, ROUNDS, SEEDS, STAGE_TWO, feedback, load_pairs, prompts, targets
+from .capture import ARMS, RANK, ROUNDS, SEEDS, STAGE_TWO, feedback, load_pairs, prompts, targets
 from .model import MODEL, REVISION, FrozenModel, fingerprint, single_token
 from .pairs import BLOCKERS, DATA, Pair
 
 BATCH = 16
-RANK = 8
 LR = 0.001
 BLOCKS = (25, 26)
 LOG = logging.getLogger(__name__)
