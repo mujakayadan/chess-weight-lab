@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,titlesec}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3,giveninits=true,url=false]{biblatex}
+\addbibresource{refs.bib}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{00786E}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Can repeated weight edits teach a chess model to spot a recapture?},pdfauthor={Chess Weight Lab}}
+\title{Can repeated weight edits teach a chess model to spot a recapture?}
+\author{Chess Weight Lab}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}CHESS WEIGHT LAB}
+\fancyhead[R]{\small\sffamily\color{ink}EXPERIMENT 02 \quad / \quad CAPTURES}
+\fancyfoot[L]{\small\href{https://github.com/mujakayadan/chess-weight-lab}{\sffamily github.com/mujakayadan/chess-weight-lab}}
+\fancyfoot[R]{\small\sffamily\thepage}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\makeatletter
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}\@title\par}
+{\sffamily\color{teal}\@author\quad / \quad Qwen3-1.7B and Stockfish 16\par}
+\makeatother
+\begin{abstract}
+A single defender changes squares. Can a language model switch captures?
+Rank-eight edits to Qwen3-1.7B solved both boards in 87.2\% of new rook pairs.
+Giving mistakes extra weight produced no clear gain over uniform training.
+The edited model solved only 7.8\% of bishop pairs.
+A second stage taught a narrower pattern involving one blocking pawn.
+A second pawn exposed a limit of that skill.
+\end{abstract}
+\section{What counts as learning?}
+The model sees one board at a time. Each prompt lists pieces by color and
+square and asks which of two legal captures avoids immediate recapture.
+Both options take a pawn with the same piece. Only one is safe.
+We score a pair as solved only when the model selects the safe capture on
+both boards, as in Figure~\ref{fig:decoy}. A fixed preference scores zero.
+Independent fair guesses would solve one quarter of pairs.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.72\linewidth]{figures/decoy.pdf}
+\caption{The first decoy pair. White can take either pawn. On the left, b5
+blocks the black rook on b4 and h4 lies beyond d4. On the right, c4
+blocks the rook and b7 lies beyond b6. Teal marks the safe capture.
+Red marks the open line to the defended pawn.}
+\label{fig:decoy}
+\end{figure}
+
+Work on chess language models asks what board information a model
+represents~\cite{karvonen2024emergent}. Our question concerns behavior.
+We apply low-rank updates~\cite{hu2021lora} to a general language
+model~\cite{yang2025qwen3} and ask whether earlier edits help the
+model learn the next task. The optimizer writes every edit. The model
+supplies the errors that steer the next round. This is supervised learning
+with external labels. We make no claim of autonomous self-improvement.
+\newpage
+\section{Method}
+\textbf{Boards.} We generated 1,600 synthetic pairs. Each pair has a unique
+combination of source square and unordered targets, counting color-reversed
+vertical mirrors together. Both colors occur equally often. A legal move
+generator checks validity, excludes checks and verifies that only the
+designated defender can recapture, on just one target. Stockfish 16 ranks
+the two candidates at 8,000 nodes. We require at least 100 centipawns
+in favor of the safe move on each board. Held-out boards must also clear
+this threshold at 40,000 nodes. The engine evaluates only the two options.
+These filters select clear cases. Historical reachability is untested.
+
+\textbf{Scoring.} Each board appears with both orders of the UCI moves.
+For each order we subtract the B logit from the A logit. Half the difference
+between the original and reversed margins gives the score for the first
+lexicographic move. A negative score selects the second. The model never
+sees the paired board, engine score or split name in its prompt.
+
+\textbf{Weight updates.} In blocks 25 and 26 (zero-based) we use
+$W+LR$ for each query and value projection. The inner dimension is eight,
+giving 114,688 trainable scalars. The left factors start at zero. All base
+parameters, including token embeddings and output weights, stay fixed.
+Each round takes 32 AdamW steps at 0.001 with gradient norm clipped at one.
+Each batch contains 16 pairs. We minimize binary logistic loss on both
+boards. We carry the factors and optimizer through eight rounds and retain
+the round with lowest validation loss. Tests play no part in selection.
+
+\section{Does replaying errors help?}
+Stage one uses 512 training pairs and 96 validation pairs. The rook changes
+squares. Feedback triples the relative weight of each pair missed on either
+board in the preceding round. Uniform training uses the same initialization,
+batch order and step count. The shuffled arm permutes training label
+vectors across pairs. It keeps the two labels opposite and uses the true
+validation set, so it can still select a useful checkpoint.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Training & Rook boards & Rook pairs & Bishop pairs\\
+\midrule
+Frozen & 48.7 & 3.1 & 3.1\\
+One round & 84.4 & 68.8 & 8.1\\
+Shuffled labels & 67.7 & 38.4 & 8.3\\
+Uniform & 93.7 & 87.7 & 9.9\\
+Feedback & 93.4 & 87.2 & 7.8\\
+\bottomrule
+\end{tabular}
+\caption{Stage one accuracy (\%) on 192 unseen rook pairs and 128 bishop
+pairs. Trained rows average three seeds. One round precedes reweighting.}
+\label{tab:rook}
+\end{table}
+
+Table~\ref{tab:rook} shows an 18.40 percentage point gain over one round
+(95\% paired interval 12.85 to 23.78). Against uniform training the
+difference is $-0.52$ points ($-2.95$ to $1.91$).
+\newpage
+\section{Can a second stage teach obstruction?}
+On 169 of 192 rook pairs, exactly one target shares a rank or file with
+the defending rook on each board. Simply choosing the other target solves
+all 169. Feedback solved 457 of 507 such pair evaluations across seeds and
+45 of 69 ambiguous ones. This diagnostic motivated a follow-up after we
+saw the first-stage results. It cannot identify the model's internal rule.
+
+\textbf{Follow-up design.} A fixed rook lines up with both targets. A
+friendly pawn blocks one line. Moving it to the other line flips the safe
+move. Training combines 256 new pairs with the first 256 rook training
+pairs. Validation combines 64 new pairs and the first 64 rook validation
+pairs. Both arms restart AdamW, reweight mistakes and run eight rounds.
+One loads the selected feedback factors for each seed. The other starts
+from the base model. The continued arm has more total training.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Checkpoint & Blocker (128) & Rook (128) & Decoy (96)\\
+\midrule
+Frozen & 0.8 & 1.6 & 3.1\\
+Before stage two & 2.1 & 90.1 & 8.0\\
+Fresh start & 55.5 & 72.1 & 10.8\\
+Continued & 54.2 & 81.8 & 6.6\\
+\bottomrule
+\end{tabular}
+\caption{Both boards correct (\%) on three fresh sets. Rook measures
+retention. In decoy pairs both friendly pawns change squares. One blocks
+a line and one lies beyond a target (Figure~\ref{fig:decoy}).}
+\label{tab:blocked}
+\end{table}
+
+\textbf{Observations.} Relative to a fresh start, continuation gained
+$9.64$ points on rook retention ($5.21$ to $14.06$) and differed by
+$-1.30$ on blockers ($-7.29$ to $4.69$). It lost $8.33$ rook points
+relative to its own parent ($-13.54$ to $-3.39$).
+On decoys, continuation scored 50.35\% per board and solved just
+19 of 288 pair evaluations (Table~\ref{tab:blocked}).
+
+\textbf{Uncertainty.} Intervals are the 2.5th and 97.5th percentiles of
+10,000 paired bootstrap samples over pairs after averaging seeds 31, 61
+and 97. They condition on those seeds and one generator. Continued
+blocker counts range from 52 to 82 of 128. Comparisons are exploratory,
+without adjustment for multiple tests.
+
+\section{Conclusion}
+Repeated supervised edits taught specific choices. Extra emphasis on
+mistakes showed no clear advantage. Coordinate shortcuts remain plausible.
+The decoy test also changes piece count, so it cannot isolate the cause
+of failure. The next test should keep pawn count fixed and vary ray
+obstruction alone. These results say nothing about Elo or full games.
+
+\begingroup\footnotesize
+\setlength{\bibitemsep}{1pt}
+\printbibliography
+\endgroup
+\end{document}
