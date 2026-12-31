@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,titlesec,tikz}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3,giveninits=true,url=false]{biblatex}
+\addbibresource{refs.bib}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{00786E}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Can a chess memory shrink to one rule?},pdfauthor={Chess Weight Lab}}
+\title{Can a chess memory shrink to one rule?}
+\author{Chess Weight Lab}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}CHESS WEIGHT LAB}
+\fancyhead[R]{\small\sffamily\color{ink}EXPERIMENT 05 \quad / \quad CONSOLIDATION}
+\fancyfoot[L]{\small\href{https://github.com/mujakayadan/chess-weight-lab}{\sffamily github.com/mujakayadan/chess-weight-lab}}
+\fancyfoot[R]{\small\sffamily\thepage}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\makeatletter
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}\@title\par}
+{\sffamily\color{teal}\@author\quad / \quad Qwen3-1.7B / Three starting checkpoints\par}
+\makeatother
+
+
+\begin{abstract}
+A rank-one update reproduced all 5,376 recorded chess decisions with
+a $76\times$ reduction in pooled factor storage. A second update used a rule
+inferred from correct choices and fixed all 1,418 seen errors. Accuracy
+on unseen pairs with an extra pawn rose from 27.86\% to 36.98\%, while
+accuracy on moving-rook pairs fell from 80.47\% to 57.29\%. Perfect
+retention on a finite memory coexisted with substantial forgetting on
+fresh examples of a familiar skill.
+\end{abstract}
+\section{The pawn beyond the target}
+White has two captures in Figure~\ref{fig:decoy}. The knight on b6 can
+take d5. White's pawn on d3 blocks the rook's reply. If the knight on
+d1 takes b2 instead, the rook can recapture through c2. A new pawn on a2
+sits beyond b2. It changes neither answer.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.79\linewidth]{figures/decoy.pdf}
+\caption{Seed 31, practice arm, fifth held-out pair, first board. The
+model switches from Nxd5 to Nxb2 after the outlined pawn appears.
+The dashed line is blocked. The red rook path is clear. This example
+was selected after scoring to illustrate a failure.}
+\label{fig:decoy}
+\end{figure}
+
+Three claims require separate tests. Can a smaller patch keep the
+answers the model has learned? Can a short symbolic program explain
+those answers? Can the compressed language model apply that program
+to unfamiliar boards without access to it?
+
+We distinguish a program fitted to behavior from the mechanism inside
+a network. Work on extracting automata from recurrent models offers
+one example of this distinction~\cite{weiss2017extracting}. Here the
+external learner receives explicit geometry. At test time Qwen sees
+only a piece list and two moves.
+\newpage
+\section{What a single weight update can store}
+We start with the three final full-memory Qwen3-1.7B checkpoints from
+Experiment 4 (seeds 31, 61 and 97). Each uses the same frozen language
+model, its own attention edits and a sum of rank-one updates in the last
+feed-forward down projection. The sum has 86, 78 or 64 terms. We replace
+that sum while leaving the attention edits in place.
+
+\textbf{The fitting task.} Each board presents two captures of enemy
+pawns. Exactly one avoids immediate recapture. We score the A minus B
+logit difference in both orders, reverse the sign of the second score
+and average. We use the first move in UCI order on ties. A pair is solved
+only when both boards are correct. The safe move switches within a pair.
+
+Our approach combines decision distillation~\cite{hinton2015distilling}
+with a low-rank update~\cite{hu2021lora}. We use hard choices and a
+linear solve. For each order $j$, let $k_j$ be the input to the down
+projection at the last token, $h_j$ the final residual and $s_j$ its
+root mean square. Let $d$ be the A minus B readout vector multiplied
+elementwise by the final normalization weights. Define
+\[
+ x=\tfrac12(k_1/s_1-k_2/s_2),\qquad
+ b=\tfrac12(h_1/s_1-h_2/s_2)^\mathsf{T}d .
+\]
+For an input $k$, add $(k^\mathsf{T}u)d/\|d\|^2$ to the projection
+output. Holding the denominators fixed gives margin $b+x^\mathsf{T}u$.
+With desired sign $y\in\{-1,1\}$ we fit corrections
+$c=y\max(0,1-yb)$. Stack $x^\mathsf{T}/\|x\|$ into $Z$ and
+$c/\|x\|$ into $a$. We solve in double precision,
+\[
+ u=Z^\mathsf{T}(ZZ^\mathsf{T}+10^{-9}I)^{-1}a.
+\]
+The final network recomputes the normalization in a real forward pass.
+All fitted arms reproduced their desired choices with the margin parameter set to one. The implementation allows retries at two and four.
+
+\textbf{Why compression is possible.} Each seed has 1,792 seen boards.
+Even with 768 extra practice boards, the number of scalar constraints is
+below the 6,144 free entries of $u$. One rank-one edit can therefore
+have ample capacity to memorize these decisions. Only two-choice prompts
+in the fixed format are covered by the retention test.
+
+\textbf{What we count.} Two float32 vectors of lengths 6,144 and 2,048
+cost 32 KiB. The three original sums used 2,752, 2,496 and 2,048 KiB.
+The pooled reduction is $76\times$. This accounting excludes the shared
+model, attention adapters, file headers, saved boards and replay logs.
+\newpage
+\section{Learning a recapture rule}
+A separate learner receives two feature vectors per board, one per
+candidate move. It uses the defending piece's square, the target and
+the board occupancy after vacating the capture origin. The nine binary
+features indicate shared rank or file, shared rank, shared file, diagonal
+alignment, distance at most two in the maximum norm, an occupied square
+strictly between, an occupied square beyond, lower target square index
+and White to move.
+
+The learner enumerates 834 conjunctions of one to three signed features.
+A true conjunction predicts that the defender can recapture. It selects
+the other move if exactly one candidate matches. Ties count as failures.
+We maximize agreement with the teacher on its verified correct answers,
+breaking ties by length and then enumeration order.
+
+\textbf{The selected rule on all three seeds.} A recapture is possible
+when the target shares a file or rank with the defender and no occupied
+square lies strictly between them. The search space supplies both
+concepts. This rule omits pins, king safety and other defenders. We
+restrict generation to legal, non-checking captures with one unique
+safe choice and a single possible recapturing piece.
+
+\section{What survived compression?}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Replacement & Lost & Gained & Correct & Target for fitting\\
+\midrule
+Leading singular term & 247 & 52 & 3,763 & Weight matrix\\
+Imitation & 0 & 0 & 3,958 & All teacher choices\\
+Rule & 0 & 1,418 & 5,376 & Rule on seen boards\\
+Practice & 0 & 1,418 & 5,376 & Rule plus extra pairs\\
+Shuffled & 0 & 1,418 & 5,376 & Extra answers shuffled\\
+\bottomrule
+\end{tabular}
+\caption{Seen-board decisions pooled across seeds. Losses and gains are
+relative to the full Experiment 4 teacher. Each seed sees 1,792 boards.
+Repeated evaluations across seeds share positions.}
+\label{tab:seen}
+\end{table}
+
+We reject any loss of a protected answer. Truncated singular value
+decomposition failed on all seeds (Table~\ref{tab:seen}). Each fitted
+candidate passed. A separate process reloaded the saved factors and
+reproduced every recorded decision for the accepted candidates.
+
+Practice adds 384 pairs with an extra pawn and rule-derived labels.
+Shuffled uses the same positions and permutes the extra labels in pairs.
+Only the extra supervision differs. Each policy operates on the
+same fresh tests. We fit all seeds before scoring any transfer set.
+
+\textbf{Two baselines.} The teacher uses the entire Experiment 4 patch.
+The checkpoint before repairs retains the Experiment 3 attention edits
+and omits the final projection patch. Both were evaluated on the same
+boards. A single RTX 5070 ran the fits and the independent replay.
+
+\textbf{Scope.} We preserve decisions on the logged examples. Neither
+scores on other prompts nor the ability to generate new counterexamples
+enter the acceptance test. The program supplies practice answers during
+fitting. At evaluation the neural policies have no program or memory
+lookup.
+\newpage
+\section{What transferred?}
+We excluded all 2,848 earlier capture geometries, treating a vertical
+mirror as a match. For 128 fresh pairs we tested the original pawn
+blocker, an added irrelevant pawn and a knight substituted for the
+blocker. Each variant preserves both solutions. Two independent sets
+of 128 pairs move the defending rook or use a bishop on diagonals.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & Pawn & Added & Joint & Knight & Rook & Bishop\\
+\midrule
+Before repairs & 30.99 & 22.66 & 17.97 & 11.98 & 84.90 & 4.95\\
+Teacher & 34.90 & 27.86 & 20.05 & 12.50 & 80.47 & 7.29\\
+Imitation & 36.72 & 27.60 & 20.31 & 14.32 & 76.56 & 9.11\\
+Rule & 41.15 & 36.98 & 23.18 & 19.53 & 57.29 & 8.85\\
+Practice & 33.59 & 28.65 & 16.67 & 16.93 & 41.93 & 11.20\\
+Shuffled & 26.04 & 15.62 & 8.07 & 14.32 & 34.64 & 10.42\\
+\midrule
+Symbolic program & 100 & 100 & 100 & 100 & 100 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Percent of pairs solved across three seeds. Joint requires
+both boards correct before and after adding the pawn. The symbolic
+program abstained on every bishop position. Abstentions earn no credit.}
+\label{tab:transfer}
+\end{table}
+
+\textbf{Transfer was selective.} In Table~\ref{tab:transfer}, the rule
+edit gained 9.11 points on the added-pawn task $[2.08,16.15]$ but only
+3.12 on the joint task $[-2.86,9.11]$. It lost 106 solved moving-rook
+pairs and gained 17, a decline of 23.18 points $[-28.39,-17.97]$.
+Practice beat shuffled labels by 13.02 points on added pawns but trailed
+the rule edit by 8.33. We averaged differences across seeds before
+resampling 128 pair indices 10,000 times. These exploratory 95\%
+percentile intervals condition on the seeds without multiplicity correction.
+
+\textbf{How much did the learner supply?} The same rule won on raw
+decisions before and after the repairs. Only two of 834 programs gave a
+unique answer on every seen board. With the teacher's choices permuted
+1,000 times per seed, the same rule still won 492, 463 and 452 times.
+No permutation matched the observed agreement. The decisions contain a
+signal, but the rule's identity alone provides weak evidence of discovery.
+
+\textbf{Conclusion.} A compact edit can preserve individual choices.
+The model still failed interventions that the symbolic program solved.
+A stronger test would train on multiple defender types, require retention
+on separate skill checks and reserve fresh geometries for final scoring.
+
+\begingroup\footnotesize\setlength{\bibitemsep}{1pt}\printbibliography\endgroup
+\end{document}
