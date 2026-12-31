@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,titlesec}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3,giveninits=true,url=false]{biblatex}
+\addbibresource{refs.bib}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{00786E}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Can a language model choose its own chess weight edits?},pdfauthor={Chess Weight Lab}}
+\title{Can a language model choose its own chess weight edits?}
+\author{Chess Weight Lab}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}CHESS WEIGHT LAB}
+\fancyhead[R]{\small\sffamily\color{ink}EXPERIMENT 01 \quad / \quad PILOT}
+\fancyfoot[L]{\small\href{https://github.com/mujakayadan/chess-weight-lab}{\sffamily github.com/mujakayadan/chess-weight-lab}}
+\fancyfoot[R]{\small\sffamily\thepage}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\makeatletter
+{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\@title\par}
+{\sffamily\color{teal}\@author\quad / \quad Qwen3-1.7B and Stockfish 16\par}
+\makeatother
+\begin{abstract}
+A language model selected 20 successive updates to the output weights of a chess move scorer. On 160 held-out positions, the recursive policy lost 233.40 capped centipawns per decision. A random selector lost 244.64. The apparent advantage depended on how we accounted for variation in menu order. A fixed letter on shuffled menus scored 226.08, and a simple capture rule scored 159.65. The strongest evidence supports retaining earlier edits over resetting every trial. Whether a language model should choose the edits remains open.
+\end{abstract}
+
+\section{What should recursion buy?}
+A model can improve after an edit for several reasons. The update might encode useful chess information, a validation set might filter out bad ideas, or the editor might genuinely choose better interventions. A comparison against the starting model mixes all three effects.
+
+\textbf{Existing evidence.} WeightCode installs computations through executable edits \cite{li2026weightcode}. WeightLoop uses measurements to update scientific predictors \cite{li2026weightloop}. Self-WSP reports repeated self-editing gains on mathematics, including cases where random search competes with the editor \cite{ling2026self}. Nananukul and Kejriwal report limited transfer from edits that improve text prediction \cite{nananukul2026evaluating}. These results motivate a comparison with matched opportunities to accept an edit.
+
+\textbf{Chess evidence.} LLM-written networks can detect elementary tactics yet struggle to complete mating plans \cite{garridomerchn2026zero}. Looped weight-space programming encodes an iterative search algorithm in a purpose-built transformer \cite{elsayed2026looped}. Here recursion occurs \emph{between} trials. Inference uses one forward pass per legal move. Work on internal board representations and supervised chess transformers motivates separate checks for board sensitivity and teacher imitation \cite{karvonen2024emergent,ruoss2024amortized}.
+
+\textbf{Gap.} Can an existing general-purpose model choose effective updates to its own move scorer when the instruction set, error labels and acceptance budget are controlled? This pilot restricts programming to eight instructions. A frozen editor selects them. It never generates executable code or modifies its own editing policy.
+
+\section{Hypotheses}
+\textbf{H1.} The editor will beat a random instruction selector under equal trial budgets.
+\par
+\textbf{H2.} Carrying accepted changes forward will beat testing the same instructions independently.
+\par
+\textbf{H3.} The editing gain will shrink if the board description is withheld. This would support a role for the explicit position beyond cues in the move notation.
+
+\newpage
+\section{Protocol}
+\textbf{Positions.} We sampled one position per trajectory, after 12 to 42 half-moves. Each ply used a uniform legal move with probability 0.32 and a 1,000-node Stockfish move otherwise. We rejected terminal positions, positions with fewer than five moves, repeated piece placements and their color-swapped vertical reflections. The generator uses seed 1823. Games can share opening prefixes. The distribution includes unrealistic blunders.
+
+Stockfish 16 evaluated all legal moves in a single MultiPV call per board with a 40,000-node budget, one thread and 16 MiB of hash. We used side-to-move scores, mapping mate to a signed 100,000 centipawn scale with a distance adjustment. For choice $a$ in position $s$, the loss is
+\[
+  L(s,a)=\min\{500,\ \max_b q(s,b)-q(s,a)\}.
+\]
+Scores are estimates at a fixed budget. Clipping limits the influence of missed mates. Each position contributes equally. A zero loss includes ties for the highest score.
+
+\textbf{Separation.} We used 160 fit boards (5,266 moves) to form edits, 64 gate boards (2,263 moves) to accept or reject them, and 160 test boards (5,514 moves) for evaluation. Test features were cached before editing. The search function receives only fit and gate matrices. No test scores enter an update. We fixed the comparisons locally before scoring the held-out choices. This pilot has no formal preregistration.
+
+\textbf{Scorer.} Qwen3-1.7B \cite{yang2025qwen3} receives the FEN and one candidate in algebraic and coordinate notation. It answers a binary question about move quality. For the last hidden vector $h(s,a)$, the score is $h(s,a)^\top w$ with $w=W_{\rm Yes}-W_{\rm No}$. We choose the highest score, breaking ties by sorted coordinate notation. The editable projection copies two rows from the output head, leaving input embeddings frozen. An update $\delta$ adds $\delta/2$ to Yes and subtracts $\delta/2$ from No. We verified the equivalent two-row projection numerically on the GPU.
+
+\textbf{Instruction set.} For each fit error, contrast the engine's top move with the current choice. Average the hidden-vector differences across all errors, errors of at least 150 cp, missed captures or bad captures. The last two groups require opposite capture status between teacher and policy. Normalize the direction to change within-board centered scores by 0.25 or 1.0 times the starting root mean square. Empty groups give a null update. Limit the cumulative change in $w$ to the Euclidean norm of its starting value.
+
+\textbf{Selection.} The frozen model sees group counts, step sizes and the last five trials with gate gains. It chooses the highest-logit letter from A to H in a fresh permutation at each round. Only strict reductions in mean gate loss persist. The random selector draws uniformly. The reset policy replays the chosen letters and permutations from the base weights, retaining its best gate result. It does not rerun the editor. The single-trial policy stops after the first decision. A supervised control takes 20 normalized softmax gradient steps on the same readout, keeping its best gate checkpoint.
+
+\textbf{Reproduction.} The repository includes prompts, positions, move indices, traces, the model revision and engine digest. The local RTX 5070 used 3,605 MiB of peak PyTorch allocation during encoding. A second run on the same machine reproduced identical choices and traces. This checks repeatability only.
+
+\newpage
+\section{Results}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scorer & Loss (cp) & Top move (\%) & Loss $\geq 200$ (\%) & No FEN (cp)\\
+\midrule
+Frozen & 248.53 & 3.75 & 50.62 & 269.96\\
+Single trial & 248.58 & 3.75 & 51.00 & 269.03\\
+Independent edits & 255.58 & 3.75 & 51.88 & 256.82\\
+Random selector & 244.64 & 5.88 & 51.19 & 256.30\\
+\textbf{Recursive editor} & \textbf{233.40} & \textbf{9.00} & \textbf{48.19} & \textbf{251.03}\\
+Supervised gradient & 229.32 & 13.75 & 47.50 & 267.06\\
+\bottomrule
+\end{tabular}
+\caption{Held-out choices. Lower loss is better. We averaged stochastic arms over ten menu seeds and evaluated deterministic arms once. The last column omits the FEN from the prompt while keeping the candidate move and the legal action set.}
+\label{tab:results}
+\end{table}
+
+\textbf{H1 remains unresolved.} Relative to random selection, the observed reduction was 11.24 cp (Table~\ref{tab:results}). The paired 95\% bootstrap interval over boards was $[4.83,17.97]$. Resampling seeds as well widened it to $[-2.31,28.32]$ (Figure~\ref{fig:intervals}). The result against the frozen model was also uncertain at $15.13$ cp with a two-axis interval of $[-11.49,41.15]$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.96\linewidth]{figures/intervals.pdf}
+\caption{Comparison loss minus recursive loss. Each bar shows a percentile interval from 10,000 paired resamples. The planned analysis averages seeds before resampling positions. The exploratory analysis independently resamples both axes, pairing arms within each draw. Both condition on one fit and gate split.}
+\label{fig:intervals}
+\end{figure}
+
+\textbf{H2 has provisional support.} Reusing previous accepted edits saved 22.18 cp against resetting, with a two-axis interval of $[4.61,43.53]$. All ten reset runs found the same gate score. Repeated instructions can revisit the same candidate from the starting point. This comparison measures the benefit of state under a restricted menu.
+
+\textbf{H3 lacks support.} The gain over frozen scoring was 18.93 cp without FEN. The difference in gains was $-3.80$ cp, with a board-only interval of $[-39.31,31.91]$. Legal choices, captures, checks and piece identities still provide information. Removing FEN cannot isolate every form of board knowledge.
+
+\newpage
+\section{Exploratory controls and research directions}
+The model chose B in 94 of 200 trials. Always selecting B on the same shuffled menus yielded 226.08 cp. Replaying each next seed's letters cyclically on the current menu yielded 242.72 cp. We chose B after inspecting the traces. This diagnostic cannot establish a superior policy.
+
+A deterministic rule chose the most valuable victim, then the least valuable mover, then the first move in coordinate order. Values were 1, 3, 3, 5 and 9 for pawn through queen, with king scored zero. It achieved 159.65 cp. The gap suggests that useful tactical cues are readily available on these boards. Increasing Stockfish's budget to 200,000 nodes on the same positions gave 156.35 cp for the rule, 231.41 for recursion and 243.15 for random selection. This checks label sensitivity on the same samples.
+
+\textbf{Limits.} Only ten menu orders and one set of positions were tested. Repeated gate queries can favor chance improvements. The two-row patch cannot alter the hidden representation. The supervised control updates only the readout. All intervals are descriptive, without multiplicity correction. We evaluated neither unrestricted model-written programs nor long-horizon game play. The experiment supplies no rating estimate.
+
+\textbf{Next experiment.} Freeze a second split before fitting. Pair positions with identical candidate notation but different defenders, such that the engine preference reverses. Predict that genuinely board-sensitive edits improve both halves of a pair. Cross this test with balanced letter assignments and a fixed capture baseline. Advance to color-reversed games only after a fresh test shows a gain over both selection controls and the material rule.
+
+\section{Conclusion}
+Accepted edits can accumulate useful changes in a narrow readout. The editor's contribution is still uncertain. The larger obstacle is learning when an attractive capture fails tactically. That question is a stronger target for further compute than adding more editing rounds.
+
+
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\setlength{\bibitemsep}{1pt}
+\printbibliography
+\endgroup
+\end{document}

@@ -1,0 +1,14 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "sha256": "56c41d5214461a157c98b494fbb2ecffbba02a2bbb3781ee277c00282b62e09c",
+  "device": "NVIDIA GeForce RTX 5070",
+  "batch": 64,
+  "tokens": [
+    7414,
+    2308
+  ],
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "peak_mib": 3605
+}
