@@ -1,0 +1,38 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{04786D}
+\definecolor{light}{HTML}{EFF4F6}
+\definecolor{dark}{HTML}{BBCED6}
+\definecolor{rust}{HTML}{BC4525}
+\begin{document}
+\begin{tikzpicture}[x=0.64cm,y=0.64cm,font=\sffamily\bfseries, text=ink,
+whitepiece/.style={circle,fill=white,draw=ink,minimum size=14pt,inner sep=0pt},
+blackpiece/.style={circle,fill=ink,text=white,minimum size=14pt,inner sep=0pt}]
+\foreach \dx/\choice in {0/Rxb6,10/Rxd4}{
+\begin{scope}[shift={(\dx,0)}]
+\foreach \i in {1,...,8}{
+  \foreach \j in {1,...,8}{
+    \pgfmathtruncatemacro{\parity}{mod(\i+\j,2)}
+    \ifnum\parity=0 \fill[dark] (\i-.5,\j-.5) rectangle ++(1,1);
+    \else \fill[light] (\i-.5,\j-.5) rectangle ++(1,1);\fi}
+  \node[font=\small\sffamily] at (.12,\i) {\i};}
+\foreach \f [count=\i] in {a,b,c,d,e,f,g,h}
+  \node[font=\small\sffamily] at (\i,.10) {\f};
+\ifnum\dx=0
+  \draw[rust,line width=2pt] (2,4)--(4,4);
+  \draw[teal,line width=2pt] (4,6)--(2,6);
+  \node[whitepiece] at (2,5) {P};\node[whitepiece] at (8,4) {P};
+\else
+  \draw[rust,line width=2pt] (2,4)--(2,6);
+  \draw[teal,line width=2pt] (4,6)--(4,4);
+  \node[whitepiece] at (3,4) {P};\node[whitepiece] at (2,7) {P};
+\fi
+\foreach \x/\y/\p in {2/4/R,2/6/P,4/4/P,8/5/K}
+  \node[blackpiece] at (\x,\y) {\p};
+\node[whitepiece] at (4,6) {R};\node[whitepiece] at (7,3) {K};
+\node[teal] at (4.5,9.12) {White plays \choice};
+\end{scope}}
+\end{tikzpicture}
+\end{document}

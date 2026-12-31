@@ -1,4 +1,4 @@
-"""Frozen Qwen encoder. The only writable parameters are two untied output rows."""
+"""Pinned Qwen backbone and the pilot's detached output edits."""
 
 import hashlib
 import json

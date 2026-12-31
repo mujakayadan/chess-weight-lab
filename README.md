@@ -1,5 +1,63 @@
 # Chess Weight Lab
 
+Can a language model learn a chess skill through repeated weight edits? We test this on Qwen3-1.7B with Stockfish 16 and publish the positions and model decisions for each experiment.
+
+## Experiment 02 · Can the model spot a recapture?
+
+[Read the paper (PDF)](paper/counterfactual/main.pdf) · [LaTeX](paper/counterfactual/main.tex) · [Positions and scores](counterfactual/)
+
+**Repeated training taught a narrow skill.** Each pair presents the same two legal captures on two different boards. The safe move switches. The model sees each board separately and has to get both right. Each entry averages three seeds, except the frozen baseline.
+
+| Stage one | Rook pairs (192) | Unseen bishop pairs (128) |
+| --- | ---: | ---: |
+| Frozen | 3.1% | 3.1% |
+| One round | 68.8% | 8.1% |
+| Shuffled training labels | 38.4% | 8.3% |
+| Uniform training | 87.7% | 9.9% |
+| Extra weight on mistakes | 87.2% | 7.8% |
+
+We trained rank-eight updates to the query and value matrices in attention blocks 25 and 26 (zero-based). The output head stayed frozen. When either answer was wrong, the pair received three times the relative weight next round. This gave a difference of −0.52 percentage points against uniform training (paired 95% interval −2.95 to +1.91). Both methods used eight rounds and selected the lowest validation loss. Stockfish supplied external supervision. The model did not write its own updates.
+
+### Does the first skill help with a second?
+
+On 169 of the first 192 rook pairs, comparing ranks and files alone identifies the answer on both boards. In an exploratory follow-up, both pawns line up with a fixed rook. A friendly pawn blocks one line. The decoy set adds another friendly pawn beyond the other target. Both pawns change squares in decoy pairs.
+
+| Stage two | One blocker (128) | Fresh rook pairs (128) | Decoy (96) |
+| --- | ---: | ---: | ---: |
+| Before stage two | 2.1% | 90.1% | 8.0% |
+| Fresh start | 55.5% | 72.1% | 10.8% |
+| Continued edits | 54.2% | 81.8% | 6.6% |
+
+Both arms saw the same mix of blocker and rook examples. Continuing preserved more of the first skill than starting fresh, with more total training. It still lost 8.33 points on fresh rook pairs relative to its own starting checkpoint. The decoy results give little evidence that the model learned a general rule for blocked lines. They also confound obstruction with piece count. Neither study measures playing strength.
+
+### Reproduce the paired experiment
+
+Run from the repository root with uv and Python 3.14. The CPU report verifies the run and dataset links. It computes pair and board accuracy from saved margins. Each `gain_pp` lists the difference in percentage points (feedback or continuation minus that row), followed by the lower and upper 95% bootstrap limits. We resample pairs after averaging seeds 31, 61 and 97. The intervals condition on those seeds.
+
+```sh
+uv sync --locked
+uv run --frozen python -m chess_weight_lab.paired_report
+uv run --frozen pytest
+```
+
+The GPU commands need two new output directories. A single RTX 5070 ran both stages. Peak allocated tensor memory was 5,342 MiB. Each run saves local low-rank factors and `run.json`. The full model reproduced all 9,984 held-out board margins across the 15 selected checkpoints on the reference device. Floating-point results may vary across machines.
+
+```sh
+uv sync --locked --extra gpu
+uv run --frozen --extra gpu python -m chess_weight_lab.internal results/rook
+uv run --frozen --extra gpu python -m chess_weight_lab.internal results/obstruction --continue-from results/rook
+uv run --frozen python -m chess_weight_lab.paired_report --first results/rook/run.json --second results/obstruction/run.json
+```
+
+To rebuild the two datasets, supply a trusted Stockfish 16 binary. The second generator excludes all capture geometries in the tracked `counterfactual/pairs.json`. Both files record the binary digest. Each pair stores two FENs, two sorted UCI moves and scores indexed by board then move. Held-out pairs must pass at both 8,000 and 40,000 nodes. A negative model margin chooses the second move.
+
+```sh
+uv run --frozen python -m chess_weight_lab.pairs /path/to/stockfish pairs-local.json
+uv run --frozen python -m chess_weight_lab.pairs /path/to/stockfish blockers-local.json --blocked
+```
+
+## Experiment 01 · Output weight pilot
+
 Can a frozen language model steer repeated edits to a chess move scorer more
 effectively than random selection from the same instructions?
 
@@ -21,7 +79,7 @@ effectively than random selection from the same instructions?
 
 Entries give mean capped centipawn loss (lower is better). The last three rows, the deeper labels and the two-axis intervals are exploratory checks. The editor picked B in 94 of 200 trials. The fixed-letter check was motivated by this observation.
 
-## Reproduce without a GPU
+### Reproduce the pilot without a GPU
 
 From the repository root, using uv and Python 3.14, run
 
@@ -34,7 +92,7 @@ uv run --frozen pytest
 
 The report reads `pilot/moves.json` and `pilot/run.json`. Move indices are zero-based in lexicographically sorted UCI order. The check reads `controls.json` and `deep.json` from the same directory. The action log is `pilot/traces.json`. The tests verify all legal move sets, labels, the action mapping and headline estimates.
 
-## Pilot protocol
+### Pilot protocol
 
 Qwen3-1.7B scores every legal move by the difference between its Yes and No
 logits. It sees the FEN, SAN and UCI move without engine feedback. A frozen
@@ -60,9 +118,9 @@ Report paired uncertainty by resampling boards after averaging over seeds.
 A gain over the frozen model alone cannot establish editor advantage.
 No Elo inference follows from a position test.
 
-The editor chooses one of eight actions. Each contrasts engine-preferred moves against errors on the fit set. It selects all errors, large errors, missed captures or bad captures at either of two step sizes. The selected direction updates a two-row output projection by a rank-one change. The norm of the cumulative difference is bounded by the initial readout norm. The gradient control takes normalized softmax steps on the same readout. This restricted instruction language leaves free-form weight programming and edits to internal layers as open experiments.
+The editor chooses one of eight actions. Each contrasts engine-preferred moves against errors on the fit set. It selects all errors, large errors, missed captures or bad captures at either of two step sizes. The selected direction updates a two-row output projection by a rank-one change. The norm of the cumulative difference is bounded by the initial readout norm. The gradient control takes normalized softmax steps on the same readout. The pilot confines edits to the output projection.
 
-## Run the pilot on CUDA
+### Run the pilot on CUDA
 
 Install the GPU extra and use an empty directory. The first run downloads the [pinned Qwen checkpoint](https://huggingface.co/Qwen/Qwen3-1.7B/tree/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e). The labeled boards are included. Stockfish is unnecessary for inference. The reference run used batch size 64 and a single RTX 5070. Lower the batch size with `--batch` if needed. Floating-point results can vary across devices.
 
@@ -74,7 +132,7 @@ uv run --frozen --extra gpu python -m chess_weight_lab move --directory results/
 
 The run caches hidden states, saves `patches.npz` before testing, then writes the selected moves. The move command applies one recursive checkpoint to a FEN and returns a legal UCI move. It does no tree search. Keep holdout results out of checkpoint selection.
 
-## Regenerate engine evidence
+### Regenerate pilot engine evidence
 
 Substitute the path to your trusted Stockfish 16 executable. The executable digest, generator seed and per-position node count are recorded in `positions.json`. Use the same binary to reproduce the reference labels. One thread and a fresh game identifier isolate engine searches. The second command uses the local GPU run's cached features and generates the exploratory controls and deeper scores.
 
@@ -85,6 +143,6 @@ uv run --frozen python -m chess_weight_lab check --directory results/local --eng
 
 ## Research materials
 
-The [bibliography](paper/refs.bib) covers feedback-driven edits, self-editing, model-written search and chess representation studies. Compile `paper/figures/intervals.tex` with pdfLaTeX first, then `paper/main.tex` with pdfLaTeX and Biber. Both documents build with ops-latex. The strongest follow-up is to test pairs of boards where the same capture is sound in one position and loses material in the other.
+The [bibliography](paper/refs.bib) covers feedback-driven edits, self-editing, model-written search and chess representation studies. Compile `paper/figures/intervals.tex` with pdfLaTeX first, then `paper/main.tex` with pdfLaTeX and Biber. Both documents build with ops-latex. For the paired study, compile `paper/counterfactual/figures/decoy.tex` before `paper/counterfactual/main.tex` with the same tools.
 
 Project code is licensed under [Apache-2.0](LICENSE). Third-party packages, model weights and Stockfish retain their respective licenses. Model weights and the Stockfish executable are not included.
