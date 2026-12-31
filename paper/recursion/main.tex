@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,titlesec}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3,giveninits=true,url=false]{biblatex}
+\addbibresource{refs.bib}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{00786E}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Can a chess model fix the mistakes it finds in its own answers?},pdfauthor={Chess Weight Lab}}
+\title{Can a chess model fix the mistakes it finds in its own answers?}
+\author{Chess Weight Lab}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}CHESS WEIGHT LAB}
+\fancyhead[R]{\small\sffamily\color{ink}EXPERIMENT 03 \quad / \quad SELF-EDITS}
+\fancyfoot[L]{\small\href{https://github.com/mujakayadan/chess-weight-lab}{\sffamily github.com/mujakayadan/chess-weight-lab}}
+\fancyfoot[R]{\small\sffamily\thepage}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\makeatletter
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}\@title\par}
+{\sffamily\color{teal}\@author\quad / \quad Qwen3-1.7B / Three starting checkpoints\par}
+\makeatother
+\begin{abstract}
+A chess model can generate positions that break its own answers.
+Can it use those failures to improve? We let Qwen3-1.7B place pawns
+and write bounded numerical changes to its attention weights.
+It generated 177 verified errors in 1,152 attempts. After twelve rounds,
+seven of those errors were fixed. On unseen decoy pairs, the model fell
+from 7.29\% to 5.47\%. Every final checkpoint lost some previously
+correct answers despite passing a strict retention check.
+\end{abstract}
+
+\section{A pawn that should not matter}
+White can play either bishop capture in Figure~\ref{fig:mutation}.
+The rook on a6 defends e6. The pawn on a4 blocks the rook's path to
+a2, making Bxa2 the only capture that avoids immediate recapture.
+The model chose Bxa2, then proposed adding a white pawn on g6.
+That pawn is beyond e6. The rook can still take a bishop on e6.
+Presented with its own altered board, the model switched to Bxe6.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.78\linewidth]{figures/mutation.pdf}
+\caption{A verified counterexample from seed 31, round 1, source pair 7,
+first board. The red horizontal segment shows the rook's open line. The
+outlined pawn on g6 is the model's entire intervention. The final
+checkpoint still chose Bxe6.}
+\label{fig:mutation}
+\end{figure}
+\section{What the model controls}
+The starting point is Qwen3-1.7B~\cite{yang2025qwen3} with each of the three
+continued adapters from Experiment 2. Those adapters used supervision.
+Here the same checkpoint acts as solver, generator and editor, a question
+also explored in Self-WSP~\cite{ling2026self}. As in work on experimental
+feedback~\cite{li2026weightloop}, measured effects inform the next update.
+We constrain the edit language and supply a rules-based evaluator.
+\newpage
+\section{One run, twelve rounds}
+\textbf{Independent positions.} We generate 704 pairs disjoint from the
+1,600 pairs in Experiment 2 by source and unordered targets, including
+color-reversed vertical mirrors. The side to move alternates. The solver
+sees a list of pieces and two pawn captures. It scores them in both orders
+by the difference of A and B logits, reversing the sign for the second
+order. We use the mean margin and resolve ties in lexicographic order.
+An exact move generator checks immediate recapture. No engine search or
+gradient update occurs in this experiment.
+
+\textbf{Counterexamples.} Each round begins with 16 fresh pairs. A friendly
+pawn blocks one line from a rook to a target. The edited model supplies
+a file, then a rank, by constrained greedy decoding. The allowed squares
+are empty, on the rook's file or rank, and preserve both legal options and
+the identity of the safe capture. Every source has at least two choices.
+A counterexample requires a correct source prediction followed by an error.
+These are synthetic board interventions. We make no reachability assumption.
+
+\textbf{Internal writes.} Each query and value matrix in blocks 25 and 26
+has a fixed base and eight rank-one terms from its parent. The current
+matrix is
+\[
+ W = W_{0} + \sum_{j=1}^{8}(1+0.1s_j)\,a_j b_j^{\mathsf T},
+ \qquad s_j \in \{-6,\ldots,6\}.
+\]
+All $s_j$ start at zero. For each matrix the harness draws one term and
+probes steps $-2,0,+2$ separately, restoring the current state each time.
+The probe loss averages binary logistic loss on counterexamples against
+the original correct prediction. The current model receives these losses,
+the term index and the last decision. It writes one step from
+$\{-2,-1,0,1,2\}$ per matrix using a shuffled letter code. The four
+steps apply together, clipped to the bounds. A round without a failure
+makes no proposal.
+
+\textbf{Retention check.} We reject any proposal that loses one previously
+correct answer on 32 validation pairs with a moving rook or 32 with a
+moving blocker. On 64 decoy pairs, acceptance requires either more solved
+pairs or the same count and lower loss. A decoy is an extra friendly pawn
+beyond the defended target. The other friendly pawn blocks the opposite
+line. Rejected proposals leave the current matrices unchanged.
+
+\textbf{Controls.} We substitute a uniform valid square, uniform random
+writes, or the lowest-loss probed step on each axis. A reset control
+starts each round at its parent and retains the best admissible proposal.
+It keeps the last decision in the prompt. All arms use identical source
+boards and term schedules within each seed. Their later failures can
+differ. We evaluate the held-out boards after every trajectory is fixed.
+\newpage
+\section{Findings}
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & Failures & Kept & Decoy & Rook & Blocker\\
+\midrule
+Parent & --- & --- & 7.29 & 83.07 & 52.08\\
+Self-edit & 177 & 9 & 5.47 & 83.07 & 51.30\\
+Random square & 156 & 9 & 6.51 & 82.55 & 51.04\\
+Random writes & 173 & 5 & 7.29 & 82.55 & 52.60\\
+Best probed step & 180 & 4 & 7.03 & 81.77 & 52.60\\
+Reset & 179 & 6 & 6.77 & 82.03 & 53.39\\
+\bottomrule
+\end{tabular}
+\caption{Failures count correct-to-incorrect flips in 1,152 attempts.
+Kept counts accepted proposals in 36 rounds across three seeds. Each
+accuracy is the percentage of 128 fresh pairs solved on both boards,
+averaged over seeds 31, 61 and 97.}
+\label{tab:results}
+\end{table}
+
+\textbf{Generation.} The policies in Table~\ref{tab:results} evolve differently.
+In a separate replay we fixed all three parents. The same 894 source
+answers were correct. Model placements broke 179 and uniform valid
+placements broke 152, a gain of 2.34 percentage points per attempt
+(95\% paired interval 0.43 to 4.25).
+
+\textbf{Repair.} The self-editing runs started with correct answers on
+890 of 1,152 source trials. Of the 177 failures, 41 came from rounds with
+an accepted edit. Two were fixed immediately. Final checkpoints answered
+seven correctly and broke six other altered boards that initially passed
+both checks. Each count includes repeated positions across seeds.
+
+\textbf{Transfer.} Eight of nine accepted edits improved validation loss
+with no increase in solved decoy pairs. On fresh decoys, the parent
+solved 9, 10 and 9 pairs. Each edited model solved 7.
+The mean change was $-1.82$ percentage points ($-3.65$ to $-0.26$).
+The difference against resetting was $-1.30$ ($-2.86$ to $0.26$).
+Intervals resample whole pairs 10,000 times after averaging seeds.
+They are exploratory, conditional on the three parents, and unadjusted
+for multiple comparisons.
+
+\textbf{Forgetting.} The unchanged rook average in Table~\ref{tab:results}
+hides six lost pairs and six gains. Blockers lost ten pairs and gained
+seven. All nine retained states lost at least one previously correct old
+answer on unseen boards relative to their starting checkpoint.
+
+\section{Conclusion}
+The model found real failures. The proposed changes did little to repair
+them. Our controls constrain the search to 32 existing coefficients and
+reuse a small validation set. These results concern immediate recapture
+on synthetic positions. They do not establish a limit on broader editing
+methods or measure playing strength. A next test should require a repair
+on the triggering examples before accepting any weight change.
+
+\begingroup\footnotesize
+\setlength{\bibitemsep}{1pt}
+\printbibliography
+\endgroup
+\end{document}

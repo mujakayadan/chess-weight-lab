@@ -1,6 +1,51 @@
 # Chess Weight Lab
 
-Can a language model learn a chess skill through repeated weight edits? We test this on Qwen3-1.7B with Stockfish 16 and publish the positions and model decisions for each experiment.
+Can a language model learn a chess skill through repeated weight edits? We test this on Qwen3-1.7B and publish the positions and model decisions for each experiment.
+
+## Experiment 03 · Can the model fix its own mistakes?
+
+[Three-page paper (PDF)](paper/recursion/main.pdf) · [LaTeX](paper/recursion/main.tex) · [Boards, programs and replay](recursion/)
+
+**Qwen found its own counterexamples. Its edits failed to improve accuracy on unseen boards.** Starting from the three continued checkpoints of Experiment 02, Qwen generated a pawn square for each board and tried to break its own correct prediction. The loop found 177 failures in 1,152 attempts. Nine of 36 proposals passed validation. The final models fixed seven failures and introduced six new errors on altered boards where both predictions had been correct.
+
+| Policy | Fresh decoys | Moving rook | Moving blocker |
+| --- | ---: | ---: | ---: |
+| Starting checkpoint | 7.29% | 83.07% | 52.08% |
+| Self-edit | 5.47% | 83.07% | 51.30% |
+| Random pawn placement | 6.51% | 82.55% | 51.04% |
+| Random weight changes | 7.29% | 82.55% | 52.60% |
+| Best measured step per term | 7.03% | 81.77% | 52.60% |
+| Reset before each proposal | 6.77% | 82.03% | 53.39% |
+
+Each score requires both captures correct on a pair of boards. Each column averages 128 pairs across three seeds. The unchanged rook percentage hides six lost pairs and six gains. On blockers the self-edited models lost ten and gained seven.
+
+### Who does what?
+
+- A chess rule checker restricts the added pawn to empty squares on a rook line that preserve the correct answer. Qwen generates the file and rank. The solver gets both candidate orders independently. Neither Stockfish nor backpropagation runs in this loop.
+- The same model writes four signed steps per round using measured losses on its verified errors. Each step rescales one randomly selected rank-one term in an existing query or value update. The harness installs the result in blocks 25 and 26. Coefficients stay between 0.4 and 1.6 times their parent values.
+- Every previously correct validation answer on both old skills must stay correct. An edit must also solve more decoy pairs or tie the count with lower loss. Eight of nine accepted edits qualified on loss alone. Test predictions are collected after selection.
+
+A separate replay keeps the three starting models fixed. Of the same 894 correct source answers, Qwen's placements broke 179 and uniform legal placements broke 152. The difference per attempt was +2.34 percentage points (95% paired interval +0.43 to +4.25). This comparison isolates generation from subsequent changes to the solver. Intervals resample pairs and condition on these three seeds.
+
+### Reproduce Experiment 03
+
+From the repository root, the CPU report checks the recorded decisions and recovers the final coefficient arrays. The tests check placement validity. In each trace, `original` and `mutant` bits index the chosen move in sorted order. A `hit` bit is one for a correct answer. Each `self_minus_arm_pp` value gives a difference and paired 95% interval in percentage points.
+
+```sh
+uv sync --locked
+uv run --frozen python -m chess_weight_lab.recursion_report
+uv run --frozen pytest
+```
+
+For a new GPU run, first generate `results/obstruction` with the Experiment 02 training commands below. Supply an unused output directory. Replay checks the parents against their recorded scores, reinstalls the final writes, tests the generated boards again and writes `repairs.json`. The reference run used one RTX 5070. Results can vary with hardware.
+
+```sh
+uv run --frozen --extra gpu python -m chess_weight_lab.recursive results/obstruction results/self-edit
+uv run --frozen --extra gpu python -m chess_weight_lab.replay results/obstruction results/self-edit
+uv run --frozen python -m chess_weight_lab.recursion_report --directory results/self-edit
+```
+
+The 704 pairs in `recursion/scenes.json` use distinct capture geometries, counting color-reversed vertical mirrors together. They exclude Experiment 02 geometries. To rebuild that tracked file with seed 7817, run `uv run --frozen python -m chess_weight_lab.scenes`. Compile `paper/recursion/figures/mutation.tex` with pdfLaTeX before compiling `paper/recursion/main.tex` with pdfLaTeX and Biber.
 
 ## Experiment 02 · Can the model spot a recapture?
 
