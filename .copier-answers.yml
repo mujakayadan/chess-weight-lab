@@ -1,0 +1,22 @@
+# Changes here will be overwritten by Copier. Do not edit manually.
+_commit: v2.37.0
+_src_path: https://github.com/mujakayadan/tickit.git
+agents:
+- cursor
+- claude
+author_email: ''
+author_name: Chess Weight Lab contributors
+description: Controlled experiments in recursive weight-space programming for chess
+    move selection
+git_lfs: false
+github_ci: true
+initialize_git: true
+install_deps: true
+language: python
+license: Apache-2.0
+mcp_servers:
+- context7
+package_name: chess_weight_lab
+project_name: Chess Weight Lab
+project_slug: chess-weight-lab
+python_profile: package
