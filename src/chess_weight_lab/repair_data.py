@@ -27,7 +27,7 @@ def existing() -> set[tuple[str, ...]]:
 
 
 def twin(
-    rng: np.random.Generator, black: bool, rear: bool
+    rng: np.random.Generator, black: bool, rear: bool, diagonal: bool = False
 ) -> tuple[list[chess.Board], list[str]] | None:
     board = chess.Board(None)
     a, b = map(int, rng.choice(np.arange(8, 56), 2, replace=False))
@@ -56,7 +56,7 @@ def twin(
         if board.piece_at(sq):
             return None
         board.set_piece_at(sq, chess.Piece(chess.KING, color))
-    return blockers(board, sorted(moves), a, b, rng, False, rear)
+    return blockers(board, sorted(moves), a, b, rng, False, rear, diagonal)
 
 
 def generate() -> dict:
@@ -110,6 +110,15 @@ def inherited(parent: dict) -> list[Pair]:
     logs = parent["arms"]["self"]["history"]
     squares = [s for row in logs for s in row["squares"]]
     return cases + alterations(cases, squares)
+
+
+def seen_boards(sets: dict[str, list[Pair]], parent: dict, log: dict) -> list[Pair]:
+    pairs = sets["anchors"] + inherited(parent)
+    for i, squares in enumerate(log["squares"]):
+        chunk = sets["source"][i * PER_ROUND : (i + 1) * PER_ROUND]
+        pairs.extend(chunk)
+        pairs.extend(alterations(chunk, squares))
+    return pairs
 
 
 def study() -> dict[str, list[Pair]]:
