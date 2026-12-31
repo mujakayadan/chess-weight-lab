@@ -8,6 +8,7 @@ import numpy as np
 
 from .pairs import BLOCKERS, DATA, FOLLOWUP, SIZES, Pair
 
+RANK = 8
 SEEDS = (31, 61, 97)
 ROUNDS = 8
 ARMS = ("feedback", "uniform", "shuffled")
