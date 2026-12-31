@@ -103,10 +103,15 @@ def generate() -> dict[str, list]:
 
 
 def load() -> dict[str, list[Pair]]:
-    data = json.loads(SCENES.read_text(encoding="utf-8"))
-    if {k: len(v) for k, v in data.items()} != SIZES:
+    return read_scenes(SCENES, SIZES, prior())
+
+
+def read_scenes(
+    path: Path, sizes: dict[str, int], seen: set[tuple[str, ...]]
+) -> dict[str, list[Pair]]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if {k: len(v) for k, v in data.items()} != sizes:
         raise ValueError("Invalid split sizes")
-    seen = prior()
     result = {}
     for split, rows in data.items():
         pairs = []

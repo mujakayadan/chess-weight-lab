@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,titlesec,tikz}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3,giveninits=true,url=false]{biblatex}
+\addbibresource{refs.bib}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{00786E}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Do chess repairs survive the next edit?},pdfauthor={Chess Weight Lab}}
+\title{Do chess repairs survive the next edit?}
+\author{Chess Weight Lab}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}CHESS WEIGHT LAB}
+\fancyhead[R]{\small\sffamily\color{ink}EXPERIMENT 04 \quad / \quad MEMORY}
+\fancyfoot[L]{\small\href{https://github.com/mujakayadan/chess-weight-lab}{\sffamily github.com/mujakayadan/chess-weight-lab}}
+\fancyfoot[R]{\small\sffamily\thepage}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\makeatletter
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}\@title\par}
+{\sffamily\color{teal}\@author\quad / \quad Qwen3-1.7B / Three starting checkpoints\par}
+\makeatother
+
+\begin{abstract}
+Qwen3-1.7B generated 120 counterexamples to its own capture choices.
+With a larger weight editor and persistent protection, 114 were fixed
+immediately. All 114 repairs survived. On unseen altered pairs, accuracy
+rose from 25.00\% to 27.34\%, with a paired interval spanning zero.
+A fixed update strength reached 31.51\%. The evidence for retaining
+specific answers is much stronger than the evidence for learning a rule.
+\end{abstract}
+
+\section{One counterexample, two questions}
+The white knight on f3 can take g5 safely. Black's rook on c5 cannot
+recapture through the white pawn on d5. The other knight can take c2,
+but the rook can take it back. In Figure~\ref{fig:knights}, the model
+adds a pawn on c6 and changes its mind. The new pawn sits behind the
+rook. It has no effect on either capture.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.80\linewidth]{figures/knights.pdf}
+\caption{Seed 31, first round, second board. Qwen proposed the outlined
+pawn. The red line marks the rook's path. The edit restored Nxg5 on the
+altered board. That answer survived the remaining eleven rounds.}
+\label{fig:knights}
+\end{figure}
+
+Does the repair survive another edit? Does the decision rule transfer to
+other positions? The first question concerns a finite set of stored
+answers. The second requires an independent test. A model can pass the
+first test by memorizing every case it sees.
+
+\section{Division of work}
+We start from three self-edited Qwen3-1.7B checkpoints~\cite{yang2025qwen3}
+from Experiment 3. In the spirit of Self-WSP~\cite{ling2026self}, the same
+model generates challenges, solves them and controls a numerical choice
+in its own update. A chess library verifies the answers and an external
+solver constructs the update directions. We use no gradient descent or
+engine search in this experiment.
+\newpage
+\section{A repair with explicit memory}
+\textbf{Examples.} In each of twelve rounds the current model sees 16
+pairs of boards. It chooses between two captures of enemy pawns in each position.
+Each pair reverses which capture is safe by moving a friendly blocker.
+The score is the A versus B logit margin averaged over both presentation
+orders after correcting the sign. Both boards must be right to solve a
+pair. A tie selects the first move in lexicographic UCI order.
+
+The model proposes a friendly pawn square by constrained file and rank
+decoding. At least two squares are available. All lie on a rook line and
+preserve the unique safe capture. We require a correct initial choice and
+an error after the addition for a board to trigger repair.
+
+\textbf{What changes.} The narrow editor can adjust 32 coefficients in
+four attention projections. The larger editor adds a factored update to
+the final feed-forward down projection. Each failed board supplies two
+keys, one per prompt order. A key is the 6,144-dimensional input to that
+projection at the final token. The desired change is the 2,048-dimensional
+difference between the original and altered final hidden states before
+the last normalization.
+
+\textbf{How the write works.} Inspired by null-space protection in
+AlphaEdit~\cite{fang2024alphaedit}, we seek near-zero change on stored
+keys. Stack the failure keys followed by the protected keys as rows of
+$X$. Let $D$ contain their row norms on its diagonal, $Z=D^{-1}X$, and
+$E$ select the first $m$ columns of the identity, one per failure key.
+The dual keys $K$ and the update for row-vector inputs are
+\[
+ K=D_{1:m}^{-1}E^\mathsf{T}(ZZ^\mathsf{T}+10^{-10}I)^{-1}Z,
+ \qquad \Delta Y=XK^\mathsf{T}V .
+\]
+Here $D_{1:m}$ is the leading diagonal block. The solver uses double
+precision. Each row of $V$ is the hidden-state difference scaled by a
+model-selected factor from $\{0.5,0.75,1,1.25,1.5\}$. We try each factor on the whole batch of errors.
+The model sees the five resulting margins for each failure. Decoding permits only positive-margin options when
+available. An explicit forward pass checks the combined proposal. This
+check matters because the actual projection output uses bfloat16.
+
+\textbf{Admission.} Memory begins with correct answers among 1,024
+boards from the earlier validation, source and altered sets. We add every
+correct current answer before testing a proposal. We accept only if
+every triggering error is fixed and every protected answer stays correct.
+Any other newly correct answers join memory. Rejection restores the
+previous weights. After each round we save the factors, attention state,
+answer mask and history, reload them and check every seen board.
+\newpage
+
+\section{Controlled comparison}
+\textbf{Starting memory.} For each seed (31, 61, 97), we reconstruct
+the terminal attention edits from Experiment 3 on its matching parent.
+The starting set includes 128 prior validation pairs and 192 pairs each
+of original and altered training positions. The model receives no prior
+test answers. A mask identifies every correct response. We save enough
+information to reconstruct the boards and their labels in the same order
+without a lookup during inference.
+
+\textbf{New geometry.} We excluded all 2,304 earlier combinations of
+capture moves, counting color-reversed vertical
+mirrors together. The single-attacker generator produced too few unused
+decoy geometries. We therefore use two attackers of the same type on the
+new obstruction task. This changes the task distribution. The challenge
+stream consists of 192 pairs plus the corresponding pawn additions. A
+given seed's full-memory editor generates this stream. All other policies
+replay it. Their predictions can diverge, so failure counts can differ.
+
+\textbf{Controls.} The narrow editor probes changes to existing attention
+terms and must pass the same strict checks. Local protection uses the
+larger update and requires every mistake fixed, protecting only answers
+correct on the current batch. Full copy uses persistent protection with
+a fixed strength of one. This isolates whether model-selected strength
+is necessary, subject to differences in the failures encountered.
+
+
+
+\section{Which repairs survive?}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Editor & Writes & Errors & Fixed at once & Right at end & Lost prior \\
+\midrule
+Narrow & 0 & 113 & 0 & 0 & 0\\
+Local protection & 36 & 97 & 97 & 77 & 549\\
+Full copy & 33 & 122 & 116 & 118 & 0\\
+\textbf{Full memory} & \textbf{34} & \textbf{120} & \textbf{114} &
+\textbf{115} & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Writes count accepted rounds out of 36. Errors count individual altered
+boards that triggered a repair. Lost prior counts errors among the 2,172
+initially correct responses across the three seeds.
+
+Seed 61 had no error in round two. In round ten of seed 97, the model
+fixed all six errors but broke one protected answer. We discarded the
+entire proposal. One of those six recovered later. All 114 immediate
+repairs held. The local editor lost 20 of its 97 repairs.
+
+A fresh process rebuilt the boards and reloaded each final memory.
+All 5,376 decisions matched, including 3,958 correct ones. These counts
+include the same boards scored under different seeds. Peak tensor memory
+on one RTX 5070 was 5,026 MiB.
+
+\textbf{Did transfer accumulate?} After training, we replayed successive
+prefixes of the saved edits on the same unseen altered pairs. Accuracy
+peaked in round nine and then fell. No test result selected a checkpoint.
+
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=0.31cm,font=\sffamily\scriptsize]
+\foreach \y in {24,26,28,30}{
+  \draw[ink!15] (0,\y) -- (12,\y);
+  \node[left] at (0,\y) {\y\%};
+}
+\draw[ink!50,dashed] (0,25) -- (12,25);
+\foreach \x in {0,...,12} \node[below] at (\x,23.7) {\x};
+\draw[teal,thick] plot[mark=*,mark size=1.45pt] coordinates {
+ (0,25) (1,23.96) (2,25.26) (3,25) (4,25.26) (5,24.22) (6,28.65)
+ (7,27.60) (8,27.86) (9,28.91) (10,28.65) (11,28.65) (12,27.34)};
+\node[teal,above] at (9,29) {28.91\%};
+\node[teal,right] at (12,27.34) {27.34\%};
+\node at (6,21.5) {Editing round \quad / \quad Full memory, both answers correct};
+\end{tikzpicture}
+\end{center}
+\newpage
+\section{Does the repair transfer?}
+After editing, the starting checkpoints chose pawn additions for 128
+unseen pairs. Each policy saw the same test within a seed. We also tested
+the unaltered pairs, 96 pairs with a pawn behind the rook, 128 fresh
+moving-rook pairs and the 128 single-attacker blocker pairs from
+Experiment 3. Entries are percentages of pairs solved across three seeds.
+The narrow editor retained the starting scores.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Test & Start & Local & Copy & Memory & Memory $-$ start (95\%)\\
+\midrule
+Altered & 25.00 & 24.74 & 31.51 & 27.34 & $+2.34\;[-2.60,7.29]$\\
+Unaltered & 40.62 & 27.60 & 41.15 & 38.02 & $-2.60\;[-7.55,2.34]$\\
+Behind rook & 11.46 & 10.76 & 14.24 & 12.15 & $+0.69\;[-3.47,4.51]$\\
+Moving rook & 78.12 & 46.09 & 77.08 & 74.48 & $-3.65\;[-7.55,0.00]$\\
+One attacker & 51.30 & 29.69 & 51.30 & 51.56 & $+0.26\;[-3.91,4.43]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We averaged each paired difference across seeds and resampled pair
+indices 10,000 times. Percentile intervals in percentage points are
+conditional on these seeds. We report unadjusted exploratory comparisons.
+
+\textbf{New errors matter.} Full memory gained 49 altered pairs and
+lost 40. By seed the net changes were $+2$, $+8$ and $-1$ pairs.
+Of 81 unseen boards where the added pawn broke a correct choice, 23
+ended correct in both forms. The same editor broke 53 of the 479
+altered answers the starting models got right.
+
+\textbf{Who should choose the strength?} Qwen chose 1.25 for 83 of
+120 errors, 1.5 for 23 and 0.75 for 14. Full copy gained 6.51 points
+over the starting model on altered pairs $[2.08,10.94]$. Its lead
+over the model-selected strength was 4.17 points $[0.26,8.33]$.
+This warrants replication on fresh positions.
+
+\section{Limits}
+The model selects from constrained options with verified feedback.
+The solver supplies the weight directions. The method stores two factors
+per prompt order and solves a growing dense system, with at most 6,144
+input constraints. Protection covers specific answers. Its cost grows as
+memory expands. This test measures one-ply recapture avoidance. It cannot
+establish general playing strength or retention outside the checked set.
+
+\begingroup\footnotesize\setlength{\bibitemsep}{1pt}\printbibliography\endgroup
+\end{document}
