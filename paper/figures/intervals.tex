@@ -1,0 +1,35 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{00786E}
+\definecolor{orange}{HTML}{C34C21}
+\begin{document}
+\begin{tikzpicture}[x=.125cm,y=.81cm,every node/.style={font=\sffamily\small,text=ink}]
+\foreach \x in {-30,-20,-10,0,10,20,30,40}{
+  \draw[ink!13] (\x,.6)--(\x,5.5);
+  \node at (\x,.28) {$\x$};
+}
+\draw[ink!60,densely dashed] (0,.6)--(0,5.5);
+\node[anchor=west,font=\sffamily\bfseries] at (-62,6.05) {Comparison};
+\node[anchor=west,font=\sffamily\bfseries] at (-30,6.05) {Loss reduction from recursive editing (cp)};
+\foreach \name/\y/\m/\a/\b/\c/\d in {
+  Frozen scorer/5/15.13/-8.2/38.61/-11.49/41.15,
+  Single trial/4/15.18/-2.38/32.53/-4.93/37.64,
+  Independent edits/3/22.18/6.99/37.97/4.61/43.53,
+  Random selector/2/11.24/4.83/17.97/-2.31/28.32,
+  Gradient/1/-4.08/-28.31/19.74/-32.14/21.24}{
+  \node[anchor=west] at (-62,\y) {\name};
+  \draw[teal,line width=1.4pt] (\a,\y+.12)--(\b,\y+.12);
+  \fill[teal] (\m,\y+.12) circle (2.4pt);
+  \draw[orange,line width=1.4pt] (\c,\y-.12)--(\d,\y-.12);
+  \fill[orange] (\m,\y-.12) circle (2.4pt);
+  \node[anchor=east] at (54,\y) {$\m$};
+}
+\fill[teal] (-60,-.46) circle(2.8pt);
+\node[anchor=west] at (-58,-.46) {Boards only};
+\fill[orange] (-29,-.46) circle(2.8pt);
+\node[anchor=west] at (-27,-.46) {Boards and seeds};
+\node[anchor=east] at (54,-.46) {Positive favors recursion};
+\end{tikzpicture}
+\end{document}

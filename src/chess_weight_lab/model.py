@@ -2,9 +2,11 @@
 
 import hashlib
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
+import chess
 import numpy as np
 
 from .data import Position
@@ -99,8 +101,31 @@ def encode(
             chunks.append(model.hidden(prompts[i : i + batch]))
         features = np.concatenate(chunks)
         np.save(directory / f"{split}.npy", features, allow_pickle=False)
-        print(f"{split}: {len(positions)} positions, {len(features)} moves", flush=True)
+        logging.getLogger(__name__).info(
+            "%s: %d positions, %d moves", split, len(positions), len(features)
+        )
     np.save(directory / "rows.npy", model.rows, allow_pickle=False)
+
+
+def move(fen: str, folder: Path, seed: int) -> str:
+    board = chess.Board(fen)
+    if not board.is_valid() or board.is_game_over():
+        raise ValueError("Expected a legal nonterminal position")
+    legal = tuple(sorted(m.uci() for m in board.legal_moves))
+    with np.load(folder / "patches.npz", allow_pickle=False) as patches:
+        rows = patches["recursive"][seed]
+    model = FrozenModel()
+    if rows.shape != model.rows.shape or not np.isfinite(rows).all():
+        raise ValueError("Invalid checkpoint")
+    prompts = Position(board.fen(), legal, ()).prompts()
+    h = np.concatenate([model.hidden(prompts[i : i + 64]) for i in range(0, len(prompts), 64)])
+    return legal[int((h @ (rows[0] - rows[1])).argmax())]
+
+
+def validate_manifest(data: Path, directory: Path) -> None:
+    manifest = json.loads((directory / "run.json").read_text(encoding="utf-8"))
+    if manifest["sha256"] != fingerprint(data) or manifest["revision"] != REVISION:
+        raise ValueError("Dataset or model mismatch")
 
 
 def fingerprint(data: Path) -> str:

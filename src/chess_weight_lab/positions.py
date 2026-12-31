@@ -33,9 +33,11 @@ def sample(engine: chess.engine.SimpleEngine, rng: np.random.Generator) -> chess
     return chess.Board(board.fen())
 
 
-def label(engine: chess.engine.SimpleEngine, board: chess.Board) -> dict[str, int]:
+def label(
+    engine: chess.engine.SimpleEngine, board: chess.Board, nodes: int = NODES
+) -> dict[str, int]:
     lines = engine.analyse(
-        board, chess.engine.Limit(nodes=NODES), multipv=board.legal_moves.count(), game=object()
+        board, chess.engine.Limit(nodes=nodes), multipv=board.legal_moves.count(), game=object()
     )
     scores = {}
     for line in lines:
@@ -71,4 +73,6 @@ def generate(binary: Path, output: Path) -> None:
             "seed": SEED,
             "positions": records,
         }
-    output.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
+    output.write_text(
+        json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n"
+    )
