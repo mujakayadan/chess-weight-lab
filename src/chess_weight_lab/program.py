@@ -12,17 +12,21 @@ BOUND = 6
 NAMES = ("query 25", "value 25", "query 26", "value 26")
 
 
-def apply(state: np.ndarray, axes: list[int], steps: list[int]) -> np.ndarray:
-    if any(type(x) is not int for x in [*axes, *steps]):
-        raise ValueError("Expected integers")
-    if len(axes) != len(NAMES) or len(steps) != len(NAMES) or any(s not in STEPS for s in steps):
-        raise ValueError("Expected four bounded integer writes")
+def validate_state(state: np.ndarray) -> None:
     if (
         state.shape != (len(NAMES), RANK)
         or state.dtype.kind != "i"
         or np.any((state > BOUND) | (state < -BOUND))
     ):
         raise ValueError("Invalid parent state")
+
+
+def apply(state: np.ndarray, axes: list[int], steps: list[int]) -> np.ndarray:
+    if any(type(x) is not int for x in [*axes, *steps]):
+        raise ValueError("Expected integers")
+    if len(axes) != len(NAMES) or len(steps) != len(NAMES) or any(s not in STEPS for s in steps):
+        raise ValueError("Expected four bounded integer writes")
+    validate_state(state)
     changed = state.copy()
     for row, (axis, step) in enumerate(zip(axes, steps, strict=True)):
         if not 0 <= axis < state.shape[1]:

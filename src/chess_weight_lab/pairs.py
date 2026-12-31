@@ -65,7 +65,11 @@ def safe(board: chess.Board, moves: list[str], defender: int) -> int | None:
 
 
 def sample(
-    rng: np.random.Generator, piece: int, black: bool, blocked: bool = False, decoy: bool = False
+    rng: np.random.Generator,
+    piece: int,
+    black: bool,
+    blocked: bool = False,
+    decoy: bool = False,
 ) -> tuple[list[chess.Board], list[str]] | None:
     board = chess.Board(None)
     source, white, enemy = map(int, rng.choice(64, 3, replace=False))
@@ -104,7 +108,13 @@ def sample(
 
 
 def blockers(
-    board: chess.Board, moves: list[str], a: int, b: int, rng: np.random.Generator, decoy: bool
+    board: chess.Board,
+    moves: list[str],
+    a: int,
+    b: int,
+    rng: np.random.Generator,
+    decoy: bool,
+    behind: bool = False,
 ) -> tuple[list[chess.Board], list[str]] | None:
     defender = chess.square(chess.square_file(a), chess.square_rank(b))
     if board.piece_at(defender):
@@ -122,14 +132,15 @@ def blockers(
             return None
         changed = board.copy(stack=False)
         changed.set_piece_at(int(rng.choice(choices)), chess.Piece(chess.PAWN, board.turn))
-        if decoy:
+        if decoy or behind:
             other = b if target == a else a
+            start, middle = (other, defender) if behind else (defender, other)
             beyond = [
                 s
                 for s in chess.SQUARES
                 if 8 <= s < 56
                 and not changed.piece_at(s)
-                and chess.between(defender, s) & chess.BB_SQUARES[other]
+                and chess.between(start, s) & chess.BB_SQUARES[middle]
             ]
             if not beyond:
                 return None

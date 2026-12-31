@@ -2,6 +2,50 @@
 
 Can a language model learn a chess skill through repeated weight edits? We test this on Qwen3-1.7B and publish the positions and model decisions for each experiment.
 
+## Experiment 04 · Do chess repairs survive the next edit?
+
+[Paper (PDF)](paper/repair/main.pdf) · [LaTeX](paper/repair/main.tex) · [Boards, decisions and restart results](repair/)
+
+**All 114 immediate repairs survived.** Across three starting checkpoints and 12 rounds each, Qwen generated 120 positions where adding a harmless pawn turned a correct answer into a mistake. The editor accepted 34 updates. One round had no mistakes. Another proposal fixed six mistakes but broke a protected answer, so the entire proposal was rejected. One of those six recovered later.
+
+| Editor | Fixed immediately | Correct at end | Initial answers lost | Unseen altered pairs | Moving rook pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Starting checkpoint | — | — | — | 25.00% | 78.12% |
+| 32 attention coefficients | 0/113 | 0/113 | 0 | 25.00% | 78.12% |
+| Current batch only | 97/97 | 77/97 | 549 | 24.74% | 46.09% |
+| Full memory, strength 1 | 116/122 | 118/122 | 0 | **31.51%** | 77.08% |
+| Full memory, Qwen chooses strength | 114/120 | 115/120 | 0 | 27.34% | 74.48% |
+
+Qwen chooses the extra pawn square and selects an edit strength from measured options. A chess library checks immediate recaptures. A numerical solver writes a low-rank update to the final feed-forward projection (6,144 inputs, 2,048 outputs). Each edit must fix **every** new counterexample and preserve **every** correct answer in its protection set. Full memory starts with 2,172 correct answers across seeds and grows after each round. A fresh process reproduced all 5,376 final decisions. The weights answer the chess prompts without consulting a table of solutions.
+
+The editors see the same pawn placements within a seed but make different mistakes. Each test column requires both boards correct on 128 pairs per seed. To keep capture geometries separate from earlier studies, the new blocker positions use two attackers of the same type. Each starting checkpoint generates its own test pawn placements after training.
+
+**Transfer remains uncertain.** With Qwen choosing strength, the change on unseen altered pairs was +2.34 percentage points (95% paired interval −2.60 to +7.29). Fixed strength gained 6.51 points (+2.08 to +10.94). The model still lost previously solved moving-rook pairs outside memory. These exploratory results measure a single capture decision. They do not establish an Elo gain.
+
+### Reproduce Experiment 04
+
+The CPU report reconstructs the admission decision after each edit. The tests also check placement legality and the saved restart results. Run from the repository root with uv and Python 3.14.
+
+```sh
+uv sync --locked
+uv run --frozen python -m chess_weight_lab.repair_report
+uv run --frozen pytest
+```
+
+For GPU runs, follow Experiments 02 and 03 below to create matching adapters and decision traces. The runner checks each `continue-*.npz` file against the SHA-256 digest recorded in its Experiment 03 trace. Use `--history results/self-edit` for your own traces. Omitting it selects the published traces in `recursion/`, which require the exact reference adapters. We keep model weights local.
+
+Use a new output directory for the experiment. The first command writes the low-rank factors, attention state, memory mask and decision history after each round. The second starts an independent process, reconstructs all seen positions, verifies every answer, and replays the committed updates on held-out boards in order. It writes `recall.json`. Substitute your original checkpoint directory for `results/obstruction`.
+
+```sh
+uv run --frozen --extra gpu python -m chess_weight_lab.repair results/obstruction results/persistent --history results/self-edit
+uv run --frozen --extra gpu python -m chess_weight_lab.recall results/obstruction results/persistent --history results/self-edit
+uv run --frozen python -m chess_weight_lab.repair_report --directory results/persistent
+```
+
+In `repair/seed-*.json`, each bit records correctness on one board. The 1,024 initial bits follow the validation boards, then the original and modified source boards of Experiment 03. Each round appends 32 new boards and 32 modifications. A rejected proposal keeps the pre-edit answers. The CPU report gives differences in percentage points for each editor against the starting model (`arm_minus_parent_pp`) and full memory against each editor (`memory_minus_arm_pp`). Each difference includes a 95% interval from 10,000 paired resamples of positions, conditional on three seeds.
+
+To regenerate the tracked board file with seed 4190, run `uv run --frozen python -m chess_weight_lab.repair_data`. Compile `paper/repair/figures/knights.tex` with pdfLaTeX, then `paper/repair/main.tex` with pdfLaTeX and Biber.
+
 ## Experiment 03 · Can the model fix its own mistakes?
 
 [Three-page paper (PDF)](paper/recursion/main.pdf) · [LaTeX](paper/recursion/main.tex) · [Boards, programs and replay](recursion/)
