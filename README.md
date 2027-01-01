@@ -2,6 +2,52 @@
 
 Can a language model learn a chess skill through repeated weight edits? We test this on Qwen3-1.7B and publish the positions and model decisions for each experiment.
 
+## Experiment 08 · Can short mates teach mate in three?
+
+[Paper (PDF)](paper/mates/main.pdf) · [LaTeX](paper/mates/main.tex) · [Puzzles and decisions](mates/) · [All 128 solutions (PGN)](mates/solutions.pgn?raw=true) · [13 Qwen solutions (PGN)](mates/proofs.pgn?raw=true)
+
+**No attention-edited model completed a mate in three.** These policies also missed every mate in two. We trained from the pinned Qwen3-1.7B base on 128 mates in one and 160 mates in two. The 64 validation puzzles were also limited to those depths. No winning continuation crossed the training, validation or test partitions, including under rotations and reflections. Pretraining exposure is unknown.
+
+Every test starts with White to move in king and rook or queen against king. The first move must be the unique fastest key. Full credit also requires checkmate within the deadline against every legal Black defense. The model chooses again at each White turn.
+
+| Policy | Mate in one completed | Mate in two completed | Mate in three first move | Mate in three completed |
+| --- | ---: | ---: | ---: | ---: |
+| Original Qwen | 14.58% | 0% | 3.12% | 0% |
+| Joint attention edits | 9.03% | 0% | 3.12% | 0% |
+| Sequential feedback | 6.94% | 0% | 3.39% | 0% |
+| Feedback with replay | 9.03% | 0% | 3.39% | 0% |
+| Frozen Qwen, fitted readout on squares | 52.08% | 6.25% | 15.62% | 0% |
+| Frozen Qwen, fitted readout on move consequences | 100% | 79.17% | 17.97% | 10.16% |
+| Linear model on move consequences | 100% | 100% | 43.75% | 32.81% |
+
+The test has 48 puzzles at each shallow depth and 128 at depth three. Attention results average three seeds. Uniform legal moves find the first move of a mate in three 4.27% of the time in expectation. Choosing a random king move scores 8.44%.
+
+**What helped?** In a separate exploratory test we ranked moves individually. Supplying check status, reply count, capture availability and geometry after each candidate let a learned scoring layer on frozen Qwen states complete 13 of 128 puzzles. All 13 were rook endings. A linear model using those facts directly solved 42. These results show how far a one-move heuristic can go. They provide little evidence of three-move planning.
+
+Puzzle 104 in the PGNs is the one Qwen solution whose winning first move had an unseen pattern of consequences. The model plays Kf3, then Rd5 against Kh4 or Rd1 against Kh2. Both branches finish on the third move.
+
+### Reproduce Experiment 08
+
+The CPU audit regenerates the exact mate tables, checks the splits, replays the saved decisions and fits the linear control. The independent table check compares the recurrences with legal moves in 96,152 symmetry classes distinguished by material and turn.
+
+```sh
+uv sync --locked
+uv run --frozen python -m chess_weight_lab.mate_table
+uv run --frozen python -m chess_weight_lab.mate_report
+uv run --frozen pytest
+```
+
+The GPU run uses a new output directory. Training opens only `mates/lessons.json`. Evaluation reloads the selected adapters, verifies their validation answers and scores the test trees. The probe fits two scoring layers on shallow data before evaluating the deeper puzzles. The reference run used one RTX 5070.
+
+```sh
+uv run --frozen --extra gpu python -m chess_weight_lab.mate_train train results/mates
+uv run --frozen --extra gpu python -m chess_weight_lab.mate_train evaluate results/mates
+uv run --frozen --extra gpu python -m chess_weight_lab.mate_probe results/mates
+uv run --frozen python -m chess_weight_lab.mate_report --directory results/mates --proofs
+```
+
+Run `uv run --frozen python -m chess_weight_lab.mate_data` to regenerate the puzzle files and `solutions.pgn`. The `--proofs` flag writes successful readout lines to `proofs.pgn` in the report directory. Answer indices refer to the hash-ordered legal moves at each sorted decision node. The training trace records correctness in depth order. Compile `paper/mates/figures/defenses.tex` with pdfLaTeX, then `paper/mates/main.tex` with pdfLaTeX and Biber.
+
 ## Experiment 07 · Can a model infer queen movement?
 
 [Paper (PDF)](paper/composition/main.pdf) · [LaTeX](paper/composition/main.tex) · [Paths and model answers](composition/)

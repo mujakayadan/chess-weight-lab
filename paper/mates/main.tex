@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,titlesec,tikz}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3,giveninits=true,url=false]{biblatex}
+\addbibresource{refs.bib}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{00786E}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Can short mates teach mate in three?},pdfauthor={Chess Weight Lab}}
+\title{Can short mates teach mate in three?}
+\author{Chess Weight Lab}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}CHESS WEIGHT LAB}
+\fancyhead[R]{\small\sffamily\color{ink}EXPERIMENT 08 \quad / \quad MATE DEPTH}
+\fancyfoot[L]{\small\href{https://github.com/mujakayadan/chess-weight-lab}{\sffamily github.com/mujakayadan/chess-weight-lab}}
+\fancyfoot[R]{\small\sffamily\thepage}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\makeatletter
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}\@title\par}
+{\sffamily\color{teal}\@author\quad / \quad Qwen3-1.7B / Exact endgames / 128 held-out puzzles\par}
+\makeatother
+
+\begin{abstract}
+We train only on exact mates in one and two, then test 128 mates in
+three against every legal defense. Qwen3-1.7B with attention edits
+completed none. These policies also failed every mate-in-two test.
+A separate scoring layer trained on frozen Qwen states completed 13
+mates in three when given immediate move consequences. All 13 were
+rook endings. A linear model using the same facts directly completed
+42. The results support limited transfer of a move heuristic and give
+little evidence of independent three-move planning.
+\end{abstract}
+
+\section{One move, two plans}
+White to play. In Figure~1 the only way to force mate in three is
+to bring the king to f3. Black can go up or down the h-file. A policy
+that continues correctly against only one defense fails the puzzle.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.99\linewidth]{figures/defenses.pdf}
+\caption{Puzzle 104. The first board shows the key. The others show
+the positions before the final move in each branch. The dashed line
+marks the check. Both continuations come from the frozen Qwen
+readout supplied with immediate move consequences.}
+\end{figure}
+
+On this position the original model chose Rd8. The readout trained
+on square names chose Rb6. The readout trained on move consequences
+chose Kf3 and completed both lines. Of its 13 solutions, this was the
+only one whose first move had a consequence pattern absent from training.
+
+\textbf{Scope.} We measure a policy that answers afresh at each turn.
+The evaluator supplies the opponent's replies. Success requires a
+winning strategy, without requiring the model to verbalize a proof.
+We start from the published Qwen revision. The laboratory edits
+never see a mate-in-three puzzle during fitting or selection.
+Pretraining exposure to chess positions is unknown.
+\newpage
+
+\section{Generating a depth holdout}
+We use White king and rook or queen against a bare black king. We
+construct a bounded endgame table by working backward from checkmate.
+Black can capture an unprotected slider to draw. Stalemate also
+refutes a mate. A Black position is winning for White if already
+mated or if it has legal replies and every reply leads to a White
+win within the remaining budget. At a White position one winning
+move suffices. The earliest winning round gives exact depth.
+
+We checked both recurrences against \texttt{python-chess} legal moves
+on 96,152 positions distinguished by material and turn after grouping
+board symmetries. We also verified the table under all eight rotations
+and reflections. Roots must have one fastest winning move. Every mate
+in three must allow at least two replies to it.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Exact depth & Fit & Validation & Test & Test defenses after the key\\
+\midrule
+One & 128 & 32 & 48 & None\\
+Two & 160 & 32 & 48 & One per puzzle\\
+Three & 0 & 0 & 128 & 104 with two, 21 with three, 3 with four\\
+\bottomrule
+\end{tabular}
+\caption{Half of each cell consists of rook endings. The rest are queen
+endings. Each root is a distinct symmetry class.}
+\end{table}
+
+\textbf{Separation.} We enumerate all winning continuations within
+the budget, allowing a defender to shorten the mate. No White decision
+in these trees crosses partitions, even up to symmetry. Within a split,
+roots can share continuations. To preserve enough shallow examples,
+a proposed deep root must leave at least 160 eligible two-move roots
+per material during sampling. This produces a selected endgame
+distribution. The 224 test roots require 862 distinct decision nodes,
+including the remaining budget in the node identity.
+
+\textbf{Task.} As in work on learned chess policies~\cite{ruoss2024amortized},
+we ask how much planning can be expressed in move choice. Qwen receives
+piece coordinates and every legal move in a position-dependent hash
+order. We average the corresponding letter logits across that order
+and its reverse. Neither the depth nor the solution is in the prompt.
+
+\textbf{Two scores.} We count the correct first move separately from
+full conversion. For the latter we follow the policy's chosen move,
+reject a move outside the winning set, and require every legal Black
+reply to convert recursively. A single missed branch fails the root.
+We export an example complete solution for every deep puzzle and a
+separate PGN containing the successful readout's actual choices.
+\newpage
+
+\section{Attention edits and retention}
+We apply rank-eight updates~\cite{hu2021lora} to query and value
+projections at layers 25 and 26 (zero-based). We train with
+cross entropy over legal moves using AdamW, learning rate 0.001,
+gradient norm limit one and batches of eight puzzles. Seeds are
+31, 61 and 97. Every full training schedule takes 180 optimizer steps.
+
+\textbf{Joint training} mixes batches of both depths for five epochs.
+The sequential schedules first train for five epochs on mate in one
+and reload the best checkpoint. They triple the weight of errors
+from the preceding pass, normalizing within each batch. Feedback alone
+then trains for five epochs on mate in two. Replay uses four epochs
+on mate in two, each with five additional batches from depth one.
+We favor batches with the most losses among answers correct at the
+end of the first stage, randomizing ties. Selection uses the earliest
+highest validation count at depth one for the first stage and across
+both shallow depths for the final models.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Complete} & \multicolumn{3}{c}{Mate in three}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Policy & One & Two & First move & Correct by seed & Complete\\
+\midrule
+Original & 14.58 & 0 & 3.12 & 4 & 0\\
+One only & 11.81 & 0 & 2.34 & 4, 3, 2 & 0\\
+Joint & 9.03 & 0 & 3.12 & 3, 5, 4 & 0\\
+Feedback & 6.94 & 0 & 3.39 & 7, 3, 3 & 0\\
+Replay & 9.03 & 0 & 3.39 & 4, 7, 2 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Percentages except for first-move counts by seed, each out
+of 128. The unmodified model is a single shared baseline.}
+\end{table}
+
+Replay gained 0.26 percentage points over joint training on first
+moves (95\% interval $-2.60$ to $3.12$). We averaged paired differences
+over the fixed seeds and resampled 128 roots 10,000 times. This
+descriptive interval does not capture seed variation or dependence
+between puzzles with shared continuations.
+
+\textbf{Shortcuts and forgetting.} Uniform legal choice would find
+4.27\% of the first moves in expectation. A uniform king move would
+find 8.44\%. King moves solve 77 of the 128 first decisions. At depth
+one the first-stage checkpoints solved 17 of 144 test trials. Feedback
+lost 16 of those successes and gained nine others. Replay lost 14 and
+gained ten. Even supplying the correct first move at depth three left
+every attention policy unable to finish any puzzle against all replies.
+
+Failure at depth two makes the depth-three result hard to attribute to
+planning alone. We therefore added the following exploratory controls.
+\newpage
+
+\section{What changes when the model sees consequences?}
+We score each legal move separately using the last hidden state of
+frozen Qwen. An untuned baseline uses the Yes minus No output margin.
+A learned linear readout fits the winning move indicator by ridge
+regression after centering hidden states within each puzzle. We scale
+the penalty by the Gram matrix trace and select among $10^{-5}$,
+$10^{-3}$ and $10^{-1}$ on shallow validation. Both views selected
+$10^{-5}$. No additional test examples enter training.
+
+The first view names squares and the candidate move. In the second,
+a rules library plays that move and reports whether the king moved,
+whether Black can capture, the slider's distance to each king, the two
+sorted coordinate gaps between kings, check status and legal reply
+count. This supplies one ply of computation. Check with no legal reply
+directly identifies mate in one. A conditional logit control fits these
+facts directly with indicators for king gaps and the check and reply
+count combination. It uses no language model.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Complete out of 48} & \multicolumn{2}{c}{Mate in three out of 128}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Move scorer & One & Two & First move & Complete\\
+\midrule
+Yes/No, squares & 8 & 0 & 5 & 0\\
+Fitted readout, squares & 25 & 3 & 20 & 0\\
+Yes/No, consequences & 0 & 0 & 22 & 0\\
+Fitted readout, consequences & 48 & 38 & 23 & 13\\
+Direct consequence model & 48 & 48 & 56 & 42\\
+\bottomrule
+\end{tabular}
+\caption{One deterministic policy per row. The fitted readout with
+consequences solved 13 of 64 rook endings and zero of 64 queen endings.}
+\end{table}
+
+The readout and the direct model found only king moves among their
+correct first moves at depth three. Although whole boards are disjoint,
+94 correct first moves had feature vectors seen somewhere among training
+candidates. On the other 34 puzzles the readout found five keys and
+finished one puzzle. The direct model found five and finished five.
+
+\section{Conclusion}
+The direct model outperformed every Qwen policy. The successful cases
+show that some local move preferences transfer to longer mates. They
+do not establish that the transformer learned to search three moves
+ahead. A follow-up should balance king and slider keys and hold out
+entire families of move consequences.
+
+\begingroup\footnotesize\setlength{\bibitemsep}{1pt}\printbibliography\endgroup
+\end{document}
