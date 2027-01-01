@@ -55,6 +55,9 @@ class Tail:
         ]
 
     def cache(self, pairs: list[Pair]) -> list[Batch]:
+        return self.cache_texts([s for pair in pairs for s in prompts(pair)], 4 * BATCH)
+
+    def cache_texts(self, texts: list[str], batch_size: int) -> list[Batch]:
         batches = []
 
         def capture(_layer: Any, args: tuple, kwargs: dict) -> None:
@@ -63,15 +66,16 @@ class Tail:
         hook = self.layers[0].register_forward_pre_hook(capture, with_kwargs=True)
         try:
             with torch.no_grad():
-                for i in range(0, len(pairs), BATCH):
-                    texts = [s for pair in pairs[i : i + BATCH] for s in prompts(pair)]
-                    inputs = self.tokenizer(texts, return_tensors="pt", padding=True).to("cuda")
+                for i in range(0, len(texts), batch_size):
+                    inputs = self.tokenizer(
+                        texts[i : i + batch_size], return_tensors="pt", padding=True
+                    ).to("cuda")
                     self.body(**inputs, use_cache=False)
         finally:
             hook.remove()
         return batches
 
-    def score(self, batch: Batch, full: bool = False) -> Any:
+    def last_hidden(self, batch: Batch, full: bool = False) -> Any:
         if full:
             hidden = self.body(**batch.inputs, use_cache=False).last_hidden_state
         else:
@@ -79,7 +83,10 @@ class Tail:
             for layer in self.layers:
                 hidden = layer(hidden, **batch.kwargs)
             hidden = self.body.norm(hidden)
-        logits = (hidden[:, -1].float() @ self.direction).view(-1, 2, 2)
+        return hidden[:, -1].float()
+
+    def score(self, batch: Batch, full: bool = False) -> Any:
+        logits = (self.last_hidden(batch, full) @ self.direction).view(-1, 2, 2)
         return (logits[:, :, 0] - logits[:, :, 1]) / 2
 
     def evaluate(self, batches: list[Batch]) -> np.ndarray:

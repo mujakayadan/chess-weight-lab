@@ -1,0 +1,44 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{04786D}
+\definecolor{light}{HTML}{EFF4F6}
+\definecolor{dark}{HTML}{BBCED6}
+\definecolor{rust}{HTML}{B44628}
+\begin{document}
+\begin{tikzpicture}[x=0.64cm,y=0.64cm,font=\sffamily\bfseries, text=ink,
+whitepiece/.style={circle,fill=white,draw=ink,minimum size=14pt,inner sep=0pt},
+blackpiece/.style={circle,fill=ink,text=white,minimum size=14pt,inner sep=0pt}]
+\foreach \dx/\choice in {0/Straight,10/Diagonal,20/Off axis}{
+\begin{scope}[shift={(\dx,0)}]
+\foreach \i in {1,...,8}{
+  \foreach \j in {1,...,8}{
+    \pgfmathtruncatemacro{\parity}{mod(\i+\j,2)}
+    \ifnum\parity=0 \fill[dark] (\i-.5,\j-.5) rectangle ++(1,1);
+    \else \fill[light] (\i-.5,\j-.5) rectangle ++(1,1);\fi}
+  \node[font=\small\sffamily] at (.12,\i) {\i};}
+\foreach \f [count=\i] in {a,b,c,d,e,f,g,h}
+  \node[font=\small\sffamily] at (\i,.10) {\f};
+\node at (4.5,9.3) {\Large \choice};
+\ifnum\dx=0
+  \draw[teal,->,line width=2.4pt] (2,4)--(2,1);
+  \node[whitepiece] at (2,4) {Q};
+  \node[blackpiece] at (4,3) {X};
+  \draw[rust,densely dashed,line width=1.3pt] (2,3) circle (.38);
+  \node[teal] at (4.5,-.8) {\large b4 to b1 \quad Yes};
+\else\ifnum\dx=10
+  \draw[teal,->,line width=2.4pt] (5,2)--(7,4);
+  \node[whitepiece] at (5,2) {Q};
+  \node[blackpiece] at (7,1) {X};
+  \draw[rust,densely dashed,line width=1.3pt] (6,3) circle (.38);
+  \node[teal] at (4.5,-.8) {\large e2 to g4 \quad Yes};
+\else
+  \draw[rust,->,line width=2.4pt] (5,8)--(8,7);
+  \node[whitepiece] at (5,8) {Q};
+  \node[blackpiece] at (3,2) {X};
+  \node[rust] at (4.5,-.8) {\large e8 to h7 \quad No};
+\fi\fi
+\end{scope}}
+\end{tikzpicture}
+\end{document}
