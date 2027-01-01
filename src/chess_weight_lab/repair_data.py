@@ -26,6 +26,22 @@ def existing() -> set[tuple[str, ...]]:
     return prior() | {geometry(p.moves) for split in load().values() for p in split}
 
 
+def attackers(board: chess.Board, kind: int, a: int, b: int, rng: np.random.Generator) -> list[str]:
+    for sq in (a, b):
+        board.set_piece_at(sq, chess.Piece(chess.PAWN, not board.turn))
+    moves = []
+    for target in (a, b):
+        reverse = chess.Board(None)
+        reverse.set_piece_at(target, chess.Piece(kind, board.turn))
+        origins = [s for s in reverse.attacks(target) if not board.piece_at(s)]
+        if not origins:
+            return []
+        origin = int(rng.choice(origins))
+        board.set_piece_at(origin, chess.Piece(kind, board.turn))
+        moves.append(chess.Move(origin, target).uci())
+    return moves
+
+
 def twin(
     rng: np.random.Generator, black: bool, rear: bool, diagonal: bool = False
 ) -> tuple[list[chess.Board], list[str]] | None:
@@ -39,18 +55,9 @@ def twin(
     if black:
         board.turn = chess.BLACK
     kind = int(rng.integers(2, 6))
-    for sq in (a, b):
-        board.set_piece_at(sq, chess.Piece(chess.PAWN, not board.turn))
-    moves = []
-    for target in (a, b):
-        reverse = chess.Board(None)
-        reverse.set_piece_at(target, chess.Piece(kind, board.turn))
-        origins = [s for s in reverse.attacks(target) if not board.piece_at(s)]
-        if not origins:
-            return None
-        origin = int(rng.choice(origins))
-        board.set_piece_at(origin, chess.Piece(kind, board.turn))
-        moves.append(chess.Move(origin, target).uci())
+    moves = attackers(board, kind, a, b, rng)
+    if not moves:
+        return None
     for color in (chess.WHITE, chess.BLACK):
         sq = int(rng.integers(64))
         if board.piece_at(sq):

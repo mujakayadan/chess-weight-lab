@@ -1,0 +1,40 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{04786D}
+\definecolor{light}{HTML}{EFF4F6}
+\definecolor{dark}{HTML}{BBCED6}
+\begin{document}
+\begin{tikzpicture}[x=0.64cm,y=0.64cm,font=\sffamily\bfseries, text=ink,
+whitepiece/.style={circle,fill=white,draw=ink,minimum size=14pt,inner sep=0pt},
+blackpiece/.style={circle,fill=ink,text=white,minimum size=14pt,inner sep=0pt}]
+\foreach \dx/\choice in {0/Rxa5+,10/Rxg6+}{
+\begin{scope}[shift={(\dx,0)}]
+\foreach \i in {1,...,8}{
+  \foreach \j in {1,...,8}{
+    \pgfmathtruncatemacro{\parity}{mod(\i+\j,2)}
+    \ifnum\parity=0 \fill[dark] (\i-.5,\j-.5) rectangle ++(1,1);
+    \else \fill[light] (\i-.5,\j-.5) rectangle ++(1,1);\fi}
+  \node[font=\small\sffamily] at (.12,\i) {\i};}
+\foreach \f [count=\i] in {a,b,c,d,e,f,g,h}
+  \node[font=\small\sffamily] at (\i,.10) {\f};
+\ifnum\dx=0
+  \draw[teal,line width=2pt] (2,5)--(1,5);
+  \draw[teal,densely dashed,line width=1.5pt] (1,5)--(1,2);
+  \node[teal] at (4.5,9.12) {King on a2 \quad \choice};
+  \node[blackpiece,draw=teal,line width=1.4pt] at (1,2) {K};
+\else
+  \draw[teal,line width=2pt] (4,6)--(7,6);
+  \draw[teal,densely dashed,line width=1.5pt] (7,6)--(7,1);
+  \node[teal] at (4.5,9.12) {King on g1 \quad \choice};
+  \node[blackpiece,draw=teal,line width=1.4pt] at (7,1) {K};
+\fi
+\foreach \x/\y/\p in {1/5/P,7/6/P}
+  \node[blackpiece] at (\x,\y) {\p};
+\node[whitepiece] at (2,5) {R};
+\node[whitepiece] at (4,6) {R};
+\node[whitepiece] at (6,4) {K};
+\end{scope}}
+\end{tikzpicture}
+\end{document}
