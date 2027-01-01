@@ -1,0 +1,1535 @@
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4R3/8/8/4K3/6k1 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kf2 Kh2 3. Rh5# ) ( 1... Kf1 2. Kg3 Kg1 3. Re1# ) 2. Re1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/7R/8/3K4/k7/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc4 Ka5 ( 1... Ka3 2. Rh2 Ka4 3. Ra2# ) 2. Rh6 Ka4 3. Ra6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/2Q5/3K4/5k2/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qg4 Kf1 ( 1... Ke1 2. Qe2# ) 2. Ke3 Ke1 3. Qe2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5Q2/3K4/1k6/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb3+ Ka6 ( 1... Ka5 2. Kc5 Ka6 3. Qb6# ) 2. Kc6 Ka7 ( 2... Ka5 3. Qa3# ) 3. Qb7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/Q7/8/8/8/5K2/8/3k4 w - - 0 1"]
+[SetUp "1"]
+
+1. Qa2 Ke1 ( 1... Kc1 2. Ke3 Kd1 3. Qb1# ) 2. Qe2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3k4/8/4K3/8/8/1Q6/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb7+ Ke8 ( 1... Kd8 2. Kd6 Ke8 3. Qe7# ) 2. Ke6 Kf8 ( 2... Kd8 3. Qb8# ) 3. Qf7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/Q7/8/8/7k/8/4K3/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qg7 Kh5 ( 1... Kh3 2. Kf3 Kh4 ( 2... Kh2 3. Qg2# ) 3. Qg4# ) 2. Kf3 Kh4 3. Qg4# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7R/8/8/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) 2. Re8 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2K5/5Q2/k7/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb3 Ka7 ( 1... Ka5 2. Kc7 Ka6 3. Qa4# ) 2. Qb7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5k2/8/4QK2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qc7+ Kg8 ( 1... Kf8 2. Kf6 Kg8 ( 2... Ke8 3. Qc8# ) 3. Qg7# ) ( 1... Ke8 2. Ke6 Kf8 3. Qf7# ) 2. Kf6 Kh8 ( 2... Kf8 3. Qb8# ) 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/1K6/8/8/8/6R1 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc6 Kd8 ( 1... Kb8 2. Ra1 Kc8 3. Ra8# ) 2. Re1 Kc8 3. Re8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/4K3/7k/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Ra2 Kh4 3. Rh2# ) 2. Ra6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "13"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/1Q1K4/8/2k5/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke3 Kd1 ( 1... Kc1 2. Kd3 Kd1 3. Qb1# ) 2. Qb1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1R6/8/4K2k/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf6 Kh7 ( 1... Kh5 2. Rb4 Kh6 3. Rh4# ) 2. Ra8 Kh6 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "15"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5Q2/8/8/k7/8/3K4/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb8 Ka6 ( 1... Ka4 2. Kc4 Ka5 ( 2... Ka3 3. Qb3# ) 3. Qa7# ) 2. Kc4 Ka5 3. Qa7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/8/8/7Q/3k4 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd4 Ke1 ( 1... Kc1 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# ) 2. Ke3 Kf1 ( 2... Kd1 3. Qd2# ) 3. Qf2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/7k/4K3/8/2R5 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Rc2 Kh4 3. Rh2# ) 2. Rc6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "18"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/4k3/2K5/Q7/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qf5 Ke8 ( 1... Kd8 2. Qd7# ) 2. Kd6 Kd8 3. Qd7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7k/4K3/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf6 Kh7 ( 1... Kh5 2. Ra4 Kh6 3. Rh4# ) 2. Ra8 Kh6 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3QK3/6k1/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qg1+ Kh4 ( 1... Kh3 2. Kf3 Kh4 3. Qg4# ) 2. Kf4 Kh5 ( 2... Kh3 3. Qg3# ) 3. Qg5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4R3/8/8/8/1K6/8/k7/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka3 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Ra8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "22"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4K3/8/8/6Q1/2k5 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd4 Kd1 ( 1... Kb1 2. Kc3 Kc1 ( 2... Ka1 3. Qb2# ) 3. Qc2# ) 2. Kd3 Ke1 ( 2... Kc1 3. Qc2# ) 3. Qe2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4K1R1/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb4 Kd1 3. Rb1# ) 2. Rf4 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2Q5/8/8/8/3K4/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Qf5 Kd1 3. Qf1# ) ( 1... Ka1 2. Kc2 Ka2 3. Qa6# ) 2. Qb7 Ka3 ( 2... Ka1 3. Qb2# ) 3. Qa6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "25"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/R7/8/8/4K3/8/6k1 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kf2 Kh2 3. Rh6# ) ( 1... Kf1 2. Ra1# ) 2. Ra1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "26"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3K4/k7/8/8/7R/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rh3 Ka5 3. Ra3# ) 2. Rh7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "27"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1R6/8/8/8/4K3/8/8/4k3 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke3 Kf1 ( 1... Kd1 2. Rc8 Ke1 3. Rc1# ) 2. Rg8 Ke1 3. Rg1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "28"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5R2/8/8/8/k2K4/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka4 ( 1... Ka2 2. Rf1 Ka3 3. Ra1# ) 2. Rf5 Ka3 3. Ra5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "29"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3k4/8/8/3K4/8/7R/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd6 Ke8 ( 1... Kc8 2. Rb3 Kd8 3. Rb8# ) 2. Rf3 Kd8 3. Rf8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "30"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/4KQ2/8/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd6 Kd8 ( 1... Kb8 2. Kc6 Kc8 ( 2... Ka8 3. Qb7# ) 3. Qc7# ) 2. Qd7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "31"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6R1/8/8/5K2/8/7k/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf3 Kh3 ( 1... Kh1 2. Kf2 Kh2 3. Rh7# ) 2. Rh7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "32"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/1R6/3K4/8/k7/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka3 ( 1... Ka1 2. Kc2 Ka2 3. Ra5# ) 2. Ra5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "33"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/7k/4K3/1R6 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Ra1 Kh3 3. Rh1# ) 2. Rb5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "34"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3R4/8/3K4/1k6 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Kb3 Kb1 3. Rd1# ) ( 1... Ka1 2. Kb3 Kb1 3. Rd1# ) 2. Rd1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "35"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/K7/8/8/5Q2/1k6 w - - 0 1"]
+[SetUp "1"]
+
+1. Kb4 Kc1 ( 1... Ka1 2. Ka3 Kb1 3. Qb2# ) 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "36"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/1K6/8/8/8/5R2 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc6 Kd8 ( 1... Kb8 2. Ra1 Kc8 3. Ra8# ) 2. Re1 Kc8 3. Re8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "37"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "6Q1/3k4/8/2K5/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qf7+ Kd8 ( 1... Kc8 2. Kc6 Kd8 ( 2... Kb8 3. Qb7# ) 3. Qd7# ) 2. Kb6 Kc8 3. Qc7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "38"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/4K2k/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Ra2 Kh4 3. Rh2# ) 2. Ra6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "39"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2R5/8/8/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Kb3 Ka1 3. Rc1# ) 2. Re8 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "40"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2R5/8/8/8/7k/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Rc2 Kh4 3. Rh2# ) 2. Rc6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "41"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7R/8/3K4/8/8/k7 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka2 ( 1... Kb1 2. Ra6 Kc1 3. Ra1# ) 2. Rh1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "42"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/k7/8/3K4/8/8/8/4R3 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc6 Kb8 ( 1... Ka8 2. Kb6 Kb8 3. Re8# ) ( 1... Ka6 2. Ra1# ) 2. Ra1 Kc8 3. Ra8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "43"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/5K2/8/7k/5Q2 w - - 0 1"]
+[SetUp "1"]
+
+1. Qe2+ Kh3 ( 1... Kh1 2. Kf3 Kg1 3. Qg2# ) ( 1... Kg1 2. Kf3 Kh1 3. Qg2# ) 2. Qa2 Kh4 3. Qh2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "44"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3K4/1k6/8/7Q/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb3+ Ka6 ( 1... Ka5 2. Kc5 Ka6 3. Qb6# ) 2. Kc6 Ka7 ( 2... Ka5 3. Qa3# ) 3. Qb7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "45"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7R/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra6 Kc1 3. Ra1# ) 2. Re6 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "46"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/6Q1/8/8/k7/8/3K4 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb6 Ka4 ( 1... Ka2 2. Kc2 Ka3 ( 2... Ka1 3. Qa5# ) 3. Qa5# ) 2. Kc2 Ka3 3. Qa5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "47"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3Q4/8/8/8/8/1k6/3K4 w - - 0 1"]
+[SetUp "1"]
+
+1. Qd3 Ka2 ( 1... Ka1 2. Kc2 Ka2 3. Qa6# ) 2. Kc1 Ka1 3. Qa3# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "48"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/7R/8/3K4/8/1k6 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Rh1# ) ( 1... Ka1 2. Kb3 Kb1 3. Rh1# ) 2. Rh1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "49"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/6K1/8/7k/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf3 Kh3 ( 1... Kh1 2. Kf2 Kh2 3. Rh8# ) ( 1... Kg1 2. Rh8 Kf1 3. Rh1# ) 2. Rh8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "50"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k7/3K4/6R1/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rc3 Ka5 3. Ra3# ) 2. Rg7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "51"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6k1/8/5K2/8/3Q4/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qd7+ Kh8 ( 1... Kg8 2. Kf6 Kh8 ( 2... Kf8 3. Qc8# ) 3. Qg7# ) ( 1... Kf8 2. Kf6 Kg8 3. Qg7# ) ( 1... Kh6 2. Qa7 Kh5 3. Qh7# ) 2. Kf6 Kg8 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "52"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/3K4/8/8/8/6R1 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc6 Kd8 ( 1... Kb8 2. Ra1 Kc8 3. Ra8# ) 2. Re1 Kc8 3. Re8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "53"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/K7/8/5Q2/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qf7 Kd8 ( 1... Kb8 2. Kb6 Kc8 ( 2... Ka8 3. Qa7# ) 3. Qc7# ) 2. Kb6 Kc8 3. Qc7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "54"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/1k6/3K4/8/6Q1/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb7+ Ka5 ( 1... Ka4 2. Kc4 Ka5 ( 2... Ka3 3. Qb3# ) 3. Qa7# ) 2. Kc3 Ka4 3. Qa6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "55"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5k2/8/8/4K3/8/8/8/2R5 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf6 Kg8 ( 1... Ke8 2. Rd1 Kf8 3. Rd8# ) 2. Rh1 Kf8 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "56"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k2K4/8/8/8/3R4 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rd3 Ka5 3. Ra3# ) 2. Rd7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "57"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/k7/5Q2/2K5/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb7 Ka5 ( 1... Ka3 2. Qb3# ) 2. Kc3 Ka4 3. Qa6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "58"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/k2K4/8/8/7R/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc6 Ka7 ( 1... Ka5 2. Rh4 Ka6 3. Ra4# ) 2. Rh8 Ka6 3. Ra8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "59"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3K4/1k6/8/7Q/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb5+ Ka8 ( 1... Ka7 2. Kc7 Ka8 3. Qa4# ) 2. Kc7 Ka7 3. Qa4# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "60"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/4Q3/6k1/8/8/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf4 Kh6 ( 1... Kh5 2. Qg5# ) 2. Kf5 Kh5 3. Qg5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "61"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/4K1k1/2Q5/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qg1+ Kh7 ( 1... Kh6 2. Kf6 Kh7 ( 2... Kh5 3. Qg5# ) 3. Qg7# ) ( 1... Kh5 2. Kf5 Kh6 ( 2... Kh4 3. Qg4# ) 3. Qg6# ) 2. Kf6 Kh8 ( 2... Kh6 3. Qg6# ) 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "62"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/k2KR3/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc2 Ka3 ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Re4 Ka2 3. Ra4# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "63"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5R2/8/8/3K4/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb7 Kd1 3. Rb1# ) 2. Rf3 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "64"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/K7/8/8/8/5Q2/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qf7 Kd8 ( 1... Kb8 2. Qb7# ) 2. Kb6 Kc8 3. Qc7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "65"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5Q2/8/8/8/8/2K5/4k3/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qf4 Ke1 ( 1... Kd1 2. Qd2# ) 2. Kd3 Kd1 3. Qd2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "66"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/3K4/4R3/1k6 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Kc1 ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Re1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "67"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4Q3/3K4/8/3k4/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qh2+ Ke1 ( 1... Kd1 2. Kd3 Ke1 ( 2... Kc1 3. Qc2# ) 3. Qe2# ) ( 1... Kc1 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# ) 2. Ke3 Kf1 ( 2... Kd1 3. Qd2# ) 3. Qf2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "68"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/6k1/4Q3/5K2/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qe5 Kh4 ( 1... Kh3 2. Qg3# ) 2. Kf3 Kh3 3. Qg3# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "69"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6k1/4K3/8/8/Q7/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qg3+ Kh8 ( 1... Kf8 2. Qg1 Ke8 3. Qg8# ) ( 1... Kh7 2. Kf6 Kh8 ( 2... Kh6 3. Qg6# ) 3. Qg7# ) ( 1... Kh6 2. Kf6 Kh7 ( 2... Kh5 3. Qg5# ) 3. Qg7# ) 2. Kf6 Kh7 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "70"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/4K3/7k/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf5 Kh6 ( 1... Kh4 2. Ra3 Kh5 3. Rh3# ) 2. Ra7 Kh5 3. Rh7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "71"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/R7/8/8/8/4K3/6k1 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kf2 Kh2 3. Rh6# ) ( 1... Kf1 2. Ra1# ) 2. Ra1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "72"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7R/8/8/8/8/3K4/8/1k6 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Rh1# ) ( 1... Ka1 2. Kb3 Kb1 3. Rh1# ) 2. Rh1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "73"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/1k6/8/5Q2/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb2+ Ka5 ( 1... Ka4 2. Kc4 Ka5 3. Qb5# ) 2. Kc5 Ka6 ( 2... Ka4 3. Qa2# ) 3. Qb6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "74"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4R3/8/8/8/3K4/k7/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka4 ( 1... Ka2 2. Re1 Ka3 3. Ra1# ) 2. Re5 Ka3 3. Ra5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "75"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/8/4K3/8/6k1 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kf2 Kh2 3. Rh5# ) ( 1... Kf1 2. Rd1# ) 2. Rd1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "76"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6k1/8/5K2/5Q2/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qc7+ Kh8 ( 1... Kg8 2. Kf6 Kh8 ( 2... Kf8 3. Qb8# ) 3. Qg7# ) ( 1... Kf8 2. Kf6 Kg8 ( 2... Ke8 3. Qc8# ) 3. Qg7# ) ( 1... Kh6 2. Qa7 Kh5 3. Qh7# ) 2. Kf6 Kg8 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "77"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/Q7/8/8/1K6/8/1k6/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qf2+ Kc1 ( 1... Kb1 2. Kb3 Kc1 ( 2... Ka1 3. Qa2# ) 3. Qc2# ) ( 1... Ka1 2. Ka3 Kb1 3. Qb2# ) 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "78"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/4K1Q1/8/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd6 Kd8 ( 1... Kb8 2. Kc6 Kc8 ( 2... Ka8 3. Qb7# ) 3. Qc7# ) 2. Qd7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "79"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7Q/8/8/8/8/2K5/8/4k3 w - - 0 1"]
+[SetUp "1"]
+
+1. Qh2 Kf1 ( 1... Kd1 2. Qd2# ) 2. Kd3 Ke1 3. Qe2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "80"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4R3/8/8/8/3K4/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Re1# ) ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Re1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "81"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3K4/5Q2/k7/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb2 Ka6 ( 1... Ka4 2. Kc6 Ka5 3. Qa3# ) 2. Kc6 Ka7 ( 2... Ka5 3. Qa3# ) 3. Qb7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "82"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7k/4K3/4R3/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf6 Kh7 ( 1... Kh5 2. Ra4 Kh6 3. Rh4# ) 2. Re8 Kh6 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "83"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/R7/5K2/8/8/5k2 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf3 Kg1 ( 1... Ke1 2. Rd5 Kf1 3. Rd1# ) 2. Rh5 Kf1 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "84"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/7k/8/5K2/Q7/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qg8 Kh6 ( 1... Kh4 2. Qg4# ) 2. Kf4 Kh5 3. Qg5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "85"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/1k6/8/K7/8/8/3Q4/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qd7+ Kb8 ( 1... Ka8 2. Ka6 Kb8 3. Qb7# ) 2. Ka6 Ka8 3. Qa7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "86"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/1k6/3Q4/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc6 Ka5 ( 1... Ka4 2. Kc5 Ka5 3. Qa3# ) 2. Qa3# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "87"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "Q7/8/8/8/5K2/8/5k2/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qa2+ Kg1 ( 1... Kf1 2. Kf3 Kg1 ( 2... Ke1 3. Qe2# ) 3. Qg2# ) ( 1... Ke1 2. Ke3 Kf1 ( 2... Kd1 3. Qb1# ) 3. Qf2# ) 2. Kf3 Kh1 ( 2... Kf1 3. Qa1# ) 3. Qg2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "88"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5K2/8/7k/8/8/8/8/4Q3 w - - 0 1"]
+[SetUp "1"]
+
+1. Qg3 Kh7 ( 1... Kh5 2. Kf7 Kh6 3. Qg6# ) 2. Qg7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "89"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "6R1/8/8/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) 2. Re8 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "90"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5k2/8/8/4K3/1R6/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf6 Kg8 ( 1... Ke8 2. Rd4 Kf8 3. Rd8# ) 2. Rh4 Kf8 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "91"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k7/3K4/8/8/5R2 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rf3 Ka5 3. Ra3# ) 2. Rf7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "92"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1k6/8/8/3K4/8/8/8/5R2 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc6 Kc8 ( 1... Ka8 2. Kb6 Kb8 3. Rf8# ) ( 1... Ka7 2. Rf8 Ka6 3. Ra8# ) 2. Rf8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "93"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3k4/5K2/6Q1/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qc5 Ke8 ( 1... Kd8 2. Ke6 Ke8 3. Qc8# ) 2. Qc8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "94"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k3/8/8/R4K2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke6 Kf8 ( 1... Kd8 2. Rc5 Ke8 3. Rc8# ) 2. Rg5 Ke8 3. Rg8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "95"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/2Q5/4K1k1/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qg1+ Kh5 ( 1... Kh4 2. Kf4 Kh5 ( 2... Kh3 3. Qg3# ) 3. Qg5# ) ( 1... Kh3 2. Kf3 Kh4 3. Qg4# ) 2. Kf5 Kh6 ( 2... Kh4 3. Qg4# ) 3. Qg6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "96"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/4K3/6k1/4Q3/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf8 Kh7 ( 1... Kh6 2. Kf7 Kh7 3. Qg7# ) 2. Qg7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "97"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7k/8/8/4K3/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf6 Kg8 ( 1... Kh7 2. Ra8 Kh6 3. Rh8# ) 2. Rh1 Kf8 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "98"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/1Q6/1K6/8/2k5/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qe2+ Kc1 ( 1... Kb1 2. Kb3 Kc1 ( 2... Ka1 3. Qa2# ) 3. Qc2# ) 2. Ka3 Kb1 3. Qb2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "99"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3K2R1/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb4 Kd1 3. Rb1# ) 2. Rf4 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "100"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k3/Q7/8/8/5K2/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke5 Kf8 ( 1... Kd8 2. Kd6 Ke8 ( 2... Kc8 3. Qa8# ) 3. Qe7# ) 2. Kf6 Kg8 ( 2... Ke8 3. Qe7# ) 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "101"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/5K1Q/8/6k1/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qe2 Kh4 ( 1... Kh3 2. Kf4 Kh4 3. Qg4# ) 2. Qg4# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "102"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k3/8/8/4K3/8/4R3/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke6 Kf8 ( 1... Kd8 2. Rc3 Ke8 3. Rc8# ) 2. Rg3 Ke8 3. Rg8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "103"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/8/k7/3K4/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka4 ( 1... Ka2 2. Rd1 Ka3 3. Ra1# ) 2. Rc5 Ka3 3. Ra5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "104"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3R4/8/8/4K2k/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Rd1 Kh3 3. Rh1# ) 2. Rd5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "105"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4K3/7k/8/1R6 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Ra1 Kh3 3. Rh1# ) 2. Rb5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "106"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4K3/6k1/8/8/5Q2 w - - 0 1"]
+[SetUp "1"]
+
+1. Qg2+ Kh5 ( 1... Kh4 2. Kf4 Kh5 3. Qg5# ) 2. Kf5 Kh6 ( 2... Kh4 3. Qg4# ) 3. Qg6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "107"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3k4/1K6/8/5Q2/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qe5 Kd8 ( 1... Kc8 2. Qc7# ) 2. Kc6 Kc8 3. Qc7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "108"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/k7/3K4/4R3/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc4 Ka5 ( 1... Ka3 2. Rc2 Ka4 3. Ra2# ) 2. Re6 Ka4 3. Ra6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "109"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k7/3K4/8/8/3R4 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rd3 Ka5 3. Ra3# ) 2. Rd7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "110"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3Q4/8/8/8/K7/2k5/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qd4 Kc1 ( 1... Kb1 2. Qb2# ) 2. Kb3 Kb1 3. Qb2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "111"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/3K4/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Kb3 Kb1 3. Rd1# ) ( 1... Ka1 2. Kb3 Kb1 3. Rd1# ) 2. Rd1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "112"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3K4/1k6/8/8/3Q4/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qd6 Ka8 ( 1... Ka7 2. Kc7 Ka8 3. Qa3# ) 2. Kc7 Ka7 3. Qa3# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "113"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/1Q6/8/6k1/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qg6+ Kh4 ( 1... Kh3 2. Kf3 Kh4 ( 2... Kh2 3. Qg2# ) 3. Qg4# ) 2. Kf2 Kh3 3. Qg3# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "114"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3K1R2/8/8/k7 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc3 Ka2 ( 1... Kb1 2. Ra4 Kc1 3. Ra1# ) 2. Rf1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "115"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3R4/8/8/8/7k/4K3/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Rd1 Kh3 3. Rh1# ) 2. Rd5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "116"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5k2/7K/8/4Q3/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qe5 Kg8 ( 1... Kf8 2. Kg6 Kg8 3. Qb8# ) 2. Qe8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "117"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/K6Q/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qf7 Kd8 ( 1... Kb8 2. Kb6 Kc8 ( 2... Ka8 3. Qa7# ) 3. Qc7# ) 2. Kb6 Kc8 3. Qc7# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "118"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/8/8/Q7/5k2 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke4 Kg1 ( 1... Ke1 2. Ke3 Kf1 ( 2... Kd1 3. Qb1# ) 3. Qf2# ) 2. Kf3 Kh1 ( 2... Kf1 3. Qa1# ) 3. Qg2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "119"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/3K4/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb8 Kd1 3. Rb1# ) 2. Rf8 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "120"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/1k1K4/8/4Q3 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb1+ Ka4 ( 1... Ka3 2. Kc3 Ka4 3. Qb4# ) 2. Kc4 Ka5 ( 2... Ka3 3. Qa1# ) 3. Qb5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "121"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2K5/8/1k6/8/8/8/Q7/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qd5 Ka7 ( 1... Ka6 2. Kc7 Ka7 3. Qa2# ) 2. Qa5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "122"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3k4/8/8/3K4/1R6/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd6 Ke8 ( 1... Kc8 2. Rb1 Kd8 3. Rb8# ) 2. Rf4 Kd8 3. Rf8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "123"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/2Q5/8/8/7K/8/5k2 w - - 0 1"]
+[SetUp "1"]
+
+1. Qc2 Kg1 ( 1... Ke1 2. Kg3 Kf1 3. Qd1# ) 2. Qg2# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "124"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4Q3/8/5k1K/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kh3 Kg1 ( 1... Kf1 2. Kg3 Kg1 3. Qb1# ) 2. Qe1# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "125"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4K3/6k1/8/Q7/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qg2+ Kh5 ( 1... Kh4 2. Kf4 Kh5 3. Qg5# ) 2. Kf5 Kh6 ( 2... Kh4 3. Qg4# ) 3. Qg6# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "126"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3k4/8/8/4K3/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd6 Ke8 ( 1... Kc8 2. Rb1 Kd8 3. Rb8# ) 2. Rf1 Kd8 3. Rf8# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "127"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4K3/7k/8/R7/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kf7 Kh8 ( 1... Kh6 2. Rb5 Kh7 3. Rh5# ) 2. Rh5# 1-0
+
+[Event "Chess Weight Lab 08"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "128"]
+[White "Mate in three"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2Q5/8/8/8/k7/3K4/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qb7 Ka5 ( 1... Ka3 2. Kc3 Ka4 ( 2... Ka2 3. Qb2# ) 3. Qa6# ) 2. Kc3 Ka4 3. Qa6# 1-0

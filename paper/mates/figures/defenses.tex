@@ -1,0 +1,48 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{04786D}
+\definecolor{light}{HTML}{EFF4F6}
+\definecolor{dark}{HTML}{BBCED6}
+\definecolor{rust}{HTML}{B44628}
+\begin{document}
+\begin{tikzpicture}[x=0.64cm,y=0.64cm,font=\sffamily\bfseries, text=ink,
+whitepiece/.style={circle,fill=white,draw=ink,minimum size=14pt,inner sep=0pt},
+blackpiece/.style={circle,fill=ink,text=white,minimum size=14pt,inner sep=0pt}]
+\foreach \dx/\choice in {0/Start,10/Upper,20/Lower}{
+\begin{scope}[shift={(\dx,0)}]
+\foreach \i in {1,...,8}{
+  \foreach \j in {1,...,8}{
+    \pgfmathtruncatemacro{\parity}{mod(\i+\j,2)}
+    \ifnum\parity=0 \fill[dark] (\i-.5,\j-.5) rectangle ++(1,1);
+    \else \fill[light] (\i-.5,\j-.5) rectangle ++(1,1);\fi}
+  \node[font=\small\sffamily] at (.12,\i) {\i};}
+\foreach \f [count=\i] in {a,b,c,d,e,f,g,h}
+  \node[font=\small\sffamily] at (\i,.10) {\f};
+\node[blackpiece] at (8,3) {K};
+\ifnum\dx=0
+  \node at (4.5,9.3) {\large Puzzle 104};
+  \draw[teal,->,line width=2.4pt] (5,3)--(6.15,3);
+  \node[whitepiece] at (5,3) {K};
+  \node[whitepiece] at (4,6) {R};
+  \node[teal] at (4.5,-.8) {\Large 1. Kf3};
+\else
+  \node[whitepiece] at (6,3) {K};
+  \ifnum\dx=10
+    \node at (4.5,9.3) {\large 1... Kh4 2. Rd5 Kh3};
+    \draw[teal,->,line width=2.4pt] (4,5)--(8,5);
+    \draw[rust,densely dashed,line width=1.5pt] (8,5)--(8,3.5);
+    \node[whitepiece] at (4,5) {R};
+    \node[teal] at (4.5,-.8) {\Large 3. Rh5\#};
+  \else
+    \node at (4.5,9.3) {\large 1... Kh2 2. Rd1 Kh3};
+    \draw[teal,->,line width=2.4pt] (4,1)--(8,1);
+    \draw[rust,densely dashed,line width=1.5pt] (8,1)--(8,2.5);
+    \node[whitepiece] at (4,1) {R};
+    \node[teal] at (4.5,-.8) {\Large 3. Rh1\#};
+  \fi
+\fi
+\end{scope}}
+\end{tikzpicture}
+\end{document}
