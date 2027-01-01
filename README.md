@@ -2,6 +2,49 @@
 
 Can a language model learn a chess skill through repeated weight edits? We test this on Qwen3-1.7B and publish the positions and model decisions for each experiment.
 
+## Experiment 07 · Can a model infer queen movement?
+
+[Paper (PDF)](paper/composition/main.pdf) · [LaTeX](paper/composition/main.tex) · [Paths and model answers](composition/)
+
+**Qwen solved 1 of 180 queen sets from square names. Supplying distances and obstruction raised that to 115.** We trained fresh attention edits on rook and bishop questions only. No queens appeared in fitting or validation. The base model may have encountered queen rules during pretraining.
+
+Each of 60 sets asks five questions. Accept a clear straight move and a clear diagonal. Reject the two blocked versions and a move off both lines. Every answer must be correct. We repeat the test with three training seeds. The questions isolate movement on an otherwise empty board with one friendly blocker.
+
+| Policy | Complete sets from squares | Complete sets from distances |
+| --- | ---: | ---: |
+| Original Qwen | 0.00% | 0.00% |
+| Rook only | 1.11% | 0.00% |
+| Bishop only | 1.11% | 8.89% |
+| Add the independent weight updates | 0.00% | 14.44% |
+| Shuffled training labels | 0.00% | 29.44% |
+| Train on both pieces | 0.56% | 63.89% |
+| Combine the joint model's rook and bishop answers in code | 0.00% | 72.78% |
+
+The joint model solved 56, 55 and 4 queen sets by seed with distances supplied. Just 25 of 180 sets were correct for all three pieces. A made-up piece called *dax* scored zero complete sets under the same conditions, even with an explicit rook-or-bishop instruction.
+
+**Can the model handle an unseen move length?** The square pairs are disjoint, but 295 of 300 test paths repeat a training distance and obstruction pattern. We held out each length from two through seven in turn. With training volume matched, the model accepted 52 of 54 valid moves, rejected all 54 blocked moves and incorrectly accepted 63 of 126 off-axis moves. Overall accuracy was 72.22%. Always rejecting a move scores 76.92% on this imbalanced test. Balanced accuracy was 80.65% versus 50.00%.
+
+### Reproduce Experiment 07
+
+The CPU audit regenerates paths, checks the queen rule against the union of rook and bishop attacks, recomputes selection from validation answers and scores the published traces. It includes a separate test of all 420 directed one-square moves.
+
+```sh
+uv sync --locked
+uv run --frozen python -m chess_weight_lab.composition_report
+uv run --frozen pytest
+```
+
+GPU reproduction starts from the pinned Qwen3-1.7B revision. Use a new output directory. The first command fits 24 adapters. The next two fit 18 each, first with unique distance descriptions and then with the primary study's training volume. Hardware and training variation can affect results.
+
+```sh
+uv run --frozen --extra gpu python -m chess_weight_lab.compose results/composition
+uv run --frozen --extra gpu python -m chess_weight_lab.lengths results/composition
+uv run --frozen --extra gpu python -m chess_weight_lab.lengths results/composition --matched
+uv run --frozen python -m chess_weight_lab.composition_report --directory results/composition
+```
+
+Each answer bit in `composition/` records yes (1) or no (0). The adapters stay local. To regenerate `composition/paths.json` with seed 701, run `uv run --frozen python -m chess_weight_lab.composition_data`. Compile `paper/composition/figures/paths.tex` with pdfLaTeX, then `paper/composition/main.tex` with pdfLaTeX and Biber.
+
 ## Experiment 06 · Can a rook lesson transfer to other pieces?
 
 [Paper (PDF)](paper/skills/main.pdf) · [LaTeX](paper/skills/main.tex) · [Boards and decisions](skills/) · [24 games (PGN)](skills/match.pgn?raw=true)
