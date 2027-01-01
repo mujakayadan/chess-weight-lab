@@ -27,6 +27,11 @@ def load_pairs(path: Path = DATA) -> dict[str, list[Pair]]:
 
 
 def prompts(pair: Pair) -> list[str]:
+    question = (
+        "Which capture gives check?"
+        if pair.split.endswith("_check")
+        else "Which capture avoids immediate recapture?"
+    )
     texts = []
     for fen in pair.boards:
         board = chess.Board(fen)
@@ -41,7 +46,7 @@ def prompts(pair: Pair) -> list[str]:
         turn = chess.COLOR_NAMES[board.turn].title()
         for a, b in (pair.moves, pair.moves[::-1]):
             texts.append(
-                f"{sides[0]}\n{sides[1]}\n{turn} to move. Which capture avoids immediate recapture?\nA: {a}\nB: {b}\nAnswer:"
+                f"{sides[0]}\n{sides[1]}\n{turn} to move. {question}\nA: {a}\nB: {b}\nAnswer:"
             )
     return texts
 

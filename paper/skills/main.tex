@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,titlesec,tikz}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3,giveninits=true,url=false]{biblatex}
+\addbibresource{refs.bib}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{00786E}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Can one chess edit protect several skills?},pdfauthor={Chess Weight Lab}}
+\title{Can one chess edit protect several skills?}
+\author{Chess Weight Lab}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}CHESS WEIGHT LAB}
+\fancyhead[R]{\small\sffamily\color{ink}EXPERIMENT 06 \quad / \quad TRANSFER}
+\fancyfoot[L]{\small\href{https://github.com/mujakayadan/chess-weight-lab}{\sffamily github.com/mujakayadan/chess-weight-lab}}
+\fancyfoot[R]{\small\sffamily\thepage}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\makeatletter
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}\@title\par}
+{\sffamily\color{teal}\@author\quad / \quad Qwen3-1.7B / Three seeds and 24 games\par}
+\makeatother
+
+\begin{abstract}
+Can an edit that preserves rook defense teach a language model to
+recognize other threats? We train on bishop and knight defense, then
+on checks. A shared edit preserved 3,958 earlier answers but admitted
+only one of six proposed stages across three seeds. Separate edits
+solved every training pair. They raised unseen checking accuracy from
+5.47\% to 20.83\% on pairs where the correct move reverses. Transfer
+to a queen depended on the task. Queen checks improved, while queen
+defense fell from 36.72\% to 7.03\%. The cumulative edit scored 13/24
+against the original model. Both wins came from a single opening with
+a checkpoint unchanged by this experiment.
+\end{abstract}
+
+\section{Move only the king}
+White can take a pawn on a5 or g6. Which move gives check? In
+Figure~\ref{fig:king} the pieces, candidate moves and side to move stay
+the same except for the black king's square. It moves from a2 to g1,
+reversing the answer. On this pair, the shared model for seed 31 reversed
+its choice in the wrong direction. It missed both checks.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.80\linewidth]{figures/check.pdf}
+\caption{First held-out checking pair. The solid line marks the correct
+capture and the dashed line shows the resulting check.}
+\label{fig:king}
+\end{figure}
+
+Each trial has two options. A paired success requires both boards correct.
+Choosing one move throughout a pair yields 50\% board accuracy and zero
+solved pairs. Independent fair guesses would solve 25\% of pairs.
+
+\textbf{What freshness guarantees.} We generated 1,728 new pairs
+after fixing the model revision. The move pairs are disjoint from
+3,616 earlier geometries and from each other, counting vertical mirrors
+as equivalent. This controls reuse across the laboratory data. The model's
+pretraining corpus could still contain chess rules, analogous positions
+or games. A correct choice alone cannot establish the reasoning process.
+\newpage
+
+\section{Two successive edits}
+We use Qwen3-1.7B with three sets of attention weights and the 32 KiB
+imitation edit from Experiment 5 (seeds 31, 61 and 97). This parent
+preserved all 3,958 verified answers across the three replay sets of
+1,792 boards each. We score both presentation orders of each move pair
+and average their sign-corrected A versus B logit margins. Prompts
+list the pieces by color and square, the side to move, the question
+and two moves in coordinate notation.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Question & Fit & Validation & Test & What changes in a pair\\
+\midrule
+Safe against a rook & 0 & 64 & 128 & Rook square\\
+Safe behind a pawn & 0 & 64 & 128 & Blocker square\\
+Safe against a bishop & 128 & 64 & 128 & Bishop square\\
+Safe against a knight & 128 & 64 & 128 & Knight square\\
+Which capture checks? & 256 & 64 & 128 & Enemy king square\\
+Safe against a queen & 0 & 0 & 128 & Queen square\\
+Which queen checks? & 0 & 0 & 128 & Enemy king square\\
+\bottomrule
+\end{tabular}
+\caption{Pair counts shared across seeds. Both candidate moves capture
+pawns. We verify each label by legal move enumeration.}
+\label{tab:splits}
+\end{table}
+
+\textbf{Curriculum.} Stage one fits bishop and knight defense together.
+Stage two fits checks with rooks, bishops and knights. For checks we use
+two attackers of the same type to obtain enough distinct move pairs.
+We withhold queens in the two target roles in Table~\ref{tab:splits}.
+Queens can occur in other roles. The transfer claim concerns roles.
+
+\textbf{Projection update.} We modify one 6,144-entry vector in the
+last feed-forward projection. Its output direction is the A versus B readout from
+Experiment 5 divided by its squared norm. For new examples, form the input
+difference between move orders after scaling by the respective residual
+root mean squares. With desired sign $y$ and current approximate margin
+$b$, target a correction $y\max(0,1-yb)$. Append both unscaled prompt
+inputs for each protected board with zero target. This restriction is
+motivated by orthogonal continual learning~\cite{farajtabar2019orthogonal}.
+
+Normalize each row and target by the row norm to obtain $X,c$.
+The update is $X^\mathsf{T}(XX^\mathsf{T}+D)^{-1}c$, with diagonal
+penalties 0.002 on training rows and $10^{-9}$ on protected rows.
+We use a double precision solve and verify actual model decisions.
+The model receives supervised corrections from an external solver.
+
+\textbf{Selection.} Try scales $1/8,1/4,1/2,1,2$. Reject any loss of
+a correct replay answer. Stage two also protects correct stage-one training
+answers. Each earlier and current validation task must retain its paired
+score. Maximize the total for current tasks, requiring strict improvement.
+Ties favor smaller steps. If none pass, keep the incoming weights.
+\newpage
+
+\section{Where the model forgets}
+All 30 candidate updates kept every protected answer. Yet 23 lowered
+the validation score on fresh rook pairs. Only seed 31 admitted an edit. The smallest defense step passed its
+validation tests. Neither of the other two seeds changed, and no checking
+update passed. The final shared weights kept all 3,958 correct replay
+answers. On unseen rook pairs they lost two successes and gained one.
+On blocker pairs they lost one and gained one. Exact retention on the
+archive leaves room for mistakes on fresh examples of the same skill.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Earlier skills} & \multicolumn{3}{c}{New skills}
+& \multicolumn{2}{c}{Queen transfer}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-8}
+Policy & Rook & Blocker & Bishop & Knight & Check & Defense & Check\\
+\midrule
+Original & 1.56 & 3.12 & 5.47 & 3.91 & 1.56 & 3.12 & 6.25\\
+Parent & 76.04 & 34.38 & 8.07 & 8.07 & 5.47 & 36.72 & 1.30\\
+Shared & 75.78 & 34.38 & 8.33 & 8.33 & 5.21 & 36.20 & 1.56\\
+Unprotected & 5.47 & 5.99 & 9.38 & 11.46 & 13.80 & 7.29 & 11.46\\
+Routed & 76.04 & 34.38 & 18.49 & 19.79 & 20.83 & 7.03 & 14.84\\
+\bottomrule
+\end{tabular}
+\caption{Percent of unseen pairs solved. Each column has 128 pairs
+evaluated with three checkpoints. The original model is common to all
+three. The first check column pools rooks, bishops and knights.}
+\end{table}
+
+\textbf{Cost of relaxing protection.} Two sequential unit steps without
+protected rows or validation raised checking performance by 8.33 points
+over the parent. They also broke 1,950 of the 3,958 protected answers.
+
+
+\textbf{Can separate edits help?} After seeing early validation results
+we added an exploratory comparison. We fit two independent edits from the
+parent at scale 2 without protection. A hand-written router uses the check
+edit for check questions, the parent for defense with an opposing rook,
+and the defense edit otherwise. This costs three 32 KiB patches. It
+preserves rook decisions by construction. It gives the model the task
+identity and requires no learned choice of expert.
+
+The experts solved every training pair. On fresh pairs, gains over the
+parent in percentage points were 10.42 for bishops (95\% interval 4.17
+to 16.41), 11.72 for knights (5.99 to 17.45) and 15.36 for checks
+(10.68 to 20.31). Queen checks gained 13.54 points (9.37 to 17.97),
+while queen defense lost 29.69 points (22.66 to 36.72). We average
+paired differences across the three fixed seeds, then resample the
+128 pair indices 10,000 times. Percentile intervals are exploratory
+and unadjusted for multiple comparisons.
+
+\textbf{Queen geometry.} A post hoc split localizes the drop. On 42 pairs
+with two rook-like recaptures the parent solved 62 of 126 trials and the
+routed policy solved 4. For mixed lines the counts were 69 and 14 of 186.
+With two diagonals they were 10 and 9 of 72. This split uses the legal
+recapture on each board only for analysis.
+
+\textbf{Why the pair matters.} The check expert scored 57.81\% on single
+boards but switched moves on only 26.04\% of pairs. It solved 26.36\%
+of rook pairs, 16.28\% of bishop pairs and 19.84\% of knight pairs.
+All five new or transfer columns for this policy fall below the 25\%
+independent-guess reference. The large training gains do not show that
+the model learned a general rule for attacks.
+\newpage
+
+\section{Playing the original model}
+A chess policy must choose among legal moves in a game. This differs
+from answering a two-choice geometry question. ChessGPT also investigates
+the relationship between language modeling and chess policy
+learning~\cite{feng2023chessgpt}. We compare the cumulative shared edit
+with the untouched Qwen3-1.7B revision. This contrast includes the effects
+of prior experiments. The separately routed models do not play.
+
+\textbf{Protocol.} We drew twelve distinct starts by uniformly sampling
+eight legal half-moves without captures or checks from the initial
+position. Both models played both colors from each start, with four
+starts per edited seed. The openings are artificial and can favor a
+side. Each opening contributes one paired observation.
+
+\textbf{Move choice.} Both players receive the same FEN format and every
+legal move. We order moves by a deterministic hash of the position and
+move. We assign single-token letters, score the list in both orders and
+add the corresponding letter logits. If the list needs several groups,
+the best two per group enter another comparison. We score the last two
+again in both orders. There is no engine, search, time limit or move
+cap. We stop at a terminal outcome or claim a draw once the current
+position occurs three times or the fifty-move threshold is reached.
+
+\textbf{Score.} The edited player won two games, drew 22 and lost none.
+It scored 6.5/12 with each color and 13/24 overall (54.17\%, paired
+95\% interval 50.00 to 62.50\%). Ten games ended by repetition, six by
+the fifty-move rule and six by insufficient material. The two checkmates
+came in games 15 and 16, both from opening eight. Seed 61 played those
+games with unchanged parent weights. Removing that start leaves 11/22.
+
+\textbf{Missed tactics.} After play we enumerated legal mates in one on
+each turn. The edited player took 2 of 42 chances and the original took
+0 of 93. Uniform legal choices on those same boards would yield 1.92 and
+4.18 hits in expectation, summing the proportion of mating moves per
+turn. Opportunities can recur. This diagnostic conditions on positions
+the players reached and does not simulate random games.
+
+\textbf{What the match can establish.} The sample is small and the
+two players share a backbone. We score wins as one point and draws as
+half. We resample the twelve opening pairs 10,000 times for a percentile
+interval on the score fraction. These games measure the constrained move
+policy, including list ranking. They cannot identify the effect of one
+new edit or establish a rating against humans.
+
+\section{Implications}
+Retaining the replay set is a useful safety check but weak evidence of
+new learning. A promising next test is to interleave straight and diagonal
+threats with the same queen, then measure both on fresh pairs. That
+would test whether one model can combine two attack patterns without
+an external task selector.
+
+\begingroup\footnotesize\setlength{\bibitemsep}{1pt}\printbibliography\endgroup
+\end{document}
