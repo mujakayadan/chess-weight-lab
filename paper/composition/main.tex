@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,titlesec,tikz}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3,giveninits=true,url=false]{biblatex}
+\addbibresource{refs.bib}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{00786E}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Can a model infer queen movement?},pdfauthor={Chess Weight Lab}}
+\title{Can a model infer queen movement?}
+\author{Chess Weight Lab}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}CHESS WEIGHT LAB}
+\fancyhead[R]{\small\sffamily\color{ink}EXPERIMENT 07 \quad / \quad COMPOSITION}
+\fancyfoot[L]{\small\href{https://github.com/mujakayadan/chess-weight-lab}{\sffamily github.com/mujakayadan/chess-weight-lab}}
+\fancyfoot[R]{\small\sffamily\thepage}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\makeatletter
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}\@title\par}
+{\sffamily\color{teal}\@author\quad / \quad Qwen3-1.7B / Queen-free adaptation / Three seeds\par}
+\makeatother
+
+\begin{abstract}
+We train a language model on rook and bishop movement, then ask about
+queens for the first time during evaluation. With square names it solves
+one of 180 five-question sets. With distances and obstruction supplied
+it solves 115. Only 25 sets pass for all three pieces together.
+When we withhold entire move lengths and match training volume,
+the model accepts 52 of 54 valid queen moves but also accepts 63 of
+126 off-axis moves. The results show partial transfer under a simplified
+input representation. They give little evidence that the model can
+derive queen movement reliably from board coordinates.
+\end{abstract}
+
+\section{Two moves and three ways to say no}
+A queen can follow a rook's line or a bishop's diagonal. It cannot
+jump a piece. We ask whether Qwen3-1.7B learns to answer queen
+questions after supervised updates on only the two component pieces.
+We measure movement geometry in isolation. There are no kings, pins,
+captures or one-square moves in the primary test.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.97\linewidth]{figures/paths.pdf}
+\caption{The first test set. Q marks the mover and X a friendly blocker.
+Moving each of the first two blockers to the dashed square produces
+two further questions. The five answers in data order are yes, yes,
+no, no, no.}
+\end{figure}
+
+Seed 97 correctly handled both lines and both obstructions in the
+distance version of Figure~1. It also allowed e8 to h7. Three files
+across and one rank down cannot be a queen move. The other two seeds
+rejected that move. All three failed this set with square names alone.
+
+\textbf{What is held out?} We start each fit from the same published
+base model, without the laboratory's earlier edits. Queens never occur
+in training or validation. We cannot exclude chess examples in the
+base model's pretraining. The word \emph{queen} itself supplies a
+possible cue to a familiar rule. Learning the meanings of two other
+words alone cannot determine what an arbitrary third word means.
+\newpage
+
+\section{Teaching the component rules}
+Following the distinction between learning primitives and applying
+their combinations in SCAN~\cite{lake2017generalization}, we reserve
+the combined piece for evaluation. A movement question has an origin,
+an empty destination and one friendly blocker. The label comes from
+the attack set computed by \texttt{python-chess}.
+
+\textbf{Splits.} From unordered square pairs with maximum coordinate
+distance at least two, we sample straight, diagonal and off-axis paths
+without replacement within each category. A set takes one of each.
+Both aligned paths appear twice with the same endpoints. Moving the
+blocker onto the path reverses the correct answer for a matching
+slider. We randomize direction and reserve 96 sets for fitting, 24
+for validation and 60 for testing. No unordered endpoint pair crosses
+splits. The generator uses seed 701.
+
+\textbf{Representations.} In the first condition the model receives
+three square names. In the second we supply the absolute file and rank
+differences and a bit indicating an intervening piece. The latter
+supplies part of the answer. It removes the need to find the blocker
+on the board but still requires recognizing valid directions. Of 300
+test paths, 295 share this description with a training case. We address
+that overlap in Section~4.
+
+\textbf{Updates.} We fit rank-eight changes to the query and value
+projections in zero-indexed layers 25 and 26~\cite{hu2021lora}. The
+binary margin is the logit for \emph{Yes} minus that for \emph{No}.
+We minimize binary cross entropy, weighting positive examples by four.
+Joint training gives 960 questions per epoch, with one positive per five
+questions for each piece. Each single-piece fit has 480 questions.
+We use AdamW at 0.001, batch size 48, gradient norm limit 1 and eight
+epochs. We keep the earliest maximum validation balanced accuracy,
+the mean of sensitivity and specificity. Seeds are 31, 61 and 97.
+
+\textbf{Controls.} We compare the base model, each single-piece update,
+joint training, a permutation of the joint training labels with clean
+validation, and the sum of the independent weight changes applied once
+to the base. Every checkpoint sees the same test paths. We ask about a
+queen, an undefined piece called \emph{dax}, and a dax explicitly
+described as moving like a rook or a bishop. We also take the logical OR
+of the model's separate rook and bishop answers outside the model.
+
+\textbf{Scoring.} A complete set requires all five decisions to be
+correct. The five cases are separate prompts. For contrasts we average
+paired differences across seeds, then resample 60 sets with replacement
+10,000 times. The 95\% percentile intervals condition on these seeds.
+They describe variation across the sampled sets, including repeated
+distance patterns. They cannot measure stability across training runs.
+
+\textbf{Reproduction.} We ran all 60 fits on a single RTX 5070 and
+verified every selected validation decision after reloading the
+adapters. The \href{https://github.com/mujakayadan/chess-weight-lab/tree/dev/composition}{public traces}
+include the model revision, binary answers and weight digests. Each
+binary answer records whether the model said yes. The CPU audit
+derives correctness from the generated paths.
+\newpage
+
+\section{A strong score with a weak component}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Square names}&\multicolumn{2}{c}{Supplied distances}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Policy & Moves & Complete sets & Moves & Complete sets\\
+\midrule
+Original & 41.33 & 0.00 & 40.00 & 0.00\\
+Rook only & 45.67 & 1.11 & 79.22 & 0.00\\
+Bishop only & 49.44 & 1.11 & 75.33 & 8.89\\
+Added weights & 59.56 & 0.00 & 69.56 & 14.44\\
+Shuffled labels & 47.00 & 0.00 & 78.11 & 29.44\\
+Joint & 45.78 & 0.56 & 92.78 & 63.89\\
+\midrule
+External OR after joint training & 41.78 & 0.00 & 94.56 & 72.78\\
+\bottomrule
+\end{tabular}
+\caption{Queen movement accuracy in percent. Each run answers 300
+questions in 60 sets. The original is a single common baseline.
+Always answering no yields 60\% on moves and zero complete sets.}
+\end{table}
+
+With square names, joint training solved just one of 180 set trials.
+The same model solved five rook sets and zero bishop sets. There is
+little evidence the components themselves were learned in this format.
+Adding weight changes gave 59.56\% move accuracy by rejecting almost
+every move.
+
+With distances, joint training beat shuffled labels by 34.44 percentage
+points on complete queen sets (95\% interval 26.11 to 42.78). It beat
+adding the independent updates by 49.44 points (44.44 to 53.89).
+The external OR solved 8.89 points more than direct queen queries
+(2.78 to 15.00). The direct and external answers agreed on 96\% of
+individual moves.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Seed & Rook & Bishop & Queen & All three & Off-axis rejections for queen\\
+\midrule
+31 & 30 & 0 & 56 & 0 & 56\\
+61 & 57 & 25 & 55 & 23 & 60\\
+97 & 60 & 12 & 4 & 2 & 4\\
+\bottomrule
+\end{tabular}
+\caption{Counts out of 60 after joint training with distances. The all-three column requires 15 correct answers on the same five paths.}
+\end{table}
+
+Seed 31 solved 56 queen sets without solving a single bishop set.
+Across seeds only 25 of 180 trials passed all three pieces. The joint
+models answered no on every distance query about a dax, even with the
+explicit rule. The prompt differs in wording as well as piece identity.
+These controls leave open the possibility that a familiar name activates
+an existing association or that the model accepts any clear line.
+\newpage
+
+\section{Can the rule survive a new length?}
+We ran two exploratory checks because distance descriptions recur.
+For a displacement $(x,y)$ in absolute files and ranks, define length
+as $\max(x,y)$. Each fold holds out one length from two through seven,
+validates on the next length cyclically, and trains fresh rook and
+bishop edits on the other four lengths. We enumerate every distinct
+distance description for the test length, including each possible
+obstruction state on aligned paths. There are 78 descriptions across
+folds, of which 18 allow a queen move. Each receives three predictions.
+
+\textbf{Training volume.} The first run used each training description
+once per piece per epoch. This gives fewer examples than the main
+study. We then sampled repeated descriptions in the main five-case
+proportions, using 960 training and 240 validation questions. This
+matches optimization steps while also changing the class mix. Both
+runs use the same test cases and eight epochs.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Training & Valid accepted & Blocked rejected & Off-axis rejected & Accuracy\\
+\midrule
+Always no & 0/54 & 54/54 & 126/126 & 76.92\%\\
+Unique inputs & 34/54 & 43/54 & 72/126 & 63.68\%\\
+Matched volume & 52/54 & 54/54 & 63/126 & 72.22\%\\
+\bottomrule
+\end{tabular}
+\caption{Direct queen decisions on held-out lengths. The imbalance
+rewards rejecting every move. Balanced accuracy is 50.00\% for always
+no, 63.43\% with unique inputs and 80.65\% at matched volume.}
+\end{table}
+
+At matched volume the model rejected every blocked move with the
+obstruction bit supplied. It accepted half of the moves outside the queen's
+lines of attack. Accuracy ranged from 88.89\% at length four to 50.00\%
+at seven. Only five of 18 seed and length combinations were perfect.
+
+\textbf{One-square moves.} We also queried the main checkpoints on
+all 420 directed adjacent moves with a harmless blocker. A queen
+can make every one, so we require the correct rook, bishop and queen
+answers together. With squares this rose from 1.90\% before training
+to 5.08\%. With distances it rose from zero to 17.78\%. Those 420
+moves reduce to just three distinct distance descriptions.
+
+\section{Interpretation}
+The model often accepts both kinds of clear line. Reliably rejecting
+other directions remains difficult. A useful next test would teach
+several unfamiliar pieces with different combinations of movement
+rules, then hold out one combination. This would separate learning
+how to combine rules from recognizing a familiar chess term.
+
+\begingroup\footnotesize\setlength{\bibitemsep}{1pt}\printbibliography\endgroup
+\end{document}
