@@ -2,6 +2,48 @@
 
 Can a language model learn a chess skill through repeated weight edits? We test this on Qwen3-1.7B and publish the positions and model decisions for each experiment.
 
+## Experiment 05 · Can a chess memory shrink to one rule?
+
+[Paper (PDF)](paper/consolidation/main.pdf) · [LaTeX](paper/consolidation/main.tex) · [Boards, fits and cold replay](consolidation/)
+
+**A 32 KiB edit reproduced every saved decision. The rule-trained edit corrected all 1,418 remaining mistakes on those boards.** Both kept all 3,958 protected answers across three seeds. The final projection update shrank from 64–86 terms to one, a 76× reduction in pooled factor storage. The language model, attention edits and audit archive remain separate. Keeping only the leading singular term lost 247 protected answers and failed admission on every seed.
+
+A small program searched 834 combinations of geometric features. All three runs selected the same test for a possible rook recapture. The target must share a rank or file with the rook, and the squares between them must be clear. We used that rule to label practice examples. Qwen receives just the board and two candidate moves at evaluation.
+
+| Policy | Added pawn | Original and added | Knight blocker | Moving rook | Bishop |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before Experiment 04 repairs | 22.66% | 17.97% | 11.98% | 84.90% | 4.95% |
+| Full Experiment 04 memory | 27.86% | 20.05% | 12.50% | 80.47% | 7.29% |
+| Copy the model's choices | 27.60% | 20.31% | 14.32% | 76.56% | 9.11% |
+| Fit the rule on seen boards | 36.98% | 23.18% | 19.53% | 57.29% | 8.85% |
+| Add 384 practice pairs | 28.65% | 16.67% | 16.93% | 41.93% | 11.20% |
+| Shuffle the extra labels | 15.62% | 8.07% | 14.32% | 34.64% | 10.42% |
+| Run the symbolic rule directly | 100% | 100% | 100% | 100% | 0% |
+
+Each column scores 128 unseen pairs across three seeds. Both boards must be correct. The second column of scores requires all four choices before and after adding a harmless pawn. On this stricter test, the rule-trained model gained 3.12 percentage points over full memory (95% paired interval −2.86 to +9.11). Moving-rook accuracy fell 23.18 points (−28.39 to −17.97).
+
+**The model still struggles to apply the rule consistently.** The symbolic program solved every tested rook position and abstained on every bishop position. Its search space already encodes alignment and obstruction. Even after shuffling model answers, the same rule won 1,407 of 3,000 searches. Extracting that rule alone gives little evidence of how Qwen reasons.
+
+### Reproduce Experiment 05
+
+The CPU audit checks admission and reload records, fits the symbolic rule, runs the permutation control and recomputes transfer scores. It uses the published data and Python 3.14.
+
+```sh
+uv sync --locked
+uv run --frozen python -m chess_weight_lab.rule_report
+uv run --frozen pytest
+```
+
+For GPU reproduction, run Experiments 02 through 04 below. Supply matching parent adapters, repair checkpoints and trace directories. Use a new output directory for the fit. The second process reloads every admitted edit, verifies all 1,792 decisions per seed, then evaluates fresh boards. Hardware and training variation can affect the results.
+
+```sh
+uv run --frozen --extra gpu python -m chess_weight_lab.consolidate results/obstruction results/persistent results/compact --history results/self-edit
+uv run --frozen --extra gpu python -m chess_weight_lab.transfer results/obstruction results/persistent results/compact --history results/self-edit
+uv run --frozen python -m chess_weight_lab.rule_report --directory results/compact --repairs results/persistent --history results/self-edit
+```
+
+Each `consolidation/seed-*.json` records one bit per board for correctness, the teacher's memory, the attempts, the replay and the test answers. The compact factor files stay local. The 32 KiB count excludes the NPZ header. To regenerate the boards with seed 5102, run `uv run --frozen python -m chess_weight_lab.rule_data`. Compile `paper/consolidation/figures/decoy.tex` using pdfLaTeX, then `paper/consolidation/main.tex` using pdfLaTeX and Biber.
+
 ## Experiment 04 · Do chess repairs survive the next edit?
 
 [Paper (PDF)](paper/repair/main.pdf) · [LaTeX](paper/repair/main.tex) · [Boards, decisions and restart results](repair/)

@@ -22,8 +22,10 @@ SIZES = {
 
 
 def defender(board: chess.Board) -> int:
-    (rook,) = board.pieces(chess.ROOK, not board.turn)
-    return rook
+    (square,) = board.pieces(chess.ROOK, not board.turn) | board.pieces(
+        chess.BISHOP, not board.turn
+    )
+    return square
 
 
 def capture(boards: list[str], moves: list[str], split: str) -> Pair:

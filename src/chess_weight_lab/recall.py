@@ -15,18 +15,8 @@ from .pairs import Pair
 from .program import bits
 from .recursive import Writer
 from .repair import restore
-from .repair_data import PRIOR, alterations, history, inherited, study
+from .repair_data import PRIOR, alterations, history, seen_boards, study
 from .repair_report import audit, read
-from .scenes import PER_ROUND
-
-
-def seen(sets: dict[str, list[Pair]], parent: dict, log: dict) -> list[Pair]:
-    pairs = sets["anchors"] + inherited(parent)
-    for i, squares in enumerate(log["squares"]):
-        chunk = sets["source"][i * PER_ROUND : (i + 1) * PER_ROUND]
-        pairs.extend(chunk)
-        pairs.extend(alterations(chunk, squares))
-    return pairs
 
 
 def trajectory(editor: Editor, pairs: list[Pair], trace: dict) -> list[str]:
@@ -73,7 +63,7 @@ def recall(parents: Path, directory: Path, prior: Path = PRIOR) -> None:
         np.testing.assert_array_equal(memory, expected)
         hook = editor.projection.register_forward_hook(editor.hook)
         try:
-            pairs = seen(sets, records[seed], log)
+            pairs = seen_boards(sets, records[seed], log)
             batches = tail.cache(pairs)
             hit = (tail.evaluate(batches) < 0) == targets(pairs)
             np.testing.assert_array_equal(hit, memory)

@@ -115,11 +115,28 @@ def blockers(
     rng: np.random.Generator,
     decoy: bool,
     behind: bool = False,
+    diagonal: bool = False,
 ) -> tuple[list[chess.Board], list[str]] | None:
     defender = chess.square(chess.square_file(a), chess.square_rank(b))
+    if diagonal:
+        intersections = [
+            sq
+            for sq in chess.SQUARES
+            if all(
+                abs(chess.square_file(sq) - chess.square_file(t))
+                == abs(chess.square_rank(sq) - chess.square_rank(t))
+                >= 2
+                for t in (a, b)
+            )
+        ]
+        if not intersections:
+            return None
+        defender = int(rng.choice(intersections))
     if board.piece_at(defender):
         return None
-    board.set_piece_at(defender, chess.Piece(chess.ROOK, not board.turn))
+    board.set_piece_at(
+        defender, chess.Piece(chess.BISHOP if diagonal else chess.ROOK, not board.turn)
+    )
     boards = []
     labels = []
     for target in (a, b):
