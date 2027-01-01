@@ -2,6 +2,49 @@
 
 Can a language model learn a chess skill through repeated weight edits? We test this on Qwen3-1.7B and publish the positions and model decisions for each experiment.
 
+## Experiment 06 · Can a rook lesson transfer to other pieces?
+
+[Paper (PDF)](paper/skills/main.pdf) · [LaTeX](paper/skills/main.tex) · [Boards and decisions](skills/) · [24 games (PGN)](skills/match.pgn?raw=true)
+
+**All 30 proposed edits preserved every protected answer. Yet 23 scored worse on fresh rook pairs.** We started with the compact imitation edit from Experiment 05 and taught Qwen to avoid bishop and knight recaptures, then to find checks. Only the smallest defense edit on seed 31 passed validation. All three checkpoints retained the 3,958 protected answers. None accepted a checking edit.
+
+| Policy | Rook defense | Pawn blocker | Bishop defense | Knight defense | Give check | Queen defense | Queen check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original Qwen | 1.56% | 3.12% | 5.47% | 3.91% | 1.56% | 3.12% | 6.25% |
+| Experiment 05 parent | 76.04% | 34.38% | 8.07% | 8.07% | 5.47% | 36.72% | 1.30% |
+| Shared edit | 75.78% | 34.38% | 8.33% | 8.33% | 5.21% | 36.20% | 1.56% |
+| Without protection | 5.47% | 5.99% | 9.38% | 11.46% | 13.80% | 7.29% | 11.46% |
+| Separate edits | 76.04% | 34.38% | 18.49% | 19.79% | 20.83% | 7.03% | 14.84% |
+
+Each column contains 128 unseen pairs evaluated across three seeds. One piece changes square and the correct move reverses. Both answers must be right. Independent fair guesses solve 25% of pairs on average. We held out queens as defenders and checking pieces. Fresh move pairs reduce direct reuse within the study. They cannot exclude related examples in pretraining or establish pure reasoning.
+
+The unprotected updates lost 1,950 saved answers. In an exploratory test, a hand-written selector kept the parent for rook defense and used separate edits for other defenses and checks. These experts solved every training pair. On unseen queen pairs with two straight recaptures, the parent solved 62 of 126 trials and the defense expert solved four.
+
+**The edited model scored 13/24 against original Qwen** with two wins, 22 draws and no losses. Both wins came from opening eight, games 15 and 16. Seed 61 played those games without accepting either new edit. The match compares cumulative edits with the original and gives no evidence that this experiment improved playing strength. The edited player found mate in one on 2 of 42 opportunities, the original on 0 of 93.
+
+Each side played both colors from 12 seeded starts with identical legal move lists at identical positions. We used no search, clock or move cap. We claim draws at the current position on threefold repetition or the fifty-move threshold. The 95% interval for the edited score was 50.00–62.50%, resampling opening pairs.
+
+### Reproduce Experiment 06
+
+The CPU report checks the boards, replays edit selection from the saved decisions and verifies every game from its opening to its result. It needs no model download.
+
+```sh
+uv sync --locked
+uv run --frozen python -m chess_weight_lab.skill_report
+uv run --frozen pytest
+```
+
+For GPU training and play, first run Experiments 02 through 05 with matching checkpoints. Start with a new `results/skills` directory. The study uses one RTX 5070. Batched inference and hardware differences can affect the choices.
+
+```sh
+uv run --frozen --extra gpu python -m chess_weight_lab.skills results/obstruction results/compact results/skills --history results/self-edit --repairs results/persistent
+uv run --frozen --extra gpu python -m chess_weight_lab.experts results/obstruction results/compact results/skills --history results/self-edit --repairs results/persistent
+uv run --frozen --extra gpu python -m chess_weight_lab.arena results/obstruction results/skills --history results/self-edit
+uv run --frozen python -m chess_weight_lab.skill_report --directory results/skills --students results/compact
+```
+
+Each `skills/seed-*.json` stores the model revision, checkpoint digests, proposals, validation decisions and test results. The `experts-*.json` files record the separate edits. Each bit records correctness on one board. To regenerate the 1,728 pairs with seed 6019, run `uv run --frozen python -m chess_weight_lab.skill_data`. Compile `paper/skills/figures/check.tex` with pdfLaTeX, then `paper/skills/main.tex` with pdfLaTeX and Biber.
+
 ## Experiment 05 · Can a chess memory shrink to one rule?
 
 [Paper (PDF)](paper/consolidation/main.pdf) · [LaTeX](paper/consolidation/main.tex) · [Boards, fits and cold replay](consolidation/)
