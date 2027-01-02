@@ -1,0 +1,1790 @@
+{
+  "anchor": {
+    "shallow": {
+      "solved": 86,
+      "keys": 86,
+      "depths": [
+        48,
+        38
+      ],
+      "gained": 0,
+      "lost": 0,
+      "lost_anchor": 0,
+      "changed": 0
+    },
+    "prior": {
+      "solved": 13,
+      "keys": 50,
+      "depths": [
+        13,
+        0,
+        0
+      ],
+      "gained": 0,
+      "lost": 0,
+      "lost_anchor": 0,
+      "changed": 0
+    },
+    "fresh": {
+      "solved": 13,
+      "keys": 47,
+      "depths": [
+        13,
+        0,
+        0
+      ],
+      "gained": 0,
+      "lost": 0,
+      "lost_anchor": 0,
+      "changed": 0
+    }
+  },
+  "shared-31": {
+    "1": {
+      "shallow": {
+        "solved": 89,
+        "keys": 89,
+        "depths": [
+          48,
+          41
+        ],
+        "gained": 0,
+        "lost": 3,
+        "lost_anchor": 0,
+        "changed": 3
+      },
+      "prior": {
+        "solved": 28,
+        "keys": 63,
+        "depths": [
+          24,
+          1,
+          3
+        ],
+        "gained": 0,
+        "lost": 1,
+        "lost_anchor": 0,
+        "changed": 42
+      },
+      "fresh": {
+        "solved": 30,
+        "keys": 57,
+        "depths": [
+          30,
+          0,
+          0
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 39
+      }
+    },
+    "2": {
+      "shallow": {
+        "solved": 92,
+        "keys": 92,
+        "depths": [
+          48,
+          44
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 29,
+        "keys": 66,
+        "depths": [
+          25,
+          1,
+          3
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "fresh": {
+        "solved": 29,
+        "keys": 62,
+        "depths": [
+          29,
+          0,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      }
+    },
+    "4": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 38,
+        "keys": 72,
+        "depths": [
+          30,
+          4,
+          4
+        ],
+        "gained": 10,
+        "lost": 1,
+        "lost_anchor": 1,
+        "changed": 33
+      },
+      "fresh": {
+        "solved": 33,
+        "keys": 65,
+        "depths": [
+          31,
+          2,
+          0
+        ],
+        "gained": 6,
+        "lost": 2,
+        "lost_anchor": 0,
+        "changed": 24
+      }
+    },
+    "8": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 39,
+        "keys": 73,
+        "depths": [
+          31,
+          4,
+          4
+        ],
+        "gained": 11,
+        "lost": 1,
+        "lost_anchor": 1,
+        "changed": 42
+      },
+      "fresh": {
+        "solved": 33,
+        "keys": 65,
+        "depths": [
+          31,
+          2,
+          0
+        ],
+        "gained": 6,
+        "lost": 2,
+        "lost_anchor": 0,
+        "changed": 32,
+        "paired_ids": {
+          "gained": [
+            78,
+            107,
+            109,
+            174,
+            208,
+            247
+          ],
+          "lost": [
+            108,
+            190
+          ]
+        }
+      }
+    },
+    "fixed": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 38,
+        "keys": 72,
+        "depths": [
+          30,
+          4,
+          4
+        ],
+        "gained": 10,
+        "lost": 1,
+        "lost_anchor": 1,
+        "changed": 37
+      },
+      "fresh": {
+        "solved": 32,
+        "keys": 66,
+        "depths": [
+          30,
+          2,
+          0
+        ],
+        "gained": 6,
+        "lost": 3,
+        "lost_anchor": 0,
+        "changed": 30,
+        "also_at_eight": 32
+      }
+    },
+    "scaled": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 39,
+        "keys": 73,
+        "depths": [
+          31,
+          4,
+          4
+        ],
+        "gained": 11,
+        "lost": 1,
+        "lost_anchor": 1,
+        "changed": 36
+      },
+      "fresh": {
+        "solved": 33,
+        "keys": 65,
+        "depths": [
+          30,
+          3,
+          0
+        ],
+        "gained": 7,
+        "lost": 3,
+        "lost_anchor": 0,
+        "changed": 27,
+        "also_at_eight": 32
+      }
+    }
+  },
+  "shared-61": {
+    "1": {
+      "shallow": {
+        "solved": 89,
+        "keys": 89,
+        "depths": [
+          48,
+          41
+        ],
+        "gained": 0,
+        "lost": 2,
+        "lost_anchor": 0,
+        "changed": 2
+      },
+      "prior": {
+        "solved": 29,
+        "keys": 65,
+        "depths": [
+          25,
+          1,
+          3
+        ],
+        "gained": 0,
+        "lost": 4,
+        "lost_anchor": 0,
+        "changed": 45
+      },
+      "fresh": {
+        "solved": 29,
+        "keys": 54,
+        "depths": [
+          29,
+          0,
+          0
+        ],
+        "gained": 0,
+        "lost": 3,
+        "lost_anchor": 0,
+        "changed": 42
+      }
+    },
+    "2": {
+      "shallow": {
+        "solved": 91,
+        "keys": 91,
+        "depths": [
+          48,
+          43
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 33,
+        "keys": 71,
+        "depths": [
+          28,
+          1,
+          4
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "fresh": {
+        "solved": 32,
+        "keys": 66,
+        "depths": [
+          32,
+          0,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      }
+    },
+    "4": {
+      "shallow": {
+        "solved": 92,
+        "keys": 92,
+        "depths": [
+          48,
+          44
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 44,
+        "keys": 79,
+        "depths": [
+          37,
+          3,
+          4
+        ],
+        "gained": 12,
+        "lost": 1,
+        "lost_anchor": 1,
+        "changed": 31
+      },
+      "fresh": {
+        "solved": 36,
+        "keys": 66,
+        "depths": [
+          35,
+          1,
+          0
+        ],
+        "gained": 6,
+        "lost": 2,
+        "lost_anchor": 0,
+        "changed": 31
+      }
+    },
+    "8": {
+      "shallow": {
+        "solved": 92,
+        "keys": 92,
+        "depths": [
+          48,
+          44
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 47,
+        "keys": 82,
+        "depths": [
+          39,
+          4,
+          4
+        ],
+        "gained": 16,
+        "lost": 2,
+        "lost_anchor": 2,
+        "changed": 45
+      },
+      "fresh": {
+        "solved": 37,
+        "keys": 69,
+        "depths": [
+          35,
+          2,
+          0
+        ],
+        "gained": 7,
+        "lost": 2,
+        "lost_anchor": 0,
+        "changed": 44,
+        "paired_ids": {
+          "gained": [
+            41,
+            43,
+            107,
+            109,
+            159,
+            174,
+            247
+          ],
+          "lost": [
+            108,
+            190
+          ]
+        }
+      }
+    },
+    "fixed": {
+      "shallow": {
+        "solved": 92,
+        "keys": 92,
+        "depths": [
+          48,
+          44
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 47,
+        "keys": 81,
+        "depths": [
+          39,
+          4,
+          4
+        ],
+        "gained": 15,
+        "lost": 1,
+        "lost_anchor": 1,
+        "changed": 33
+      },
+      "fresh": {
+        "solved": 37,
+        "keys": 71,
+        "depths": [
+          35,
+          2,
+          0
+        ],
+        "gained": 7,
+        "lost": 2,
+        "lost_anchor": 0,
+        "changed": 34,
+        "also_at_eight": 37
+      }
+    },
+    "scaled": {
+      "shallow": {
+        "solved": 92,
+        "keys": 92,
+        "depths": [
+          48,
+          44
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 43,
+        "keys": 78,
+        "depths": [
+          36,
+          3,
+          4
+        ],
+        "gained": 11,
+        "lost": 1,
+        "lost_anchor": 1,
+        "changed": 29
+      },
+      "fresh": {
+        "solved": 36,
+        "keys": 68,
+        "depths": [
+          35,
+          1,
+          0
+        ],
+        "gained": 6,
+        "lost": 2,
+        "lost_anchor": 0,
+        "changed": 29,
+        "also_at_eight": 36
+      }
+    }
+  },
+  "shared-97": {
+    "1": {
+      "shallow": {
+        "solved": 90,
+        "keys": 90,
+        "depths": [
+          48,
+          42
+        ],
+        "gained": 0,
+        "lost": 3,
+        "lost_anchor": 0,
+        "changed": 3
+      },
+      "prior": {
+        "solved": 28,
+        "keys": 64,
+        "depths": [
+          24,
+          1,
+          3
+        ],
+        "gained": 1,
+        "lost": 8,
+        "lost_anchor": 0,
+        "changed": 54
+      },
+      "fresh": {
+        "solved": 29,
+        "keys": 55,
+        "depths": [
+          29,
+          0,
+          0
+        ],
+        "gained": 1,
+        "lost": 4,
+        "lost_anchor": 0,
+        "changed": 45
+      }
+    },
+    "2": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 35,
+        "keys": 72,
+        "depths": [
+          30,
+          1,
+          4
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 1,
+        "changed": 0
+      },
+      "fresh": {
+        "solved": 32,
+        "keys": 68,
+        "depths": [
+          31,
+          1,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      }
+    },
+    "4": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 40,
+        "keys": 78,
+        "depths": [
+          33,
+          3,
+          4
+        ],
+        "gained": 5,
+        "lost": 0,
+        "lost_anchor": 1,
+        "changed": 32
+      },
+      "fresh": {
+        "solved": 37,
+        "keys": 70,
+        "depths": [
+          35,
+          2,
+          0
+        ],
+        "gained": 6,
+        "lost": 1,
+        "lost_anchor": 0,
+        "changed": 36
+      }
+    },
+    "8": {
+      "shallow": {
+        "solved": 94,
+        "keys": 94,
+        "depths": [
+          48,
+          46
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 42,
+        "keys": 80,
+        "depths": [
+          34,
+          4,
+          4
+        ],
+        "gained": 8,
+        "lost": 1,
+        "lost_anchor": 2,
+        "changed": 38
+      },
+      "fresh": {
+        "solved": 39,
+        "keys": 71,
+        "depths": [
+          36,
+          3,
+          0
+        ],
+        "gained": 8,
+        "lost": 1,
+        "lost_anchor": 0,
+        "changed": 43,
+        "paired_ids": {
+          "gained": [
+            27,
+            53,
+            107,
+            109,
+            159,
+            174,
+            197,
+            247
+          ],
+          "lost": [
+            108
+          ]
+        }
+      }
+    },
+    "fixed": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 37,
+        "keys": 78,
+        "depths": [
+          32,
+          1,
+          4
+        ],
+        "gained": 3,
+        "lost": 1,
+        "lost_anchor": 2,
+        "changed": 38
+      },
+      "fresh": {
+        "solved": 35,
+        "keys": 71,
+        "depths": [
+          34,
+          1,
+          0
+        ],
+        "gained": 4,
+        "lost": 1,
+        "lost_anchor": 0,
+        "changed": 37,
+        "also_at_eight": 35
+      }
+    },
+    "scaled": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 39,
+        "keys": 79,
+        "depths": [
+          32,
+          3,
+          4
+        ],
+        "gained": 4,
+        "lost": 0,
+        "lost_anchor": 1,
+        "changed": 33
+      },
+      "fresh": {
+        "solved": 36,
+        "keys": 70,
+        "depths": [
+          34,
+          2,
+          0
+        ],
+        "gained": 5,
+        "lost": 1,
+        "lost_anchor": 0,
+        "changed": 31,
+        "also_at_eight": 36
+      }
+    }
+  },
+  "single-31": {
+    "1": {
+      "shallow": {
+        "solved": 92,
+        "keys": 92,
+        "depths": [
+          48,
+          44
+        ],
+        "gained": 0,
+        "lost": 1,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 39,
+        "keys": 83,
+        "depths": [
+          31,
+          4,
+          4
+        ],
+        "gained": 1,
+        "lost": 6,
+        "lost_anchor": 6,
+        "changed": 37
+      },
+      "fresh": {
+        "solved": 38,
+        "keys": 74,
+        "depths": [
+          33,
+          5,
+          0
+        ],
+        "gained": 5,
+        "lost": 2,
+        "lost_anchor": 1,
+        "changed": 44
+      }
+    },
+    "2": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 44,
+        "keys": 93,
+        "depths": [
+          35,
+          5,
+          4
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 7,
+        "changed": 0
+      },
+      "fresh": {
+        "solved": 35,
+        "keys": 79,
+        "depths": [
+          31,
+          4,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 2,
+        "changed": 0
+      }
+    },
+    "4": {
+      "shallow": {
+        "solved": 94,
+        "keys": 94,
+        "depths": [
+          48,
+          46
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 45,
+        "keys": 96,
+        "depths": [
+          36,
+          5,
+          4
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 7,
+        "changed": 15
+      },
+      "fresh": {
+        "solved": 35,
+        "keys": 78,
+        "depths": [
+          31,
+          4,
+          0
+        ],
+        "gained": 1,
+        "lost": 1,
+        "lost_anchor": 2,
+        "changed": 10
+      }
+    },
+    "8": {
+      "shallow": {
+        "solved": 94,
+        "keys": 94,
+        "depths": [
+          48,
+          46
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 44,
+        "keys": 95,
+        "depths": [
+          35,
+          5,
+          4
+        ],
+        "gained": 1,
+        "lost": 1,
+        "lost_anchor": 8,
+        "changed": 17
+      },
+      "fresh": {
+        "solved": 35,
+        "keys": 79,
+        "depths": [
+          31,
+          4,
+          0
+        ],
+        "gained": 1,
+        "lost": 1,
+        "lost_anchor": 2,
+        "changed": 12
+      }
+    }
+  },
+  "single-61": {
+    "1": {
+      "shallow": {
+        "solved": 91,
+        "keys": 91,
+        "depths": [
+          48,
+          43
+        ],
+        "gained": 0,
+        "lost": 2,
+        "lost_anchor": 0,
+        "changed": 2
+      },
+      "prior": {
+        "solved": 46,
+        "keys": 83,
+        "depths": [
+          38,
+          4,
+          4
+        ],
+        "gained": 7,
+        "lost": 5,
+        "lost_anchor": 0,
+        "changed": 44
+      },
+      "fresh": {
+        "solved": 38,
+        "keys": 71,
+        "depths": [
+          35,
+          3,
+          0
+        ],
+        "gained": 5,
+        "lost": 3,
+        "lost_anchor": 0,
+        "changed": 52
+      }
+    },
+    "2": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 44,
+        "keys": 91,
+        "depths": [
+          36,
+          4,
+          4
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 6,
+        "changed": 0
+      },
+      "fresh": {
+        "solved": 36,
+        "keys": 79,
+        "depths": [
+          32,
+          4,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 2,
+        "changed": 0
+      }
+    },
+    "4": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 44,
+        "keys": 95,
+        "depths": [
+          35,
+          5,
+          4
+        ],
+        "gained": 1,
+        "lost": 1,
+        "lost_anchor": 7,
+        "changed": 13
+      },
+      "fresh": {
+        "solved": 34,
+        "keys": 80,
+        "depths": [
+          30,
+          4,
+          0
+        ],
+        "gained": 0,
+        "lost": 2,
+        "lost_anchor": 2,
+        "changed": 14
+      }
+    },
+    "8": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 44,
+        "keys": 94,
+        "depths": [
+          35,
+          5,
+          4
+        ],
+        "gained": 1,
+        "lost": 1,
+        "lost_anchor": 7,
+        "changed": 13
+      },
+      "fresh": {
+        "solved": 34,
+        "keys": 79,
+        "depths": [
+          30,
+          4,
+          0
+        ],
+        "gained": 0,
+        "lost": 2,
+        "lost_anchor": 2,
+        "changed": 16
+      }
+    }
+  },
+  "single-97": {
+    "1": {
+      "shallow": {
+        "solved": 92,
+        "keys": 92,
+        "depths": [
+          48,
+          44
+        ],
+        "gained": 0,
+        "lost": 1,
+        "lost_anchor": 0,
+        "changed": 1
+      },
+      "prior": {
+        "solved": 42,
+        "keys": 78,
+        "depths": [
+          34,
+          4,
+          4
+        ],
+        "gained": 1,
+        "lost": 8,
+        "lost_anchor": 0,
+        "changed": 38
+      },
+      "fresh": {
+        "solved": 37,
+        "keys": 70,
+        "depths": [
+          34,
+          3,
+          0
+        ],
+        "gained": 1,
+        "lost": 3,
+        "lost_anchor": 0,
+        "changed": 37
+      }
+    },
+    "2": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 49,
+        "keys": 86,
+        "depths": [
+          41,
+          4,
+          4
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 1,
+        "changed": 0
+      },
+      "fresh": {
+        "solved": 39,
+        "keys": 74,
+        "depths": [
+          36,
+          3,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      }
+    },
+    "4": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 45,
+        "keys": 91,
+        "depths": [
+          37,
+          4,
+          4
+        ],
+        "gained": 0,
+        "lost": 4,
+        "lost_anchor": 4,
+        "changed": 18
+      },
+      "fresh": {
+        "solved": 37,
+        "keys": 76,
+        "depths": [
+          34,
+          3,
+          0
+        ],
+        "gained": 0,
+        "lost": 2,
+        "lost_anchor": 0,
+        "changed": 19
+      }
+    },
+    "8": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 48,
+        "keys": 91,
+        "depths": [
+          40,
+          4,
+          4
+        ],
+        "gained": 0,
+        "lost": 1,
+        "lost_anchor": 1,
+        "changed": 23
+      },
+      "fresh": {
+        "solved": 37,
+        "keys": 76,
+        "depths": [
+          34,
+          3,
+          0
+        ],
+        "gained": 0,
+        "lost": 2,
+        "lost_anchor": 0,
+        "changed": 20
+      }
+    }
+  },
+  "features-31": {
+    "1": {
+      "shallow": {
+        "solved": 96,
+        "keys": 96,
+        "depths": [
+          48,
+          48
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 57,
+        "keys": 107,
+        "depths": [
+          45,
+          7,
+          5
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 8,
+        "changed": 5
+      },
+      "fresh": {
+        "solved": 52,
+        "keys": 82,
+        "depths": [
+          44,
+          8,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 5,
+        "changed": 4
+      }
+    },
+    "2": {
+      "shallow": {
+        "solved": 96,
+        "keys": 96,
+        "depths": [
+          48,
+          48
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 57,
+        "keys": 107,
+        "depths": [
+          45,
+          7,
+          5
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 8,
+        "changed": 0
+      },
+      "fresh": {
+        "solved": 52,
+        "keys": 82,
+        "depths": [
+          44,
+          8,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 5,
+        "changed": 0
+      }
+    },
+    "4": {
+      "shallow": {
+        "solved": 96,
+        "keys": 96,
+        "depths": [
+          48,
+          48
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 57,
+        "keys": 107,
+        "depths": [
+          45,
+          7,
+          5
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 8,
+        "changed": 7
+      },
+      "fresh": {
+        "solved": 52,
+        "keys": 82,
+        "depths": [
+          44,
+          8,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 5,
+        "changed": 7
+      }
+    },
+    "8": {
+      "shallow": {
+        "solved": 96,
+        "keys": 96,
+        "depths": [
+          48,
+          48
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 57,
+        "keys": 107,
+        "depths": [
+          45,
+          7,
+          5
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 8,
+        "changed": 9
+      },
+      "fresh": {
+        "solved": 52,
+        "keys": 82,
+        "depths": [
+          44,
+          8,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 5,
+        "changed": 7
+      }
+    }
+  },
+  "features-61": {
+    "1": {
+      "shallow": {
+        "solved": 95,
+        "keys": 95,
+        "depths": [
+          48,
+          47
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 53,
+        "keys": 103,
+        "depths": [
+          40,
+          8,
+          5
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 9,
+        "changed": 10
+      },
+      "fresh": {
+        "solved": 44,
+        "keys": 72,
+        "depths": [
+          37,
+          7,
+          0
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 5,
+        "changed": 7
+      }
+    },
+    "2": {
+      "shallow": {
+        "solved": 95,
+        "keys": 95,
+        "depths": [
+          48,
+          47
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 52,
+        "keys": 100,
+        "depths": [
+          39,
+          8,
+          5
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 9,
+        "changed": 0
+      },
+      "fresh": {
+        "solved": 43,
+        "keys": 72,
+        "depths": [
+          36,
+          7,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 5,
+        "changed": 0
+      }
+    },
+    "4": {
+      "shallow": {
+        "solved": 95,
+        "keys": 95,
+        "depths": [
+          48,
+          47
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 53,
+        "keys": 103,
+        "depths": [
+          39,
+          9,
+          5
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 9,
+        "changed": 6
+      },
+      "fresh": {
+        "solved": 43,
+        "keys": 71,
+        "depths": [
+          36,
+          7,
+          0
+        ],
+        "gained": 1,
+        "lost": 1,
+        "lost_anchor": 5,
+        "changed": 8
+      }
+    },
+    "8": {
+      "shallow": {
+        "solved": 95,
+        "keys": 95,
+        "depths": [
+          48,
+          47
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 0,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 53,
+        "keys": 103,
+        "depths": [
+          39,
+          9,
+          5
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 9,
+        "changed": 19
+      },
+      "fresh": {
+        "solved": 43,
+        "keys": 72,
+        "depths": [
+          36,
+          7,
+          0
+        ],
+        "gained": 1,
+        "lost": 1,
+        "lost_anchor": 5,
+        "changed": 13
+      }
+    }
+  },
+  "features-97": {
+    "1": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 2,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 57,
+        "keys": 109,
+        "depths": [
+          46,
+          6,
+          5
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 8,
+        "changed": 7
+      },
+      "fresh": {
+        "solved": 51,
+        "keys": 86,
+        "depths": [
+          44,
+          7,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 5,
+        "changed": 7
+      }
+    },
+    "2": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 2,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 57,
+        "keys": 110,
+        "depths": [
+          46,
+          6,
+          5
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 8,
+        "changed": 0
+      },
+      "fresh": {
+        "solved": 51,
+        "keys": 85,
+        "depths": [
+          44,
+          7,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 5,
+        "changed": 0
+      }
+    },
+    "4": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 2,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 57,
+        "keys": 110,
+        "depths": [
+          46,
+          6,
+          5
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 8,
+        "changed": 16
+      },
+      "fresh": {
+        "solved": 51,
+        "keys": 85,
+        "depths": [
+          44,
+          7,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 5,
+        "changed": 14
+      }
+    },
+    "8": {
+      "shallow": {
+        "solved": 93,
+        "keys": 93,
+        "depths": [
+          48,
+          45
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 2,
+        "changed": 0
+      },
+      "prior": {
+        "solved": 58,
+        "keys": 110,
+        "depths": [
+          46,
+          7,
+          5
+        ],
+        "gained": 1,
+        "lost": 0,
+        "lost_anchor": 8,
+        "changed": 22
+      },
+      "fresh": {
+        "solved": 51,
+        "keys": 85,
+        "depths": [
+          44,
+          7,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "lost_anchor": 5,
+        "changed": 16
+      }
+    }
+  }
+}

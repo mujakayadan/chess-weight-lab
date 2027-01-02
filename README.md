@@ -2,6 +2,44 @@
 
 Can a language model learn a chess skill through repeated weight edits? We test this on Qwen3-1.7B and publish the positions and model decisions for each experiment.
 
+## Experiment 10 · Can a trained loop solve deeper mates?
+
+[Paper (PDF)](paper/recurrence/main.pdf) · [LaTeX](paper/recurrence/main.tex) · [Study plan](https://github.com/mujakayadan/chess-weight-lab/issues/31) · [Data and decisions](recurrence/) · [396 proofs (PGN)](recurrence/proofs.pgn?raw=true)
+
+**All three seeds solved more fresh puzzles at eight steps than at two.** Each kept every shallow puzzle it solved at two steps and all 86 solved by the original scorer. We trained a shared gated block on top of frozen Qwen3-1.7B and the Experiment 8 facts scorer. Only mates in one and two entered training or validation. The block updates each move's score using a weighted summary of the legal candidates. It sees immediate move consequences and runs without tree search.
+
+| Seed | 1 step | 2 steps | 4 steps | 8 steps | Shallow solved at 2 → 8 steps |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 31 | 30 | 29 | 33 | 33 | 92 → 93 |
+| 61 | 29 | 32 | 36 | 37 | 91 → 92 |
+| 97 | 29 | 32 | 37 | 39 | 93 → 94 |
+
+The first four counts use the same 256 fresh roots. The shallow test has 96 puzzles. A solution requires mate against every defense. From two to eight steps, 21 fresh puzzle and seed combinations improved and five regressed. The mean rose from 12.1% to 14.2%. No policy solved a fresh mate in five. The new roots exclude earlier roots and their winning trees exclude training and validation under board symmetries. They share continuations with earlier test trees.
+
+**Does that show planning?** A one-step training control solved 113 of 768 attempts at one step, ahead of the shared block's 109 at eight. A recurrent control using only chess features solved 146 at eight. Giving the two-step score corrections the eight-step magnitude produced 105 successes, 104 shared with the full loop. This exploratory check still needs the eight-step computation. The improvement could largely reflect the weight given to a learned move preference.
+
+Try round 109 in the PGN. All seeds start with Qd6. After Kb5, two steps give Qd7+ and miss the deadline. Eight steps choose Kb3 and force mate.
+
+### Reproduce Experiment 10
+
+The CPU replay regenerates the splits, checks the baseline, scores every recorded move against all defenses and verifies the saved summary and PGN. No weights are needed.
+
+```sh
+uv sync --locked
+uv run --frozen python -m chess_weight_lab.recurrence_report
+uv run --frozen pytest tests/test_recurrence.py
+```
+
+For a GPU run use the original Experiment 8 facts probe and a new output directory. Training selects checkpoints on the 64 shallow validation keys. Evaluation verifies the hashes and validation answers before opening the deeper puzzles. The reference run used one RTX 5070.
+
+```sh
+uv run --frozen --extra gpu python -m chess_weight_lab.recurrence train results/recurrence results/mates/probe-facts.npy
+uv run --frozen --extra gpu python -m chess_weight_lab.recurrence evaluate results/recurrence results/mates/probe-facts.npy
+uv run --frozen python -m chess_weight_lab.recurrence_report results/recurrence --write
+```
+
+Decision rows follow Experiment 9's node order followed by sorted additional nodes. Move indices use hash order. PGN round numbers index [roots.json](recurrence/roots.json) from one. The Seed and Steps headers identify each successful shared-block run. Summary gains and losses compare each budget with step two, and `lost_anchor` compares with the frozen facts scorer. Compile `paper/recurrence/figures/steps.tex` with pdfLaTeX, then `paper/recurrence/main.tex` with pdfLaTeX and Biber.
+
 ## Experiment 09 · Can frozen weights solve deeper mates?
 
 [Paper (PDF)](paper/thinking/main.pdf) · [LaTeX](paper/thinking/main.tex) · [Study plan](https://github.com/mujakayadan/chess-weight-lab/issues/28) · [Puzzles and traces](thinking/) · [414 search proofs (PGN)](thinking/proofs.pgn?raw=true)
