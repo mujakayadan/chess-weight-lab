@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsfonts,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,titlesec,tikz}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3,giveninits=true,url=false]{biblatex}
+\addbibresource{refs.bib}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{00786E}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Can a trained loop solve deeper mates?},pdfauthor={Chess Weight Lab}}
+\title{Can a trained loop solve deeper mates?}
+\author{Chess Weight Lab}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}CHESS WEIGHT LAB}
+\fancyhead[R]{\small\sffamily\color{ink}EXPERIMENT 10 \quad / \quad TRAINED RECURRENCE}
+\fancyfoot[L]{\small\href{https://github.com/mujakayadan/chess-weight-lab}{\sffamily github.com/mujakayadan/chess-weight-lab}}
+\fancyfoot[R]{\small\sffamily\thepage}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\makeatletter
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}\@title\par}
+{\sffamily\color{teal}\@author\quad / \quad Qwen3-1.7B / Exact endgames / 256 fresh puzzles / Three seeds\par}
+\makeatother
+
+
+
+\begin{abstract}
+We trained a gated update for one and two steps on short chess puzzles, froze it and ran it up to eight times per move. All three seeds solved more unseen puzzles at eight steps than at two. The mean rose from 31.0 to 36.3 of 256. Every shallow solution of the original scorer and of the two-step policy survived at eight steps. The gains were small and concentrated in mates in three. A control using just one-ply chess features solved more puzzles. Rescaling the two-step scores recovered much of the improvement. More iterations helped this policy, but the results give little evidence of internal tree search.
+\end{abstract}
+
+\section{Where an extra step helped}
+
+In fresh puzzle 109, White has a king on b2 and a queen on f6. Black has a king on c4. White can force mate in four. Every seed and every budget chose the same first move, \textbf{1.Qd6}. Black must play \textbf{1\ldots Kb5}.
+
+At two steps per move, all three seeds gave check with \textbf{2.Qd7+}. That missed the deadline. At eight steps they all played \textbf{2.Kb3}. The complete continuation leaves Black a single legal reply at every turn.
+
+\begin{center}
+\color{teal}\bfseries 1.Qd6 Kb5\quad 2.Kb3 Ka5\quad 3.Kc4 Ka4\quad 4.Qa6\#
+\end{center}
+
+We chose this example after scoring. It shows why we test complete lines. First-move accuracy cannot detect the change. It also illustrates a limitation. A better preference for king moves could account for this gain without simulating a single future position.
+
+\section{What would count as success?}
+
+In Experiment 9, repeating three ordinary decoder blocks cost the frozen policy every mate in three it could solve. Recurrent-depth language models instead train an update that can be applied repeatedly \cite{geiping2025scaling}. Work on implicit reasoning suggests that longer unrolls can help on deeper compositions, with a risk of overthinking \cite{kohli2026loop}. We tested the smallest change we could isolate on the same chess inputs.
+
+Our \href{https://github.com/mujakayadan/chess-weight-lab/issues/31}{study plan} required more fresh solutions at eight steps than at two for each seed. It also required keeping every shallow solution from both the original scorer and the corresponding two-step policy. The shared update met both conditions. We separately track losses on deeper puzzles and test whether simpler controls explain the gains.
+
+\newpage
+\section{Training and evaluation}
+
+\textbf{Input.} For each legal White move we describe its immediate consequences. The prompt gives king movement, capture availability, distances, king gaps, check and the number of replies. We cache the final token state from frozen Qwen3-1.7B. The Experiment 8 linear scorer supplies a fixed score standardized across legal moves on that board, denoted $a_i$. We center the candidate states on the board mean and apply layer normalization, a learned projection, layer normalization and SiLU to obtain $x_i\in\mathbb R^{64}$.
+
+\textbf{Shared computation.} Each move starts with $h_{i,0}=0$ and $s_{i,0}=a_i$. One step pools information across candidate moves and updates each candidate's memory using the same gated recurrent unit (GRU).
+\begin{align*}
+ c_t &= \sum_j \operatorname{softmax}(s_{t-1})_j\,(x_j+h_{j,t-1}),\\
+ h_{i,t}&=\operatorname{GRU}([x_i,c_t],h_{i,t-1}), \qquad
+ s_{i,t}=a_i+w^\top h_{i,t}.
+\end{align*}
+We select the highest score with deterministic tie breaking. The block adds 168,576 parameters after Qwen. State resets for every White decision. The policy receives no mate distance, future board, engine score or feedback from the evaluator.
+
+\textbf{Optimization.} We trained on 128 mates in one and 160 in two. We averaged cross-entropy for the unique fastest move at steps one and two. Each run used 64 full-batch AdamW updates at learning rate 0.002 with gradient norm capped at 1. We checked 64 separate shallow keys every four updates and kept the earliest highest accuracy at the training horizon. For seeds 31, 61 and 97 the shared block selected updates 8, 12 and 12. All nine selected checkpoints scored 64/64 on validation. We froze and verified all of them before the test.
+
+\textbf{Controls.} One control trained the identical architecture for just one step per decision. The other trained for two steps on engineered one-ply features with a zero starting score. That control has 39,936 parameters and no Qwen input. We ran every checkpoint at one, two, four and eight steps on the same puzzles. One RTX 5070 handled the run.
+
+\textbf{Test sets.} We retained the earlier 96 shallow and 286 deeper puzzles. We sampled 256 fresh roots with seed 1001. The 128 mates in three split evenly between rook and queen endings and require multiple first replies. The 64 mates in four and 64 in five are queen endings. The earlier set exhausted eligible rook roots at those depths.
+
+Every fresh root is distinct from earlier roots under rotations and reflections. No winning continuation crosses into training or validation. Every fresh tree shares some continuation with the earlier test trees. We cannot exclude pretraining exposure. The evaluator checks all legal defenses and credits only forced mate by the deadline. It uses the exact endgame tables offline to verify the chosen policy.
+
+\newpage
+\section{Longer inference improved the shared policy}
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{4}{c}{Fresh solutions out of 256} & \multicolumn{2}{c}{Eight versus two} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Seed & 1 step & 2 steps & 4 steps & 8 steps & Gained & Lost\\
+\midrule
+31 & 30 & 29 & 33 & 33 & 6 & 2\\
+61 & 29 & 32 & 36 & 37 & 7 & 2\\
+97 & 29 & 32 & 37 & 39 & 8 & 1\\
+\midrule
+Total & 88 & 93 & 106 & 109 & 21 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each total counts 768 puzzle and seed combinations. The score rose from 12.1\% to 14.2\%, a gain of 2.1 percentage points. Of the 16 net additional successes, 13 appeared by step four. Across seeds, 12 distinct roots improved at least once and two regressed. Puzzles 107, 109, 174 and 247 improved for every seed. Puzzle 108 regressed for all three. We report paired outcomes descriptively because these trials reuse boards and continuations.
+
+\begin{center}
+\includegraphics[width=.89\linewidth]{figures/steps.pdf}
+\end{center}
+
+\textbf{Absolute performance.} At its trained horizon the single-step model solved 113 attempts. That exceeds the shared block's 109 at eight steps. Unrolling the single-step model to eight reduced its count to 106. The feature control solved 146 attempts at both two and eight steps. This comparison changes the representation, starting score and parameter count together. It shows that this benchmark rewards a relatively simple move scorer.
+
+\textbf{Depth.} The two-step policy scored 92, 1 and 0 on fresh mates in three, four and five across seeds. At eight steps the counts reached 102, 7 and 0. Rook endings accounted for 98 of the 102 mate-in-three successes. None of the models completed a fresh mate in five. Performance comparisons across depths are confounded by the material mix.
+
+\newpage
+\section{What did the model retain?}
+
+The original facts scorer solved 48 of 48 held-out mates in one and 38 of 48 in two. The shared block preserved all 86 at every tested budget. At eight steps each seed also retained every shallow puzzle it solved at two steps and picked up one more. We checked individual identities so that gains could not cancel out losses.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Shallow / 96} & \multicolumn{2}{c}{Earlier deep set / 286}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Seed & 2 steps & 8 steps & 2 steps & 8 steps\\
+\midrule
+31 & 92 & 93 & 29 & 39\\
+61 & 91 & 92 & 33 & 47\\
+97 & 93 & 94 & 35 & 42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The same protection did not extend to deeper puzzles. The eight-step policies lost four earlier deep successes relative to two steps and five relative to the original scorer, counting seeds separately. All 12 successes at depth five on the earlier set came from rook endings. The experiment measures retention on these chess tasks only.
+
+\section{Did the block learn to plan?}
+
+We ran two exploratory checks after seeing the primary result. They used the same frozen checkpoints. Replaying the full model reproduced every recorded choice.
+
+\textbf{Hold the context fixed.} We reused $c_1$ throughout eight steps. Each candidate could still update its own state, but other candidates could no longer influence it through a revised context. This solved 104 of 768 attempts, all shared with the full eight-step policy.
+
+\textbf{Match the score scale.} Let $r_t$ be the learned score correction $s_t-a$ centered over legal candidates. We kept the two-step direction and gave it the eight-step magnitude, choosing by $a+r_2\lVert r_8\rVert/\lVert r_2\rVert$ with a small denominator floor. This produced 105 successes, 104 shared with the full eight-step policy. It recovered 17 of the 21 gains over two steps. This diagnostic uses the eight-step magnitude and therefore saves no computation.
+
+A large part of the gain is consistent with changing how strongly the learned scorer overrides the fixed one. To test planning more directly, we would pair boards that look alike after one move but require opposite decisions after a particular defense. A future model should predict that defense and solve both positions under a matched compute budget.
+
+{\small\href{https://github.com/mujakayadan/chess-weight-lab/tree/main/recurrence}{Data and 396 proofs}\quad
+\href{https://github.com/mujakayadan/chess-weight-lab/blob/main/README.md}{Reproduction commands}\par}
+\begingroup\footnotesize\setlength{\bibitemsep}{1pt}\printbibliography\endgroup
+\end{document}

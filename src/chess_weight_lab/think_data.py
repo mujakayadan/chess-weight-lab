@@ -14,7 +14,8 @@ ROOT = Path("thinking")
 PASSES = (1, 2, 4, 8)
 
 
-def deeper() -> list[Puzzle]:
+def sample_roots(seed: int, depths: tuple[int, ...], prior: list[Puzzle]) -> list[Puzzle]:
+    used = {(p.piece, orbit(p.state)) for p in prior}
     data = load(LESSONS, ("fit", "gate"))
     excluded = {(p.piece, orbit(p.state)) for p in expand(data["fit"] + data["gate"])}
 
@@ -24,11 +25,17 @@ def deeper() -> list[Puzzle]:
             clean(q) for m in p.best() for q in p.replies(m)
         )
 
-    rng = np.random.default_rng(901)
+    rng = np.random.default_rng(seed)
     roots = []
     for piece in PIECES:
-        for depth in (4, 5):
-            pool = [p for p in candidates(piece, depth) if clean(p)]
+        for depth in depths:
+            pool = [
+                p
+                for p in candidates(piece, depth)
+                if (piece, p.state) not in used
+                and (depth != 3 or len(p.replies(p.best()[0])) >= 2)
+                and clean(p)
+            ]
             rng.shuffle(pool)
             for p in pool[:64]:
                 t = TRANSFORMS[rng.integers(8)]
@@ -36,6 +43,10 @@ def deeper() -> list[Puzzle]:
                 roots.append(Puzzle(piece, (t[a], t[s], t[k]), depth))
     rng.shuffle(roots)
     return roots
+
+
+def deeper() -> list[Puzzle]:
+    return sample_roots(901, (4, 5), [])
 
 
 def vocabulary() -> list[tuple[int, ...]]:
