@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{19334C}
+\definecolor{jade}{HTML}{00786E}
+\definecolor{rust}{HTML}{B24A18}
+\begin{document}
+\begin{tikzpicture}[x=2.25cm,y=.055cm,text=ink,font=\sffamily\small]
+\node[anchor=west,font=\sffamily\bfseries] at (-.38,180) {Completed mates across 256 fresh puzzles and three seeds};
+\fill[ink!4] (1.5,75) rectangle (3.20,158);
+\node[anchor=west,font=\sffamily\footnotesize] at (-.03,165) {Shared block training};
+\node[anchor=west,font=\sffamily\footnotesize] at (1.58,165) {Beyond training};
+\foreach \y in {75,100,125,150}{
+ \draw[ink!18] (0,\y)--(3.2,\y);
+ \node[left=4pt] at (0,\y) {\y};
+}
+\foreach \x/\n in {0/1,1/2,2/4,3/8}
+ \node at (\x,68) {\n};
+\node at (1.5,59) {Steps per White decision};
+\draw[jade,very thick] (0,88)--(1,93)--(2,106)--(3,109);
+\draw[rust,thick,dashed] (0,113)--(1,110)--(2,106)--(3,106);
+\draw[ink,thick] (0,147)--(1,146)--(2,146)--(3,146);
+\foreach \x/\y in {0/147,1/146,2/146,3/146}{
+ \node[fill=ink,inner sep=2pt] at (\x,\y) {};
+}
+\foreach \x/\y in {0/113,1/110,2/106,3/106}
+ \draw[rust,thick,fill=white] (\x,\y) circle (3pt);
+\foreach \x/\y in {0/88,1/93,2/106,3/109}
+ \fill[jade] (\x,\y) circle (2pt);
+\node[anchor=west] at (3.3,146) {Features only (146)};
+\node[anchor=west,jade] at (3.3,114) {Shared block (109)};
+\node[anchor=west,rust] at (3.3,101) {Single-step training (106)};
+\end{tikzpicture}
+\end{document}
