@@ -1,0 +1,32 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{00786E}
+\definecolor{rust}{HTML}{BC501B}
+\begin{document}
+\begin{tikzpicture}[x=2.7cm,y=.053cm,font=\sffamily\small,text=ink]
+\node[anchor=west,font=\sffamily\bfseries] at (-.31,91) {Forced mates among 158 new positions};
+\foreach \y in {0,20,40,60,80}{
+  \draw[ink!16] (0,\y)--(3.06,\y);
+  \node[anchor=east] at (-.14,\y) {\y};
+}
+\foreach \x/\cap in {0/32,1/64,2/128,3/256}
+    \node at (\x,-10) {\cap};
+\node at (1.5,-19) {White positions expanded per puzzle};
+\draw[teal,line width=1.4pt] (0,35)--(1,51)--(2,60)--(3,70);
+\draw[rust,line width=1.4pt] (0,3)--(1,4)--(2,7)--(3,16);
+\draw[ink,dashed,thick] (0,0)--(3,0);
+\foreach \x/\y in {0/35,1/51,2/60,3/70}{
+    \fill[teal] (\x,\y) circle (2.3pt);
+    \node[above=2pt,teal] at (\x,\y) {\y};
+}
+\foreach \x/\y in {0/3,1/4,2/7,3/16}{
+    \node[fill=rust,inner sep=2.1pt] at (\x,\y) {};
+    \node[above=2pt,rust] at (\x,\y) {\y};
+}
+\node[anchor=west,teal] at (3.09,70) {Fewest replies};
+\node[anchor=west,rust] at (3.09,16) {Frozen Qwen};
+\node[anchor=west] at (3.09,0) {Hash order};
+\end{tikzpicture}
+\end{document}
