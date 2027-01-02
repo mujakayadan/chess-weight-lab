@@ -8,7 +8,8 @@ import numpy as np
 
 State = tuple[int, int, int]
 PIECES = (chess.ROOK, chess.QUEEN)
-OUTSIDE = 4
+LIMIT = 5
+OUTSIDE = LIMIT + 1
 
 
 @dataclass(frozen=True)
@@ -132,7 +133,7 @@ def verify(piece: int) -> dict[str, int]:
                     for m in b.legal_moves
                 ]
                 expected = max(replies) if replies else (0 if b.is_check() else OUTSIDE)
-                # After the first attacking move only two white moves can remain.
+                # The defender table follows an attacking move, consuming one step.
                 if expected >= OUTSIDE - 1:
                     expected = OUTSIDE
                 if tb.defense[state] != expected:

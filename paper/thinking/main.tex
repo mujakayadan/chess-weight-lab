@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,titlesec,tikz}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3,giveninits=true,url=false]{biblatex}
+\addbibresource{refs.bib}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{00786E}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Can frozen weights solve deeper mates?},pdfauthor={Chess Weight Lab}}
+\title{Can frozen weights solve deeper mates?}
+\author{Chess Weight Lab}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}CHESS WEIGHT LAB}
+\fancyhead[R]{\small\sffamily\color{ink}EXPERIMENT 09 \quad / \quad RECURSIVE INFERENCE}
+\fancyfoot[L]{\small\href{https://github.com/mujakayadan/chess-weight-lab}{\sffamily github.com/mujakayadan/chess-weight-lab}}
+\fancyfoot[R]{\small\sffamily\thepage}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\makeatletter
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}\@title\par}
+{\sffamily\color{teal}\@author\quad / \quad Qwen3-1.7B / Exact endgames / 286 puzzles at depths 3 to 5\par}
+\makeatother
+
+
+
+\begin{abstract}
+A chess player can spend another minute checking a line. What can a frozen transformer do with another inference pass? We repeated the final three blocks of Qwen3-1.7B with two fixed move scorers. With immediate move consequences as input, one pass solved 13 of 128 mates in three. Two, four and eight passes each solved zero. None of the four budgets solved a mate in four or five. A separate recursive search using the one-pass scores solved 16 of 158 deeper puzzles at a budget of 256 White positions. A simple ordering rule solved 70 at the same budget. The gains came from checking chess variations. We found no evidence that repeating the blocks produced a planning procedure.
+\end{abstract}
+
+\section{Where does the extra computation go?}
+
+Consider puzzle 199. White has a king on h1 and a queen on d1. Black has a king on f2. White can force mate in five. The one-pass scorer picks the unique key, \textbf{1.Qd3}. After the forced \textbf{1\ldots Ke1}, it picks \textbf{2.Kg2}. That choice misses the deadline. Both Kh2 and Qc2 would work.
+
+The external search tries alternatives. After expanding 220 White positions across the search tree, it proves the following line. Black has just one legal reply at each turn.
+
+\begin{center}
+\color{teal}\bfseries 1.Qd3 Ke1\quad 2.Kh2 Kf2\quad 3.Qe4 Kf1\quad 4.Kg3 Kg1\quad 5.Qb1\#
+\end{center}
+
+Extra passes inside the model change even the first move. At two passes it chooses Qg1+, at four Qf1+, and at eight Qd6. All three miss the fastest mate. This example was selected after scoring because only the Qwen-ordered search found this mate in five within our limit.
+
+\section{Two distinct hypotheses}
+
+Recurrent-depth models train a shared block to operate at variable depth \cite{geiping2025scaling}. Chess transformers can also learn to predict strong moves directly from large collections of annotated positions \cite{ruoss2024amortized}. Our narrower question concerns a model already fitted to short mates. Can it use additional computation without any more training?
+
+For \textbf{internal recurrence}, an improvement means converting more puzzles with additional passes through identical weights. For \textbf{external search}, it means proving more mates as the number of positions explored grows. Comparing three move orders at the same limit measures how much the learned ranking contributes. A pass and a position are different units.
+
+\newpage
+\section{Positions, inputs and controls}
+
+\textbf{Frozen inputs.} We used Qwen3-1.7B and the two Experiment 8 linear readouts. Each readout had been fitted on 128 mates in one and 160 in two, with selection on 64 separate shallow puzzles. We checked both files against their published SHA-256 digests before and after inference. No gradient steps, new labels for fitting or parameter selection occurred in Experiment 9.
+
+\textbf{Exact endgames.} White has a king and either a rook or a queen against a lone king. A bounded retrograde calculation through five White moves supplies the evaluation labels. The attacker minimizes distance, the defender maximizes it, and losing the slider or stalemating draws. Independent legal move enumeration checks all 96,152 symmetry classes across material and side to move. We require a unique fastest first move.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Distance & Rook & Queen & Total & Multiple first replies\\
+\midrule
+Three, replication & 64 & 64 & 128 & 128 \\
+Four, new & 14 & 64 & 78 & 20 \\
+Five, new & 16 & 64 & 80 & 31 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We excluded every new root whose winning tree shares a White position with training or validation under any board symmetry. We took all eligible rook roots. For queens we sampled 64 of 766 and 64 of 643 with seed 901. Every new tree shares at least one position with the earlier \emph{test} trees. Puzzles therefore share continuations. We report paired counts on this fixed set and make no independence or pretraining exclusion claim.
+
+\textbf{Decision rule.} Each legal candidate gets a separate prompt. One view gives the square names, material and move. The other gives only the immediate consequences of the move, including king movement, capture availability, slider distances, king gaps, check and reply count. Neither includes the solution or distance. Scores rank the legal moves with a deterministic hash order for ties. The evaluator queries all winning-tree nodes offline, then follows the selected move at each White turn. One legal refutation suffices for failure.
+
+\textbf{Recurrence.} Let $h_0$ be the residual stream entering block 25, indexed from zero. For each candidate we keep the token positions and causal mask fixed. We use
+\[
+ h_t=(B_{27}\circ B_{26}\circ B_{25})(h_{t-1}),\qquad
+ s_t=w^\top \mathrm{RMSNorm}(h_t)_{\rm last},\qquad 1\leq t\leq 8
+\]
+where we evaluate every intermediate step and record scores at the four budgets $t=1,2,4,8$. The full residual stream goes into the next step. No hypothetical board, new token or feedback enters this loop. One pass reproduces all 862 recorded choices per view on the earlier trees. The run covered 1,883 decision nodes, 13,104 distinct fact prompts including the search vocabulary, and 48,458 coordinate prompts on one RTX 5070.
+
+\newpage
+\section{What changed when the model ran longer?}
+
+The one-pass facts scorer found the right key in 27 of the 158 new positions. It completed none of them. At eight passes it changed its first move on 154 of those 158 boards and got eight keys right. It still completed zero. The square-based scorer improved from one to seven correct keys on the same boards, with no complete solutions.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Correct first moves} & \multicolumn{2}{c}{Forced mates}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Input & Passes & M3 & M4 & M5 & M3 & M4 and M5 \\
+\midrule
+Facts & 1 & 23 & 10 & 17 & 13 & 0 \\
+      & 2 & 0 & 0 & 0 & 0 & 0 \\
+      & 4 & 5 & 3 & 0 & 0 & 0 \\
+      & 8 & 11 & 3 & 5 & 0 & 0 \\
+\midrule
+Squares & 1 & 20 & 0 & 1 & 0 & 0 \\
+        & 2 & 3 & 3 & 1 & 0 & 0 \\
+        & 4 & 2 & 4 & 2 & 0 & 0 \\
+        & 8 & 5 & 3 & 4 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+
+{\small M3, M4 and M5 denote exact mates in three, four and five. Counts use 128, 78 and 80 boards respectively. Each proof must cover all legal replies.}
+\end{center}
+
+\textbf{Paired failures.} At each longer budget the facts policy lost all 13 of its original mate-in-three solutions and gained none. At eight passes it changed its first move on every one of those 128 puzzles. Repetition clearly changed the ranking. It did not produce a single additional forced mate at any of the three depths.
+
+\textbf{Diagnostic on shorter mates.} After observing the decline we replayed the 48 mates in one and 48 mates in two from the earlier test split. The same weights still recover their original performance at one pass. The drop at longer budgets reaches the simplest task, recognizing an immediate mate.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Completed out of 48 & 1 pass & 2 passes & 4 passes & 8 passes \\
+\midrule
+Facts, mate in one & 48 & 23 & 0 & 7 \\
+Facts, mate in two & 38 & 0 & 0 & 0 \\
+Squares, mate in one & 25 & 3 & 6 & 1 \\
+Squares, mate in two & 3 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The readouts were fitted to one-pass states. Further iterations may move the states away from the representation those readouts can use. These observations cannot tell us whether the hidden state loses chess information or whether a different decoder could retrieve it.
+
+\textbf{Scope and next test.} Reusing three ordinary blocks without recurrence training failed here. This leaves open whether a trained transition can retain shallow skills and improve with depth. A useful test would train a shared update only on short problems, freeze it, then vary the steps on fresh deeper trees with a separate immediate-mate retention check.
+
+\newpage
+\section{What an external search adds}
+
+White needs one successful move. Black needs one refutation. A depth-first solver implements those two rules with a known deadline and legal moves from \texttt{python-chess}. We charge one expansion per uncached White position and remaining depth within each puzzle. A budget cutoff ends the attempt. We count a proof once it fits within the budget. Larger budgets extend exactly the same search, so the counts can only rise.
+
+All orders reject stalemate and immediate slider loss. The heuristic puts mate first, then prefers fewer replies and breaks ties in favor of king moves. Qwen orders candidates by the one-pass facts score. The hash order breaks remaining ties and serves as a third control. Black replies follow coordinate order. The solver never reads the distance table.
+
+\begin{center}
+\includegraphics[width=.83\linewidth]{figures/scaling.pdf}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+At 256 expansions & M3 / 128 & M4 / 78 & M5 / 80 & Total / 286 \\
+\midrule
+Hash order & 96 & 0 & 0 & 96 \\
+Qwen ordering & 105 & 13 & 3 & 121 \\
+Fewest replies & 127 & 41 & 29 & 197 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of the 158 new puzzles, both Qwen and the heuristic solved 13, Qwen alone solved three and the heuristic alone solved 57. Neither solved the remaining 85. All three Qwen-ordered mates in five had just one legal defense at every turn. Only one of its 13 mates in four branched on the first reply. The node budgets match expansion limits. They do not equalize inference time.
+
+{\small\href{https://github.com/mujakayadan/chess-weight-lab/issues/28}{Study plan} \quad
+\href{https://github.com/mujakayadan/chess-weight-lab/tree/main/thinking}{Decisions, node counts and all 414 proofs} \quad
+\href{https://github.com/mujakayadan/chess-weight-lab/blob/main/README.md}{Reproduction commands}\par}
+\begingroup\footnotesize\setlength{\bibitemsep}{1pt}\printbibliography\endgroup
+\end{document}
