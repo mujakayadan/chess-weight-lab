@@ -1,0 +1,283 @@
+{
+  "shallow": {
+    "facts": [
+      [
+        48,
+        38
+      ],
+      [
+        23,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "squares": [
+      [
+        25,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "3": {
+    "n": 128,
+    "facts": [
+      {
+        "key": 23,
+        "mate": 13,
+        "changed": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 0,
+        "mate": 0,
+        "changed": 121,
+        "gained": 0,
+        "lost": 13
+      },
+      {
+        "key": 5,
+        "mate": 0,
+        "changed": 114,
+        "gained": 0,
+        "lost": 13
+      },
+      {
+        "key": 11,
+        "mate": 0,
+        "changed": 128,
+        "gained": 0,
+        "lost": 13
+      }
+    ],
+    "squares": [
+      {
+        "key": 20,
+        "mate": 0,
+        "changed": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 3,
+        "mate": 0,
+        "changed": 124,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 2,
+        "mate": 0,
+        "changed": 125,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 5,
+        "mate": 0,
+        "changed": 121,
+        "gained": 0,
+        "lost": 0
+      }
+    ],
+    "hash_search": [
+      9,
+      20,
+      41,
+      96
+    ],
+    "heuristic_search": [
+      71,
+      94,
+      113,
+      127
+    ],
+    "facts_search": [
+      39,
+      60,
+      71,
+      105
+    ]
+  },
+  "4": {
+    "n": 78,
+    "facts": [
+      {
+        "key": 10,
+        "mate": 0,
+        "changed": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 0,
+        "mate": 0,
+        "changed": 77,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 3,
+        "mate": 0,
+        "changed": 73,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 3,
+        "mate": 0,
+        "changed": 75,
+        "gained": 0,
+        "lost": 0
+      }
+    ],
+    "squares": [
+      {
+        "key": 0,
+        "mate": 0,
+        "changed": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 3,
+        "mate": 0,
+        "changed": 76,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 4,
+        "mate": 0,
+        "changed": 76,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 3,
+        "mate": 0,
+        "changed": 74,
+        "gained": 0,
+        "lost": 0
+      }
+    ],
+    "hash_search": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "heuristic_search": [
+      21,
+      24,
+      31,
+      41
+    ],
+    "facts_search": [
+      3,
+      4,
+      7,
+      13
+    ]
+  },
+  "5": {
+    "n": 80,
+    "facts": [
+      {
+        "key": 17,
+        "mate": 0,
+        "changed": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 0,
+        "mate": 0,
+        "changed": 75,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 0,
+        "mate": 0,
+        "changed": 78,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 5,
+        "mate": 0,
+        "changed": 79,
+        "gained": 0,
+        "lost": 0
+      }
+    ],
+    "squares": [
+      {
+        "key": 1,
+        "mate": 0,
+        "changed": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 1,
+        "mate": 0,
+        "changed": 75,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 2,
+        "mate": 0,
+        "changed": 77,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "key": 4,
+        "mate": 0,
+        "changed": 78,
+        "gained": 0,
+        "lost": 0
+      }
+    ],
+    "hash_search": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "heuristic_search": [
+      14,
+      27,
+      29,
+      29
+    ],
+    "facts_search": [
+      0,
+      0,
+      0,
+      3
+    ]
+  }
+}

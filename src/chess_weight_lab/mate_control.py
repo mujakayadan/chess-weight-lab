@@ -6,32 +6,33 @@ import numpy as np
 from .mate_data import LESSONS, Puzzle, load
 
 
+def outcome(
+    board: chess.Board, piece: int, moved_king: bool, replies: list[chess.Move]
+) -> tuple[int, ...]:
+    king = board.king(chess.WHITE)
+    enemy = board.king(chess.BLACK)
+    if king is None or enemy is None:
+        raise ValueError("Expected both kings")
+    slider = next(chess.scan_forward(board.pieces_mask(piece, chess.WHITE)))
+    dx, dy = sorted((abs(king % 8 - enemy % 8), abs(king // 8 - enemy // 8)))
+    return (
+        int(moved_king),
+        int(any(board.is_capture(r) for r in replies)),
+        chess.square_distance(slider, enemy),
+        chess.square_distance(slider, king),
+        dx,
+        dy,
+        int(board.is_check()),
+        len(replies),
+    )
+
+
 def descriptors(p: Puzzle, moves: list[str]) -> list[tuple[int, ...]]:
     board = p.board()
     x = []
     for move in moves:
-        board.push_uci(move)
-        replies = list(board.legal_moves)
-        check = int(board.is_check())
-        capture = any(board.is_capture(r) for r in replies)
-        king = board.king(chess.WHITE)
-        enemy = board.king(chess.BLACK)
-        if king is None or enemy is None:
-            raise ValueError("Expected both kings")
-        slider = next(iter(board.pieces(p.piece, chess.WHITE)))
-        dx, dy = sorted((abs(king % 8 - enemy % 8), abs(king // 8 - enemy // 8)))
-        x.append(
-            (
-                int(king != p.state[0]),
-                int(capture),
-                chess.square_distance(slider, enemy),
-                chess.square_distance(slider, king),
-                dx,
-                dy,
-                check,
-                len(replies),
-            )
-        )
+        played = board.push_uci(move)
+        x.append(outcome(board, p.piece, played.from_square == p.state[0], list(board.legal_moves)))
         board.pop()
     return x
 

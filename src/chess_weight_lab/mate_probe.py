@@ -19,6 +19,15 @@ PENALTIES = (1e-5, 1e-3, 1e-1)
 LOG = logging.getLogger(__name__)
 
 
+def fact_text(values: tuple[int, ...]) -> str:
+    king, capture, enemy, own, dx, dy, check, replies = values
+    return f"King moved {king}. Capture available {capture}. Slider distance to black king {enemy}, to white king {own}. King gaps {dx} and {dy}. Check {check}. Legal replies {replies}."
+
+
+def question(text: str) -> str:
+    return f"Chess. {text} Is this the fastest move to force checkmate? Yes or No?\nAnswer:"
+
+
 def prompts(p: Puzzle, view: str) -> list[str]:
     moves = p.options()
     if view == "squares":
@@ -26,16 +35,10 @@ def prompts(p: Puzzle, view: str) -> list[str]:
         prefix = f"White king {a}, {chess.piece_name(p.piece)} {s}. Black king {k}."
         texts = [f"{prefix} White plays {move}." for move in moves]
     elif view == "facts":
-        texts = [
-            f"King moved {king}. Capture available {capture}. Slider distance to black king {enemy}, to white king {own}. King gaps {dx} and {dy}. Check {check}. Legal replies {replies}."
-            for king, capture, enemy, own, dx, dy, check, replies in descriptors(p, moves)
-        ]
+        texts = [fact_text(v) for v in descriptors(p, moves)]
     else:
         raise ValueError("Wrong candidate representation")
-    return [
-        f"Chess. {t} Is this the fastest move to force checkmate? Yes or No?\nAnswer:"
-        for t in texts
-    ]
+    return [question(t) for t in texts]
 
 
 class Candidates:

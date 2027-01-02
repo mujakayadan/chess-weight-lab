@@ -1,0 +1,5381 @@
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "hash search in 129 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4R3/8/8/4K3/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kf2 Kh2 3. Rh5# ) ( 1... Kf1 2. Kg3 Kg1 3. Re1# ) 2. Re1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "heuristic search in 49 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4R3/8/8/4K3/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kf2 Kh2 3. Rh5# ) ( 1... Kf1 2. Kg3 Kg1 3. Re1# ) 2. Re1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "facts search in 24 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4R3/8/8/4K3/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kf2 Kh2 3. Rh5# ) ( 1... Kf1 2. Kg3 Kg1 3. Re1# ) 2. Re1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "hash search in 92 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/7R/8/3K4/k7/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc4 Ka5 ( 1... Ka3 2. Rh2 Ka4 3. Ra2# ) 2. Rh6 Ka4 3. Ra6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/7R/8/3K4/k7/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc4 Ka5 ( 1... Ka3 2. Rh2 Ka4 3. Ra2# ) 2. Rh6 Ka4 3. Ra6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "facts search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/7R/8/3K4/k7/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc4 Ka5 ( 1... Ka3 2. Rh2 Ka4 3. Ra2# ) 2. Rh6 Ka4 3. Ra6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/2Q5/3K4/5k2/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg4 Kf1 ( 1... Ke1 2. Qe2# ) 2. Ke3 Ke1 3. Qe2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "hash search in 21 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5Q2/3K4/1k6/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb3+ Ka6 ( 1... Ka5 2. Kc6 Ka6 3. Qa4# ) 2. Kc6 Ka7 ( 2... Ka5 3. Qb5# ) 3. Qb7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "heuristic search in 10 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5Q2/3K4/1k6/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb3+ Ka6 ( 1... Ka5 2. Kc6 Ka6 3. Qa4# ) 2. Kc6 Ka7 ( 2... Ka5 3. Qb5# ) 3. Qb7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "facts search in 253 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5Q2/3K4/1k6/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb3+ Ka6 ( 1... Ka5 2. Kc6 Ka6 3. Qa4# ) 2. Kc6 Ka7 ( 2... Ka5 3. Qb5# ) 3. Qb7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "heuristic search in 142 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/Q7/8/8/8/5K2/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qa2 Ke1 ( 1... Kc1 2. Ke3 Kd1 3. Qb1# ) 2. Qe2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "heuristic search in 15 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3k4/8/4K3/8/8/1Q6/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb7+ Ke8 ( 1... Kd8 2. Kd6 Ke8 3. Qe7# ) 2. Ke6 Kf8 ( 2... Kd8 3. Qb8# ) 3. Qf7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "facts search in 213 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3k4/8/4K3/8/8/1Q6/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb7+ Ke8 ( 1... Kd8 2. Ke6 Ke8 3. Qc8# ) 2. Ke6 Kf8 ( 2... Kd8 3. Qd7# ) 3. Qf7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "heuristic search in 48 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/Q7/8/8/7k/8/4K3/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg7 Kh5 ( 1... Kh3 2. Kf3 Kh4 ( 2... Kh2 3. Qg2# ) 3. Qg4# ) 2. Kf3 Kh4 3. Qg4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "hash search in 238 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7R/8/8/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) 2. Re8 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7R/8/8/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) 2. Re8 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "facts search in 47 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7R/8/8/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) 2. Re8 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "hash search in 198 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2K5/5Q2/k7/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb3 Ka7 ( 1... Ka5 2. Kc7 Ka6 3. Qa4# ) 2. Qb5 Ka8 3. Qa6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "heuristic search in 120 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2K5/5Q2/k7/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb3 Ka7 ( 1... Ka5 2. Kc7 Ka6 3. Qa4# ) 2. Qb7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "facts search in 234 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2K5/5Q2/k7/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb3 Ka7 ( 1... Ka5 2. Kc7 Ka6 3. Qb6# ) 2. Qb7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "hash search in 195 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5k2/8/4QK2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qc7+ Kg8 ( 1... Kf8 2. Kf6 Kg8 ( 2... Ke8 3. Qc8# ) 3. Qg7# ) ( 1... Ke8 2. Kf6 Kf8 3. Qd8# ) 2. Kg6 Kh8 ( 2... Kf8 3. Qd8# ) 3. Qc8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "heuristic search in 234 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5k2/8/4QK2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qc7+ Kg8 ( 1... Kf8 2. Kf6 Kg8 ( 2... Ke8 3. Qc8# ) 3. Qg7# ) ( 1... Ke8 2. Kf6 Kf8 3. Qd8# ) 2. Kg6 Kh8 ( 2... Kf8 3. Qd8# ) 3. Qc8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "facts search in 62 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5k2/8/4QK2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qc7+ Kg8 ( 1... Kf8 2. Kf6 Kg8 ( 2... Ke8 3. Qe7# ) 3. Qg7# ) ( 1... Ke8 2. Kf6 Kf8 3. Qd8# ) 2. Kf6 Kh8 ( 2... Kf8 3. Qd8# ) 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/1K6/8/8/8/6R1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kd8 ( 1... Kb8 2. Ra1 Kc8 3. Ra8# ) 2. Re1 Kc8 3. Re8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "facts search in 64 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/1K6/8/8/8/6R1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kd8 ( 1... Kb8 2. Ra1 Kc8 3. Ra8# ) 2. Re1 Kc8 3. Re8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "hash search in 256 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/4K3/7k/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Ra2 Kh4 3. Rh2# ) 2. Ra6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/4K3/7k/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Ra2 Kh4 3. Rh2# ) 2. Ra6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "facts search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/4K3/7k/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Ra2 Kh4 3. Rh2# ) 2. Ra6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "13"]
+[White "hash search in 174 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/1Q1K4/8/2k5/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke3 Kd1 ( 1... Kc1 2. Kd3 Kd1 3. Qb1# ) 2. Qd2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "13"]
+[White "heuristic search in 31 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/1Q1K4/8/2k5/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke3 Kd1 ( 1... Kc1 2. Kd3 Kd1 3. Qb1# ) 2. Qd2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "hash search in 14 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1R6/8/4K2k/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kh7 ( 1... Kh5 2. Rb4 Kh6 3. Rh4# ) 2. Re8 Kh6 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "heuristic search in 8 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1R6/8/4K2k/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kh7 ( 1... Kh5 2. Rb4 Kh6 3. Rh4# ) 2. Re8 Kh6 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1R6/8/4K2k/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kh7 ( 1... Kh5 2. Rb4 Kh6 3. Rh4# ) 2. Rf8 Kh6 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "15"]
+[White "heuristic search in 81 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5Q2/8/8/k7/8/3K4/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb8 Ka6 ( 1... Ka4 2. Kc4 Ka5 ( 2... Ka3 3. Qb3# ) 3. Qa7# ) 2. Kc4 Ka5 3. Qa7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "hash search in 139 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/8/8/7Q/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd4 Ke1 ( 1... Kc1 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# ) 2. Ke3 Kf1 ( 2... Kd1 3. Qd2# ) 3. Qh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "heuristic search in 70 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/8/8/7Q/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd4 Ke1 ( 1... Kc1 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# ) 2. Ke3 Kf1 ( 2... Kd1 3. Qd2# ) 3. Qh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "facts search in 88 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/8/8/7Q/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd4 Ke1 ( 1... Kc1 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# ) 2. Ke3 Kf1 ( 2... Kd1 3. Qd2# ) 3. Qf2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "hash search in 22 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/7k/4K3/8/2R5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Rc2 Kh4 3. Rh2# ) 2. Rc6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/7k/4K3/8/2R5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Rc2 Kh4 3. Rh2# ) 2. Rc6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "facts search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/7k/4K3/8/2R5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Rc2 Kh4 3. Rh2# ) 2. Rc6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "18"]
+[White "hash search in 208 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/4k3/2K5/Q7/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf5 Ke8 ( 1... Kd8 2. Qf7 Kc8 3. Qf8# ) 2. Kd6 Kd8 3. Qd7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "18"]
+[White "heuristic search in 4 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/4k3/2K5/Q7/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf5 Ke8 ( 1... Kd8 2. Qf8# ) 2. Kd6 Kd8 3. Qd7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "hash search in 71 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7k/4K3/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kh7 ( 1... Kh5 2. Ra4 Kh6 3. Rh4# ) 2. Ra8 Kh6 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7k/4K3/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kh7 ( 1... Kh5 2. Ra4 Kh6 3. Rh4# ) 2. Ra8 Kh6 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "facts search in 67 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7k/4K3/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kh7 ( 1... Kh5 2. Ra4 Kh6 3. Rh4# ) 2. Ra8 Kh6 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "hash search in 56 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3QK3/6k1/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg1+ Kh4 ( 1... Kh3 2. Kf5 Kh4 3. Qh2# ) 2. Kf4 Kh5 ( 2... Kh3 3. Qg3# ) 3. Qg5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "heuristic search in 15 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3QK3/6k1/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg1+ Kh4 ( 1... Kh3 2. Kf5 Kh4 3. Qh2# ) 2. Kf4 Kh5 ( 2... Kh3 3. Qg3# ) 3. Qg5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "facts search in 147 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3QK3/6k1/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg1+ Kh4 ( 1... Kh3 2. Kf4 Kh4 3. Qh2# ) 2. Kf4 Kh5 ( 2... Kh3 3. Qg3# ) 3. Qg5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "hash search in 148 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4R3/8/8/8/1K6/8/k7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka3 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Ra8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "heuristic search in 84 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4R3/8/8/8/1K6/8/k7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka3 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Ra8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "facts search in 135 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4R3/8/8/8/1K6/8/k7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka3 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Ra8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "22"]
+[White "heuristic search in 175 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4K3/8/8/6Q1/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd4 Kd1 ( 1... Kb1 2. Kc3 Kc1 ( 2... Ka1 3. Qb2# ) 3. Qh1# ) 2. Kd3 Ke1 ( 2... Kc1 3. Qc2# ) 3. Qg1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "22"]
+[White "facts search in 227 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4K3/8/8/6Q1/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd4 Kd1 ( 1... Kb1 2. Kc3 Kc1 ( 2... Ka1 3. Qb2# ) 3. Qh1# ) 2. Kd3 Ke1 ( 2... Kc1 3. Qc2# ) 3. Qe2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "hash search in 169 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4K1R1/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb4 Kd1 3. Rb1# ) 2. Rf4 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4K1R1/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb4 Kd1 3. Rb1# ) 2. Rf4 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "facts search in 61 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4K1R1/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb4 Kd1 3. Rb1# ) 2. Rf4 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "hash search in 30 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2Q5/8/8/8/3K4/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Qf5 Kd1 3. Qf1# ) ( 1... Ka1 2. Qb7 Ka2 3. Qb2# ) 2. Qb7 Ka3 ( 2... Ka1 3. Qb2# ) 3. Qa8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "heuristic search in 63 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2Q5/8/8/8/3K4/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Qf5 Kd1 3. Qf1# ) ( 1... Ka1 2. Kc2 Ka2 3. Qa6# ) 2. Qb7 Ka3 ( 2... Ka1 3. Qb2# ) 3. Qa8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "facts search in 52 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2Q5/8/8/8/3K4/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Qf5 Kd1 3. Qf1# ) ( 1... Ka1 2. Kc2 Ka2 3. Qa8# ) 2. Qb8 Ka3 ( 2... Ka1 3. Qb2# ) 3. Qa8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "25"]
+[White "heuristic search in 74 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/R7/8/8/4K3/8/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kg3 Kg1 3. Ra1# ) ( 1... Kf1 2. Ra1# ) 2. Ra1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "25"]
+[White "facts search in 216 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/R7/8/8/4K3/8/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kf2 Kh2 3. Rh6# ) ( 1... Kf1 2. Ra1# ) 2. Ra1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "26"]
+[White "hash search in 177 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3K4/k7/8/8/7R/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rh3 Ka5 3. Ra3# ) 2. Rh7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "26"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3K4/k7/8/8/7R/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rh3 Ka5 3. Ra3# ) 2. Rh7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "26"]
+[White "facts search in 67 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3K4/k7/8/8/7R/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rh3 Ka5 3. Ra3# ) 2. Rh7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "27"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1R6/8/8/8/4K3/8/8/4k3 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke3 Kf1 ( 1... Kd1 2. Rc8 Ke1 3. Rc1# ) 2. Rg8 Ke1 3. Rg1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "27"]
+[White "facts search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1R6/8/8/8/4K3/8/8/4k3 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke3 Kf1 ( 1... Kd1 2. Rc8 Ke1 3. Rc1# ) 2. Rg8 Ke1 3. Rg1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "28"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5R2/8/8/8/k2K4/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka4 ( 1... Ka2 2. Rf1 Ka3 3. Ra1# ) 2. Rf5 Ka3 3. Ra5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "28"]
+[White "facts search in 8 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5R2/8/8/8/k2K4/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka4 ( 1... Ka2 2. Rf1 Ka3 3. Ra1# ) 2. Rf5 Ka3 3. Ra5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "29"]
+[White "hash search in 24 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3k4/8/8/3K4/8/7R/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Ke8 ( 1... Kc8 2. Rb3 Kd8 3. Rb8# ) 2. Rf3 Kd8 3. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "29"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3k4/8/8/3K4/8/7R/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Ke8 ( 1... Kc8 2. Rb3 Kd8 3. Rb8# ) 2. Rf3 Kd8 3. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "29"]
+[White "facts search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3k4/8/8/3K4/8/7R/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Ke8 ( 1... Kc8 2. Rb3 Kd8 3. Rb8# ) 2. Rf3 Kd8 3. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "30"]
+[White "heuristic search in 150 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/4KQ2/8/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Kd8 ( 1... Kb8 2. Kc6 Kc8 ( 2... Ka8 3. Qb7# ) 3. Qf8# ) 2. Qd7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "30"]
+[White "facts search in 168 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/4KQ2/8/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Kd8 ( 1... Kb8 2. Kc6 Kc8 ( 2... Ka8 3. Qb7# ) 3. Qe8# ) 2. Qf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "31"]
+[White "hash search in 243 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6R1/8/8/5K2/8/7k/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh3 ( 1... Kh1 2. Kf2 Kh2 3. Rh7# ) 2. Rh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "31"]
+[White "heuristic search in 78 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6R1/8/8/5K2/8/7k/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh3 ( 1... Kh1 2. Kf2 Kh2 3. Rh7# ) 2. Rh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "31"]
+[White "facts search in 25 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6R1/8/8/5K2/8/7k/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh3 ( 1... Kh1 2. Kf2 Kh2 3. Rh7# ) 2. Rh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "32"]
+[White "hash search in 191 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/1R6/3K4/8/k7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka3 ( 1... Ka1 2. Kc2 Ka2 3. Ra5# ) 2. Ra5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "32"]
+[White "heuristic search in 71 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/1R6/3K4/8/k7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka3 ( 1... Ka1 2. Kc2 Ka2 3. Ra5# ) 2. Ra5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "32"]
+[White "facts search in 53 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/1R6/3K4/8/k7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka3 ( 1... Ka1 2. Kc2 Ka2 3. Ra5# ) 2. Ra5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "33"]
+[White "hash search in 169 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/7k/4K3/1R6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Re1 Kh3 3. Rh1# ) 2. Rb5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "33"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/7k/4K3/1R6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Re1 Kh3 3. Rh1# ) 2. Rb5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "33"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/7k/4K3/1R6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Rf1 Kh3 3. Rh1# ) 2. Rb5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "34"]
+[White "hash search in 54 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3R4/8/3K4/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Kb3 Kb1 3. Rd1# ) ( 1... Ka1 2. Kb3 Kb1 3. Rd1# ) 2. Rd1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "34"]
+[White "heuristic search in 47 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3R4/8/3K4/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Kb3 Kb1 3. Rd1# ) ( 1... Ka1 2. Kb3 Kb1 3. Rd1# ) 2. Rd1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "34"]
+[White "facts search in 44 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3R4/8/3K4/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Kb3 Kb1 3. Rd1# ) ( 1... Ka1 2. Kb3 Kb1 3. Rd1# ) 2. Rd1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "35"]
+[White "hash search in 243 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/K7/8/8/5Q2/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kb4 Kc1 ( 1... Ka1 2. Ka3 Kb1 3. Qb2# ) 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "35"]
+[White "heuristic search in 84 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/K7/8/8/5Q2/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kb4 Kc1 ( 1... Ka1 2. Ka3 Kb1 3. Qb2# ) 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "35"]
+[White "facts search in 60 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/K7/8/8/5Q2/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kb4 Kc1 ( 1... Ka1 2. Kb3 Kb1 3. Qg1# ) 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "36"]
+[White "hash search in 235 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/1K6/8/8/8/5R2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kd8 ( 1... Kb8 2. Ra1 Kc8 3. Ra8# ) 2. Re1 Kc8 3. Re8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "36"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/1K6/8/8/8/5R2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kd8 ( 1... Kb8 2. Ra1 Kc8 3. Ra8# ) 2. Re1 Kc8 3. Re8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "36"]
+[White "facts search in 64 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/1K6/8/8/8/5R2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kd8 ( 1... Kb8 2. Ra1 Kc8 3. Ra8# ) 2. Re1 Kc8 3. Re8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "37"]
+[White "heuristic search in 77 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "6Q1/3k4/8/2K5/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf7+ Kd8 ( 1... Kc8 2. Kc6 Kd8 ( 2... Kb8 3. Qb7# ) 3. Qd7# ) 2. Kd6 Kc8 3. Qc7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "37"]
+[White "facts search in 84 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "6Q1/3k4/8/2K5/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf7+ Kd8 ( 1... Kc8 2. Kc6 Kd8 ( 2... Kb8 3. Qb7# ) 3. Qd7# ) 2. Kc6 Kc8 3. Qe8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "38"]
+[White "hash search in 153 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/4K2k/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Ra2 Kh4 3. Rh2# ) 2. Ra6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "38"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/4K2k/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Ra2 Kh4 3. Rh2# ) 2. Ra6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "38"]
+[White "facts search in 44 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/4K2k/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Ra2 Kh4 3. Rh2# ) 2. Ra6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "39"]
+[White "hash search in 219 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2R5/8/8/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Kb3 Ka1 3. Rc1# ) 2. Re8 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "39"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2R5/8/8/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Kb3 Ka1 3. Rc1# ) 2. Re8 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "39"]
+[White "facts search in 49 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2R5/8/8/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) 2. Re8 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "40"]
+[White "hash search in 89 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2R5/8/8/8/7k/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Rc2 Kh4 3. Rh2# ) 2. Rc6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "40"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2R5/8/8/8/7k/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Rc2 Kh4 3. Rh2# ) 2. Rc6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "40"]
+[White "facts search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2R5/8/8/8/7k/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh5 ( 1... Kh3 2. Rc2 Kh4 3. Rh2# ) 2. Rc6 Kh4 3. Rh6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "41"]
+[White "hash search in 150 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7R/8/3K4/8/8/k7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kb1 2. Ra6 Kc1 3. Ra1# ) 2. Rh1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "41"]
+[White "heuristic search in 45 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7R/8/3K4/8/8/k7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kb1 2. Ra6 Kc1 3. Ra1# ) 2. Rh1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "41"]
+[White "facts search in 29 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7R/8/3K4/8/8/k7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kb1 2. Ra6 Kc1 3. Ra1# ) 2. Rh1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "42"]
+[White "hash search in 256 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/k7/8/3K4/8/8/8/4R3 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kb8 ( 1... Ka8 2. Kc7 Ka7 3. Ra1# ) ( 1... Ka6 2. Ra1# ) 2. Ra1 Kc8 3. Ra8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "42"]
+[White "heuristic search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/k7/8/3K4/8/8/8/4R3 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kb8 ( 1... Ka8 2. Kc7 Ka7 3. Ra1# ) ( 1... Ka6 2. Ra1# ) 2. Ra1 Kc8 3. Ra8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "42"]
+[White "facts search in 47 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/k7/8/3K4/8/8/8/4R3 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kb8 ( 1... Ka8 2. Kb6 Kb8 3. Re8# ) ( 1... Ka6 2. Ra1# ) 2. Ra1 Kc8 3. Ra8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "43"]
+[White "hash search in 65 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/5K2/8/7k/5Q2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe2+ Kh3 ( 1... Kh1 2. Kf3 Kg1 3. Qg2# ) ( 1... Kg1 2. Kf3 Kh1 3. Qg2# ) 2. Qb2 Kh4 3. Qh2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "43"]
+[White "heuristic search in 203 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/5K2/8/7k/5Q2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe2+ Kh3 ( 1... Kh1 2. Kf3 Kg1 3. Qg2# ) ( 1... Kg1 2. Kf3 Kh1 3. Qg2# ) 2. Qb2 Kh4 3. Qh2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "43"]
+[White "facts search in 204 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/5K2/8/7k/5Q2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe2+ Kh3 ( 1... Kh1 2. Kg3 Kg1 3. Qe1# ) ( 1... Kg1 2. Kf3 Kh1 3. Qg2# ) 2. Qb2 Kh4 3. Qh2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "44"]
+[White "heuristic search in 10 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3K4/1k6/8/7Q/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb3+ Ka6 ( 1... Ka5 2. Kc6 Ka6 3. Qa4# ) 2. Kc6 Ka7 ( 2... Ka5 3. Qb5# ) 3. Qb7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "44"]
+[White "facts search in 236 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3K4/1k6/8/7Q/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb3+ Ka6 ( 1... Ka5 2. Kc6 Ka6 3. Qa4# ) 2. Kc6 Ka7 ( 2... Ka5 3. Qb5# ) 3. Qb7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "45"]
+[White "hash search in 27 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7R/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra6 Kc1 3. Ra1# ) 2. Re6 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "45"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7R/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra6 Kc1 3. Ra1# ) 2. Re6 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "45"]
+[White "facts search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7R/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra6 Kc1 3. Ra1# ) 2. Re6 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "46"]
+[White "hash search in 205 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/6Q1/8/8/k7/8/3K4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb6 Ka4 ( 1... Ka2 2. Kc2 Ka3 ( 2... Ka1 3. Qa6# ) 3. Qa5# ) 2. Kc2 Ka3 3. Qa5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "46"]
+[White "heuristic search in 47 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/6Q1/8/8/k7/8/3K4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb6 Ka4 ( 1... Ka2 2. Kc2 Ka3 ( 2... Ka1 3. Qa6# ) 3. Qa5# ) 2. Kc2 Ka3 3. Qa5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "47"]
+[White "hash search in 251 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3Q4/8/8/8/8/1k6/3K4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd3 Ka2 ( 1... Ka1 2. Kc2 Ka2 3. Qa6# ) 2. Kc1 Ka1 3. Qb1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "47"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3Q4/8/8/8/8/1k6/3K4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd3 Ka2 ( 1... Ka1 2. Kc2 Ka2 3. Qa6# ) 2. Kc1 Ka1 3. Qb1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "47"]
+[White "facts search in 216 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3Q4/8/8/8/8/1k6/3K4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd3 Ka2 ( 1... Ka1 2. Kc2 Ka2 3. Qa6# ) 2. Kc1 Ka1 3. Qa6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "48"]
+[White "hash search in 102 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/7R/8/3K4/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Rh1# ) ( 1... Ka1 2. Kb3 Kb1 3. Rh1# ) 2. Rh1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "48"]
+[White "heuristic search in 64 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/7R/8/3K4/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Rh1# ) ( 1... Ka1 2. Kb3 Kb1 3. Rh1# ) 2. Rh1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "48"]
+[White "facts search in 206 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/7R/8/3K4/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Rh1# ) ( 1... Ka1 2. Kc2 Ka2 3. Ra5# ) 2. Rh1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "49"]
+[White "hash search in 238 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/6K1/8/7k/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh3 ( 1... Kh1 2. Kg3 Kg1 3. Ra1# ) ( 1... Kg1 2. Rh8 Kf1 3. Rh1# ) 2. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "49"]
+[White "heuristic search in 73 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/6K1/8/7k/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh3 ( 1... Kh1 2. Kg3 Kg1 3. Ra1# ) ( 1... Kg1 2. Rh8 Kf1 3. Rh1# ) 2. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "49"]
+[White "facts search in 91 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/6K1/8/7k/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh3 ( 1... Kh1 2. Kg3 Kg1 3. Ra1# ) ( 1... Kg1 2. Rh8 Kf1 3. Rh1# ) 2. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "50"]
+[White "hash search in 58 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k7/3K4/6R1/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Re3 Ka5 3. Ra3# ) 2. Rg7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "50"]
+[White "heuristic search in 8 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k7/3K4/6R1/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Re3 Ka5 3. Ra3# ) 2. Rg7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "50"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k7/3K4/6R1/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rc3 Ka5 3. Ra3# ) 2. Rg7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "51"]
+[White "hash search in 256 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6k1/8/5K2/8/3Q4/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd7+ Kh8 ( 1... Kg8 2. Kg6 Kh8 ( 2... Kf8 3. Qf7# ) 3. Qd8# ) ( 1... Kf8 2. Kg6 Kg8 3. Qg7# ) ( 1... Kh6 2. Qc7 Kh5 3. Qh7# ) 2. Kf6 Kg8 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "51"]
+[White "heuristic search in 187 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6k1/8/5K2/8/3Q4/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd7+ Kh8 ( 1... Kg8 2. Kg6 Kh8 ( 2... Kf8 3. Qf7# ) 3. Qd8# ) ( 1... Kf8 2. Kg6 Kg8 3. Qg7# ) ( 1... Kh6 2. Kf6 Kh5 3. Qh3# ) 2. Kf6 Kg8 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "51"]
+[White "facts search in 44 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6k1/8/5K2/8/3Q4/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd7+ Kh8 ( 1... Kg8 2. Kf6 Kh8 ( 2... Kf8 3. Qd8# ) 3. Qg7# ) ( 1... Kf8 2. Kg6 Kg8 3. Qe8# ) ( 1... Kh6 2. Qe7 Kh5 3. Qh7# ) 2. Kg6 Kg8 3. Qe8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "52"]
+[White "hash search in 241 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/3K4/8/8/8/6R1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kd8 ( 1... Kb8 2. Ra1 Kc8 3. Ra8# ) 2. Re1 Kc8 3. Re8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "52"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/3K4/8/8/8/6R1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kd8 ( 1... Kb8 2. Ra1 Kc8 3. Ra8# ) 2. Re1 Kc8 3. Re8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "52"]
+[White "facts search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/3K4/8/8/8/6R1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kd8 ( 1... Kb8 2. Ra1 Kc8 3. Ra8# ) 2. Re1 Kc8 3. Re8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "53"]
+[White "hash search in 210 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/K7/8/5Q2/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf7 Kd8 ( 1... Kb8 2. Kb6 Kc8 ( 2... Ka8 3. Qf8# ) 3. Qe8# ) 2. Kb6 Kc8 3. Qe8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "53"]
+[White "heuristic search in 39 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/K7/8/5Q2/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf7 Kd8 ( 1... Kb8 2. Kb6 Kc8 ( 2... Ka8 3. Qf8# ) 3. Qe8# ) 2. Kb6 Kc8 3. Qe8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "54"]
+[White "hash search in 122 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/1k6/3K4/8/6Q1/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb7+ Ka5 ( 1... Ka4 2. Kc4 Ka5 ( 2... Ka3 3. Qb3# ) 3. Qb5# ) 2. Kc4 Ka4 3. Qb4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "54"]
+[White "heuristic search in 16 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/1k6/3K4/8/6Q1/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb7+ Ka5 ( 1... Ka4 2. Kc4 Ka5 ( 2... Ka3 3. Qb3# ) 3. Qb5# ) 2. Kc4 Ka4 3. Qb4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "55"]
+[White "hash search in 145 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5k2/8/8/4K3/8/8/8/2R5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kg8 ( 1... Ke8 2. Rd1 Kf8 3. Rd8# ) 2. Rh1 Kf8 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "55"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5k2/8/8/4K3/8/8/8/2R5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kg8 ( 1... Ke8 2. Rd1 Kf8 3. Rd8# ) 2. Rh1 Kf8 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "55"]
+[White "facts search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5k2/8/8/4K3/8/8/8/2R5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kg8 ( 1... Ke8 2. Rd1 Kf8 3. Rd8# ) 2. Rh1 Kf8 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "56"]
+[White "hash search in 131 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k2K4/8/8/8/3R4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rd3 Ka5 3. Ra3# ) 2. Rd7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "56"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k2K4/8/8/8/3R4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rd3 Ka5 3. Ra3# ) 2. Rd7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "56"]
+[White "facts search in 52 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k2K4/8/8/8/3R4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rd3 Ka5 3. Ra3# ) 2. Rd7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "57"]
+[White "hash search in 30 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/k7/5Q2/2K5/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb7 Ka5 ( 1... Ka3 2. Qb3# ) 2. Kc3 Ka4 3. Qb4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "57"]
+[White "heuristic search in 52 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/k7/5Q2/2K5/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb7 Ka5 ( 1... Ka3 2. Qb3# ) 2. Kc3 Ka4 3. Qb4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "58"]
+[White "hash search in 80 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/k2K4/8/8/7R/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Ka7 ( 1... Ka5 2. Rh4 Ka6 3. Ra4# ) 2. Rh8 Ka6 3. Ra8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "58"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/k2K4/8/8/7R/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Ka7 ( 1... Ka5 2. Rh4 Ka6 3. Ra4# ) 2. Rh8 Ka6 3. Ra8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "58"]
+[White "facts search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/k2K4/8/8/7R/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Ka7 ( 1... Ka5 2. Rh4 Ka6 3. Ra4# ) 2. Rh8 Ka6 3. Ra8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "59"]
+[White "heuristic search in 31 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3K4/1k6/8/7Q/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb5+ Ka8 ( 1... Ka7 2. Kc8 Ka8 3. Qa6# ) 2. Kc8 Ka7 3. Qb7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "59"]
+[White "facts search in 136 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3K4/1k6/8/7Q/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb5+ Ka8 ( 1... Ka7 2. Kc8 Ka8 3. Qa6# ) 2. Kc7 Ka7 3. Qa5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "60"]
+[White "hash search in 52 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/4Q3/6k1/8/8/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh6 ( 1... Kh5 2. Qd6 Kh4 3. Qh6# ) 2. Kf5 Kh5 3. Qg5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "60"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/4Q3/6k1/8/8/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh6 ( 1... Kh5 2. Qg5# ) 2. Kf5 Kh5 3. Qg5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "60"]
+[White "facts search in 110 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/4Q3/6k1/8/8/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf4 Kh6 ( 1... Kh5 2. Qg5# ) 2. Kf5 Kh5 3. Qh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "61"]
+[White "heuristic search in 212 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/4K1k1/2Q5/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg1+ Kh7 ( 1... Kh6 2. Kf6 Kh7 ( 2... Kh5 3. Qg5# ) 3. Qg7# ) ( 1... Kh5 2. Kf5 Kh6 ( 2... Kh4 3. Qh2# ) 3. Qg6# ) 2. Kf7 Kh8 ( 2... Kh6 3. Qg6# ) 3. Qh2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "62"]
+[White "hash search in 68 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/k2KR3/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc2 Ka3 ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Re4 Ka2 3. Ra4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "62"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/k2KR3/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc2 Ka3 ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Re4 Ka2 3. Ra4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "62"]
+[White "facts search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/k2KR3/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc2 Ka3 ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Re4 Ka2 3. Ra4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "63"]
+[White "hash search in 79 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5R2/8/8/3K4/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb7 Kd1 3. Rb1# ) 2. Rf4 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "63"]
+[White "heuristic search in 8 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5R2/8/8/3K4/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb7 Kd1 3. Rb1# ) 2. Rf4 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "63"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5R2/8/8/3K4/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb7 Kd1 3. Rb1# ) 2. Rf3 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "64"]
+[White "hash search in 41 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/K7/8/8/8/5Q2/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf7 Kd8 ( 1... Kb8 2. Qc4 Ka8 3. Qg8# ) 2. Kb6 Kc8 3. Qe8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "64"]
+[White "heuristic search in 44 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/K7/8/8/8/5Q2/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf7 Kd8 ( 1... Kb8 2. Qb7# ) 2. Kb6 Kc8 3. Qe8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "65"]
+[White "heuristic search in 32 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5Q2/8/8/8/8/2K5/4k3/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf4 Ke1 ( 1... Kd1 2. Qf1# ) 2. Kd3 Kd1 3. Qd2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "66"]
+[White "hash search in 58 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/3K4/4R3/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kc1 ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "66"]
+[White "heuristic search in 45 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/3K4/4R3/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kc1 ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "66"]
+[White "facts search in 79 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/3K4/4R3/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kc1 ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "67"]
+[White "hash search in 133 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4Q3/3K4/8/3k4/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qh2+ Ke1 ( 1... Kd1 2. Kd3 Ke1 ( 2... Kc1 3. Qc2# ) 3. Qe2# ) ( 1... Kc1 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# ) 2. Ke3 Kf1 ( 2... Kd1 3. Qd2# ) 3. Qh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "67"]
+[White "heuristic search in 117 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4Q3/3K4/8/3k4/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qh2+ Ke1 ( 1... Kd1 2. Kd3 Ke1 ( 2... Kc1 3. Qc2# ) 3. Qe2# ) ( 1... Kc1 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# ) 2. Ke3 Kf1 ( 2... Kd1 3. Qd2# ) 3. Qh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "68"]
+[White "hash search in 115 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/6k1/4Q3/5K2/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe5 Kh4 ( 1... Kh3 2. Qg3# ) 2. Kf3 Kh3 3. Qh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "68"]
+[White "heuristic search in 29 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/6k1/4Q3/5K2/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe5 Kh4 ( 1... Kh3 2. Qg3# ) 2. Kf3 Kh3 3. Qh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "68"]
+[White "facts search in 250 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/6k1/4Q3/5K2/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe5 Kh4 ( 1... Kh3 2. Qg3# ) 2. Kf3 Kh3 3. Qh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "69"]
+[White "hash search in 142 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6k1/4K3/8/8/Q7/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg3+ Kh8 ( 1... Kf8 2. Qg1 Ke8 3. Qg8# ) ( 1... Kh7 2. Kf6 Kh8 ( 2... Kh6 3. Qh3# ) 3. Qg7# ) ( 1... Kh6 2. Kf6 Kh7 ( 2... Kh5 3. Qh3# ) 3. Qg7# ) 2. Kf6 Kh7 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "69"]
+[White "heuristic search in 63 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6k1/4K3/8/8/Q7/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg3+ Kh8 ( 1... Kf8 2. Qg1 Ke8 3. Qg8# ) ( 1... Kh7 2. Kf6 Kh8 ( 2... Kh6 3. Qh3# ) 3. Qg7# ) ( 1... Kh6 2. Kf6 Kh7 ( 2... Kh5 3. Qh3# ) 3. Qg7# ) 2. Kf6 Kh7 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "70"]
+[White "hash search in 249 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/4K3/7k/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf5 Kh6 ( 1... Kh4 2. Ra3 Kh5 3. Rh3# ) 2. Ra7 Kh5 3. Rh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "70"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/4K3/7k/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf5 Kh6 ( 1... Kh4 2. Ra3 Kh5 3. Rh3# ) 2. Ra7 Kh5 3. Rh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "70"]
+[White "facts search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/4K3/7k/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf5 Kh6 ( 1... Kh4 2. Ra3 Kh5 3. Rh3# ) 2. Ra7 Kh5 3. Rh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "71"]
+[White "hash search in 81 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/R7/8/8/8/4K3/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kg3 Kg1 3. Ra1# ) ( 1... Kf1 2. Ra1# ) 2. Ra1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "71"]
+[White "heuristic search in 63 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/R7/8/8/8/4K3/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kg3 Kg1 3. Ra1# ) ( 1... Kf1 2. Ra1# ) 2. Ra1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "71"]
+[White "facts search in 84 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/R7/8/8/8/4K3/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kf2 Kh2 3. Rh6# ) ( 1... Kf1 2. Ra1# ) 2. Ra1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "72"]
+[White "hash search in 84 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7R/8/8/8/8/3K4/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Rh1# ) ( 1... Ka1 2. Kb3 Kb1 3. Rh1# ) 2. Rh1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "72"]
+[White "heuristic search in 64 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7R/8/8/8/8/3K4/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Rh1# ) ( 1... Ka1 2. Kb3 Kb1 3. Rh1# ) 2. Rh1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "72"]
+[White "facts search in 52 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7R/8/8/8/8/3K4/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Rh1# ) ( 1... Ka1 2. Kb3 Kb1 3. Rh1# ) 2. Rh1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "73"]
+[White "heuristic search in 53 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/1k6/8/5Q2/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb2+ Ka5 ( 1... Ka4 2. Kc6 Ka5 3. Qa3# ) 2. Kc5 Ka6 ( 2... Ka4 3. Qa2# ) 3. Qb6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "73"]
+[White "facts search in 231 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/1k6/8/5Q2/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb2+ Ka5 ( 1... Ka4 2. Kc5 Ka5 3. Qa3# ) 2. Kc5 Ka6 ( 2... Ka4 3. Qb4# ) 3. Qb6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "74"]
+[White "hash search in 169 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4R3/8/8/8/3K4/k7/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka4 ( 1... Ka2 2. Re1 Ka3 3. Ra1# ) 2. Re5 Ka3 3. Ra5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "74"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4R3/8/8/8/3K4/k7/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka4 ( 1... Ka2 2. Re1 Ka3 3. Ra1# ) 2. Re5 Ka3 3. Ra5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "74"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4R3/8/8/8/3K4/k7/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka4 ( 1... Ka2 2. Re1 Ka3 3. Ra1# ) 2. Re5 Ka3 3. Ra5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "75"]
+[White "hash search in 135 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/8/4K3/8/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kg3 Kg1 3. Rd1# ) ( 1... Kf1 2. Rd1# ) 2. Rd1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "75"]
+[White "heuristic search in 67 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/8/4K3/8/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kg3 Kg1 3. Rd1# ) ( 1... Kf1 2. Rd1# ) 2. Rd1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "75"]
+[White "facts search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/8/4K3/8/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh2 ( 1... Kh1 2. Kg3 Kg1 3. Rd1# ) ( 1... Kf1 2. Rd1# ) 2. Rd1 Kh3 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "76"]
+[White "facts search in 227 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6k1/8/5K2/5Q2/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qc7+ Kh8 ( 1... Kg8 2. Kf6 Kh8 ( 2... Kf8 3. Qd8# ) 3. Qg7# ) ( 1... Kf8 2. Kf6 Kg8 ( 2... Ke8 3. Qe7# ) 3. Qg7# ) ( 1... Kh6 2. Qe7 Kh5 3. Qh7# ) 2. Kg6 Kg8 3. Qb8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "77"]
+[White "hash search in 191 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/Q7/8/8/1K6/8/1k6/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf2+ Kc1 ( 1... Kb1 2. Kc3 Kc1 ( 2... Ka1 3. Qb2# ) 3. Qf1# ) ( 1... Ka1 2. Ka3 Kb1 3. Qb2# ) 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "77"]
+[White "heuristic search in 134 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/Q7/8/8/1K6/8/1k6/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf2+ Kc1 ( 1... Kb1 2. Kc3 Kc1 ( 2... Ka1 3. Qb2# ) 3. Qf1# ) ( 1... Ka1 2. Ka3 Kb1 3. Qb2# ) 2. Kc3 Kd1 ( 2... Kb1 3. Qb2# ) 3. Qd2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "78"]
+[White "hash search in 44 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/4K1Q1/8/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Kd8 ( 1... Kb8 2. Kc6 Kc8 ( 2... Ka8 3. Qb7# ) 3. Qg8# ) 2. Qf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "78"]
+[White "heuristic search in 134 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/4K1Q1/8/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Kd8 ( 1... Kb8 2. Kc6 Kc8 ( 2... Ka8 3. Qb7# ) 3. Qg8# ) 2. Qf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "78"]
+[White "facts search in 136 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/4K1Q1/8/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Kd8 ( 1... Kb8 2. Kc6 Kc8 ( 2... Ka8 3. Qb7# ) 3. Qh8# ) 2. Qf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "79"]
+[White "hash search in 229 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7Q/8/8/8/8/2K5/8/4k3 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qh2 Kf1 ( 1... Kd1 2. Qe5 Kc1 3. Qe1# ) 2. Kd3 Ke1 3. Qe2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "79"]
+[White "heuristic search in 63 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7Q/8/8/8/8/2K5/8/4k3 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qh2 Kf1 ( 1... Kd1 2. Qd2# ) 2. Kd3 Ke1 3. Qe2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "79"]
+[White "facts search in 242 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7Q/8/8/8/8/2K5/8/4k3 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qh2 Kf1 ( 1... Kd1 2. Qd2# ) 2. Kd3 Ke1 3. Qe2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "80"]
+[White "hash search in 208 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4R3/8/8/8/3K4/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Re1# ) ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Re1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "80"]
+[White "heuristic search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4R3/8/8/8/3K4/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Re1# ) ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Re1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "80"]
+[White "facts search in 52 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4R3/8/8/8/3K4/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Re1# ) ( 1... Ka1 2. Kb3 Kb1 3. Re1# ) 2. Re1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "81"]
+[White "heuristic search in 70 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3K4/5Q2/k7/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb2 Ka6 ( 1... Ka4 2. Kc6 Ka5 3. Qa3# ) 2. Kc6 Ka7 ( 2... Ka5 3. Qa3# ) 3. Qb7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "82"]
+[White "hash search in 178 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7k/4K3/4R3/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kh7 ( 1... Kh5 2. Rd4 Kh6 3. Rh4# ) 2. Re8 Kh6 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "82"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7k/4K3/4R3/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kh7 ( 1... Kh5 2. Rd4 Kh6 3. Rh4# ) 2. Re8 Kh6 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "82"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7k/4K3/4R3/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kh7 ( 1... Kh5 2. Rf4 Kh6 3. Rh4# ) 2. Re8 Kh6 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "83"]
+[White "hash search in 216 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/R7/5K2/8/8/5k2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kg1 ( 1... Ke1 2. Rd5 Kf1 3. Rd1# ) 2. Rh5 Kf1 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "83"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/R7/5K2/8/8/5k2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kg1 ( 1... Ke1 2. Rd5 Kf1 3. Rd1# ) 2. Rh5 Kf1 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "83"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/R7/5K2/8/8/5k2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kg1 ( 1... Ke1 2. Rd5 Kf1 3. Rd1# ) 2. Rh5 Kf1 3. Rh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "84"]
+[White "hash search in 248 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/7k/8/5K2/Q7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg8 Kh6 ( 1... Kh4 2. Qg4# ) 2. Kf4 Kh5 3. Qh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "84"]
+[White "heuristic search in 82 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/7k/8/5K2/Q7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg8 Kh6 ( 1... Kh4 2. Qg4# ) 2. Kf4 Kh5 3. Qh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "84"]
+[White "facts search in 198 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/7k/8/5K2/Q7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg8 Kh6 ( 1... Kh4 2. Qg4# ) 2. Kf4 Kh5 3. Qg5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "85"]
+[White "hash search in 178 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/1k6/8/K7/8/8/3Q4/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd7+ Kb8 ( 1... Ka8 2. Ka6 Kb8 3. Qd8# ) 2. Ka6 Ka8 3. Qc8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "85"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/1k6/8/K7/8/8/3Q4/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd7+ Kb8 ( 1... Ka8 2. Ka6 Kb8 3. Qd8# ) 2. Ka6 Ka8 3. Qc8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "85"]
+[White "facts search in 144 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/1k6/8/K7/8/8/3Q4/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd7+ Kb8 ( 1... Ka8 2. Kb6 Kb8 3. Qd8# ) 2. Ka6 Ka8 3. Qc8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "86"]
+[White "heuristic search in 61 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/1k6/3Q4/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Ka5 ( 1... Ka4 2. Kc5 Ka5 3. Qb5# ) 2. Qb5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "87"]
+[White "hash search in 124 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "Q7/8/8/8/5K2/8/5k2/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qa2+ Kg1 ( 1... Kf1 2. Kf3 Kg1 ( 2... Ke1 3. Qe2# ) 3. Qg2# ) ( 1... Ke1 2. Ke3 Kf1 ( 2... Kd1 3. Qb1# ) 3. Qf2# ) 2. Kf3 Kh1 ( 2... Kf1 3. Qb1# ) 3. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "87"]
+[White "heuristic search in 108 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "Q7/8/8/8/5K2/8/5k2/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qa2+ Kg1 ( 1... Kf1 2. Kf3 Kg1 ( 2... Ke1 3. Qe2# ) 3. Qg2# ) ( 1... Ke1 2. Ke3 Kf1 ( 2... Kd1 3. Qb1# ) 3. Qf2# ) 2. Kf3 Kh1 ( 2... Kf1 3. Qb1# ) 3. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "87"]
+[White "facts search in 245 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "Q7/8/8/8/5K2/8/5k2/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qa2+ Kg1 ( 1... Kf1 2. Kf3 Kg1 ( 2... Ke1 3. Qe2# ) 3. Qg2# ) ( 1... Ke1 2. Ke3 Kf1 ( 2... Kd1 3. Qd2# ) 3. Qf2# ) 2. Kf3 Kh1 ( 2... Kf1 3. Qa1# ) 3. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "88"]
+[White "heuristic search in 113 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5K2/8/7k/8/8/8/8/4Q3 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg3 Kh7 ( 1... Kh5 2. Kf7 Kh6 3. Qg6# ) 2. Qg7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "88"]
+[White "facts search in 151 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5K2/8/7k/8/8/8/8/4Q3 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg3 Kh7 ( 1... Kh5 2. Kf7 Kh6 3. Qg6# ) 2. Qg7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "89"]
+[White "hash search in 155 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "6R1/8/8/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) 2. Re8 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "89"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "6R1/8/8/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) 2. Re8 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "89"]
+[White "facts search in 49 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "6R1/8/8/8/2K5/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Kd1 ( 1... Kb1 2. Ra8 Kc1 3. Ra1# ) 2. Re8 Kc1 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "90"]
+[White "hash search in 168 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5k2/8/8/4K3/1R6/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kg8 ( 1... Ke8 2. Rd4 Kf8 3. Rd8# ) 2. Rh4 Kf8 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "90"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5k2/8/8/4K3/1R6/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kg8 ( 1... Ke8 2. Rd4 Kf8 3. Rd8# ) 2. Rh4 Kf8 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "90"]
+[White "facts search in 49 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5k2/8/8/4K3/1R6/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kg8 ( 1... Ke8 2. Rd4 Kf8 3. Rd8# ) 2. Rh4 Kf8 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "91"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k7/3K4/8/8/5R2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rf3 Ka5 3. Ra3# ) 2. Rf7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "91"]
+[White "facts search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k7/3K4/8/8/5R2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rf3 Ka5 3. Ra3# ) 2. Rf7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "92"]
+[White "hash search in 80 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1k6/8/8/3K4/8/8/8/5R2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kc8 ( 1... Ka8 2. Kb6 Kb8 3. Rf8# ) ( 1... Ka7 2. Rf8 Ka6 3. Ra8# ) 2. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "92"]
+[White "heuristic search in 27 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1k6/8/8/3K4/8/8/8/5R2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kc8 ( 1... Ka8 2. Kb6 Kb8 3. Rf8# ) ( 1... Ka7 2. Rf8 Ka6 3. Ra8# ) 2. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "92"]
+[White "facts search in 49 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1k6/8/8/3K4/8/8/8/5R2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc6 Kc8 ( 1... Ka8 2. Kb6 Kb8 3. Rf8# ) ( 1... Ka7 2. Rf8 Ka6 3. Ra8# ) 2. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "93"]
+[White "hash search in 161 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3k4/5K2/6Q1/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qc5 Ke8 ( 1... Kd8 2. Ke6 Ke8 3. Qe7# ) 2. Qc7 Kf8 3. Qd8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "93"]
+[White "heuristic search in 4 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3k4/5K2/6Q1/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qc5 Ke8 ( 1... Kd8 2. Ke6 Ke8 3. Qe7# ) 2. Qe7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "94"]
+[White "hash search in 211 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k3/8/8/R4K2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke6 Kf8 ( 1... Kd8 2. Rc5 Ke8 3. Rc8# ) 2. Rg5 Ke8 3. Rg8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "94"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k3/8/8/R4K2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke6 Kf8 ( 1... Kd8 2. Rc5 Ke8 3. Rc8# ) 2. Rg5 Ke8 3. Rg8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "94"]
+[White "facts search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k3/8/8/R4K2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke6 Kf8 ( 1... Kd8 2. Rc5 Ke8 3. Rc8# ) 2. Rg5 Ke8 3. Rg8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "95"]
+[White "heuristic search in 202 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/2Q5/4K1k1/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg1+ Kh5 ( 1... Kh4 2. Kf4 Kh5 ( 2... Kh3 3. Qg3# ) 3. Qg5# ) ( 1... Kh3 2. Kf5 Kh4 3. Qh2# ) 2. Kf5 Kh6 ( 2... Kh4 3. Qh2# ) 3. Qg6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "95"]
+[White "facts search in 119 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/2Q5/4K1k1/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg1+ Kh5 ( 1... Kh4 2. Kf4 Kh5 ( 2... Kh3 3. Qg3# ) 3. Qg5# ) ( 1... Kh3 2. Kf4 Kh4 3. Qh2# ) 2. Kf5 Kh6 ( 2... Kh4 3. Qg4# ) 3. Qg6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "96"]
+[White "hash search in 103 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/4K3/6k1/4Q3/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf8 Kh7 ( 1... Kh6 2. Kf7 Kh7 3. Qh5# ) 2. Qg5 Kh8 3. Qg8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "96"]
+[White "heuristic search in 36 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/4K3/6k1/4Q3/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf8 Kh7 ( 1... Kh6 2. Kf7 Kh7 3. Qh5# ) 2. Qh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "97"]
+[White "hash search in 50 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7k/8/8/4K3/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kg8 ( 1... Kh7 2. Ra8 Kh6 3. Rh8# ) 2. Rh1 Kf8 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "97"]
+[White "heuristic search in 47 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7k/8/8/4K3/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kg8 ( 1... Kh7 2. Ra8 Kh6 3. Rh8# ) 2. Rh1 Kf8 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "97"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7k/8/8/4K3/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf6 Kg8 ( 1... Kh7 2. Ra8 Kh6 3. Rh8# ) 2. Rh1 Kf8 3. Rh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "98"]
+[White "heuristic search in 35 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/1Q6/1K6/8/2k5/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe2+ Kc1 ( 1... Kb1 2. Kb3 Kc1 ( 2... Ka1 3. Qd1# ) 3. Qc2# ) 2. Kc3 Kb1 3. Qb2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "98"]
+[White "facts search in 130 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/1Q6/1K6/8/2k5/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe2+ Kc1 ( 1... Kb1 2. Kc3 Kc1 ( 2... Ka1 3. Qb2# ) 3. Qe1# ) 2. Kb3 Kb1 3. Qd1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "99"]
+[White "hash search in 27 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3K2R1/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb4 Kd1 3. Rb1# ) 2. Rf4 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "99"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3K2R1/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb4 Kd1 3. Rb1# ) 2. Rf4 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "99"]
+[White "facts search in 112 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3K2R1/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb4 Kd1 3. Rb1# ) 2. Rf4 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "100"]
+[White "heuristic search in 159 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k3/Q7/8/8/5K2/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke5 Kf8 ( 1... Kd8 2. Kd6 Ke8 ( 2... Kc8 3. Qa8# ) 3. Qe7# ) 2. Kf6 Kg8 ( 2... Ke8 3. Qe7# ) 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "100"]
+[White "facts search in 60 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k3/Q7/8/8/5K2/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke5 Kf8 ( 1... Kd8 2. Kd6 Ke8 ( 2... Kc8 3. Qc7# ) 3. Qe7# ) 2. Kf6 Kg8 ( 2... Ke8 3. Qe7# ) 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "101"]
+[White "hash search in 87 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/5K1Q/8/6k1/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe2 Kh4 ( 1... Kh3 2. Kf4 Kh4 3. Qg4# ) 2. Qe3 Kh5 3. Qg5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "101"]
+[White "heuristic search in 90 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/5K1Q/8/6k1/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe2 Kh4 ( 1... Kh3 2. Kf4 Kh4 3. Qg4# ) 2. Qh2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "101"]
+[White "facts search in 161 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/5K1Q/8/6k1/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe2 Kh4 ( 1... Kh3 2. Kf4 Kh4 3. Qh2# ) 2. Qg4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "102"]
+[White "hash search in 165 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k3/8/8/4K3/8/4R3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke6 Kf8 ( 1... Kd8 2. Rc3 Ke8 3. Rc8# ) 2. Rg3 Ke8 3. Rg8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "102"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k3/8/8/4K3/8/4R3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke6 Kf8 ( 1... Kd8 2. Rc3 Ke8 3. Rc8# ) 2. Rg3 Ke8 3. Rg8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "102"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k3/8/8/4K3/8/4R3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke6 Kf8 ( 1... Kd8 2. Rc3 Ke8 3. Rc8# ) 2. Rg3 Ke8 3. Rg8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "103"]
+[White "hash search in 225 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/8/k7/3K4/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka4 ( 1... Ka2 2. Rd1 Ka3 3. Ra1# ) 2. Rg5 Ka3 3. Ra5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "103"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/8/k7/3K4/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka4 ( 1... Ka2 2. Rd1 Ka3 3. Ra1# ) 2. Rg5 Ka3 3. Ra5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "103"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/8/k7/3K4/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka4 ( 1... Ka2 2. Rd1 Ka3 3. Ra1# ) 2. Rc5 Ka3 3. Ra5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "104"]
+[White "hash search in 88 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3R4/8/8/4K2k/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Rd1 Kh3 3. Rh1# ) 2. Rd5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "104"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3R4/8/8/4K2k/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Rd1 Kh3 3. Rh1# ) 2. Rd5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "104"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3R4/8/8/4K2k/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Rd1 Kh3 3. Rh1# ) 2. Rd5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "105"]
+[White "hash search in 123 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4K3/7k/8/1R6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Re1 Kh3 3. Rh1# ) 2. Rb5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "105"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4K3/7k/8/1R6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Re1 Kh3 3. Rh1# ) 2. Rb5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "105"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4K3/7k/8/1R6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Rf1 Kh3 3. Rh1# ) 2. Rb5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "106"]
+[White "hash search in 234 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4K3/6k1/8/8/5Q2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg2+ Kh5 ( 1... Kh4 2. Kf5 Kh5 3. Qh1# ) 2. Kf5 Kh6 ( 2... Kh4 3. Qg4# ) 3. Qg6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "106"]
+[White "heuristic search in 57 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4K3/6k1/8/8/5Q2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg2+ Kh5 ( 1... Kh4 2. Kf5 Kh5 3. Qh1# ) 2. Kf5 Kh6 ( 2... Kh4 3. Qg4# ) 3. Qg6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "106"]
+[White "facts search in 144 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4K3/6k1/8/8/5Q2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg2+ Kh5 ( 1... Kh4 2. Kf5 Kh5 3. Qh3# ) 2. Kf5 Kh6 ( 2... Kh4 3. Qg4# ) 3. Qg6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "107"]
+[White "heuristic search in 29 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3k4/1K6/8/5Q2/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe5 Kd8 ( 1... Kc8 2. Qc7# ) 2. Kc6 Kc8 3. Qc7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "108"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/k7/3K4/4R3/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc4 Ka5 ( 1... Ka3 2. Rh2 Ka4 3. Ra2# ) 2. Re6 Ka4 3. Ra6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "108"]
+[White "facts search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/k7/3K4/4R3/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc4 Ka5 ( 1... Ka3 2. Rc2 Ka4 3. Ra2# ) 2. Re6 Ka4 3. Ra6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "109"]
+[White "hash search in 179 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k7/3K4/8/8/3R4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rd3 Ka5 3. Ra3# ) 2. Rd7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "109"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k7/3K4/8/8/3R4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rd3 Ka5 3. Ra3# ) 2. Rd7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "109"]
+[White "facts search in 52 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/k7/3K4/8/8/3R4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc5 Ka6 ( 1... Ka4 2. Rd3 Ka5 3. Ra3# ) 2. Rd7 Ka5 3. Ra7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "110"]
+[White "heuristic search in 30 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3Q4/8/8/8/K7/2k5/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd4 Kc1 ( 1... Kb1 2. Qd1# ) 2. Kb3 Kb1 3. Qb2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "110"]
+[White "facts search in 244 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3Q4/8/8/8/K7/2k5/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd4 Kc1 ( 1... Kb1 2. Qb2# ) 2. Kb3 Kb1 3. Qg1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "111"]
+[White "hash search in 125 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/3K4/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Kb3 Kb1 3. Rd1# ) ( 1... Ka1 2. Kc2 Ka2 3. Ra5# ) 2. Rd1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "111"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/3K4/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Kb3 Kb1 3. Rd1# ) ( 1... Ka1 2. Kc2 Ka2 3. Ra5# ) 2. Rd1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "111"]
+[White "facts search in 29 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/3K4/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kc1 2. Kb3 Kb1 3. Rd1# ) ( 1... Ka1 2. Kc2 Ka2 3. Ra5# ) 2. Rd1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "112"]
+[White "hash search in 253 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3K4/1k6/8/8/3Q4/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd6 Ka8 ( 1... Ka7 2. Kc8 Ka8 3. Qb8# ) 2. Kc7 Ka7 3. Qa3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "112"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3K4/1k6/8/8/3Q4/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd6 Ka8 ( 1... Ka7 2. Kc8 Ka8 3. Qb8# ) 2. Kc7 Ka7 3. Qa3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "113"]
+[White "hash search in 174 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/1Q6/8/6k1/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg6+ Kh4 ( 1... Kh3 2. Kf3 Kh4 ( 2... Kh2 3. Qg2# ) 3. Qg4# ) 2. Kf3 Kh3 3. Qh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "113"]
+[White "heuristic search in 33 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/1Q6/8/6k1/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg6+ Kh4 ( 1... Kh3 2. Kf3 Kh4 ( 2... Kh2 3. Qg2# ) 3. Qg4# ) 2. Kf3 Kh3 3. Qh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "113"]
+[White "facts search in 230 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/1Q6/8/6k1/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg6+ Kh4 ( 1... Kh3 2. Kf3 Kh4 ( 2... Kh2 3. Qg2# ) 3. Qg4# ) 2. Kf3 Kh3 3. Qh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "114"]
+[White "hash search in 36 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3K1R2/8/8/k7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kb1 2. Ra4 Kc1 3. Ra1# ) 2. Rf1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "114"]
+[White "heuristic search in 25 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3K1R2/8/8/k7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kb1 2. Ra4 Kc1 3. Ra1# ) 2. Rf1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "114"]
+[White "facts search in 29 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3K1R2/8/8/k7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kc3 Ka2 ( 1... Kb1 2. Ra4 Kc1 3. Ra1# ) 2. Rf1 Ka3 3. Ra1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "115"]
+[White "hash search in 15 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3R4/8/8/8/7k/4K3/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Rd1 Kh3 3. Rh1# ) 2. Rd5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "115"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3R4/8/8/8/7k/4K3/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Rd1 Kh3 3. Rh1# ) 2. Rd5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "115"]
+[White "facts search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3R4/8/8/8/7k/4K3/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf3 Kh4 ( 1... Kh2 2. Rd1 Kh3 3. Rh1# ) 2. Rd5 Kh3 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "116"]
+[White "hash search in 64 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5k2/7K/8/4Q3/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe5 Kg8 ( 1... Kf8 2. Kg6 Kg8 3. Qe8# ) 2. Qe8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "116"]
+[White "heuristic search in 31 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5k2/7K/8/4Q3/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe5 Kg8 ( 1... Kf8 2. Kg6 Kg8 3. Qe8# ) 2. Qe8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "116"]
+[White "facts search in 245 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/5k2/7K/8/4Q3/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qe5 Kg8 ( 1... Kf8 2. Kg6 Kg8 3. Qb8# ) 2. Qg7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "117"]
+[White "hash search in 185 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/K6Q/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf7 Kd8 ( 1... Kb8 2. Kb6 Kc8 ( 2... Ka8 3. Qf8# ) 3. Qe8# ) 2. Kb6 Kc8 3. Qe8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "117"]
+[White "heuristic search in 51 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/K6Q/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf7 Kd8 ( 1... Kb8 2. Kb6 Kc8 ( 2... Ka8 3. Qf8# ) 3. Qe8# ) 2. Kb6 Kc8 3. Qe8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "117"]
+[White "facts search in 252 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k5/8/8/K6Q/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qf7 Kd8 ( 1... Kb8 2. Kb6 Kc8 ( 2... Ka8 3. Qf8# ) 3. Qc7# ) 2. Kb6 Kc8 3. Qc7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "118"]
+[White "hash search in 183 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/8/8/Q7/5k2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke4 Kg1 ( 1... Ke1 2. Ke3 Kf1 ( 2... Kd1 3. Qb1# ) 3. Qf2# ) 2. Kf3 Kh1 ( 2... Kf1 3. Qb1# ) 3. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "118"]
+[White "heuristic search in 135 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/8/8/Q7/5k2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke4 Kg1 ( 1... Ke1 2. Ke3 Kf1 ( 2... Kd1 3. Qb1# ) 3. Qf2# ) 2. Kf3 Kh1 ( 2... Kf1 3. Qb1# ) 3. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "118"]
+[White "facts search in 12 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/3K4/8/8/Q7/5k2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Ke4 Kg1 ( 1... Ke1 2. Ke3 Kf1 ( 2... Kd1 3. Qd2# ) 3. Qf2# ) 2. Kf3 Kh1 ( 2... Kf1 3. Qa1# ) 3. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "119"]
+[White "hash search in 40 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/3K4/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb8 Kd1 3. Rb1# ) 2. Rf8 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "119"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/3K4/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb8 Kd1 3. Rb1# ) 2. Rf8 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "119"]
+[White "facts search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/3K4/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd3 Ke1 ( 1... Kc1 2. Rb8 Kd1 3. Rb1# ) 2. Rf8 Kd1 3. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "120"]
+[White "heuristic search in 101 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/1k1K4/8/4Q3 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb1+ Ka4 ( 1... Ka3 2. Kc4 Ka4 3. Qa2# ) 2. Kc4 Ka5 ( 2... Ka3 3. Qa1# ) 3. Qb5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "120"]
+[White "facts search in 151 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/1k1K4/8/4Q3 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb1+ Ka4 ( 1... Ka3 2. Kc4 Ka4 3. Qa2# ) 2. Kc4 Ka5 ( 2... Ka3 3. Qb3# ) 3. Qb5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "121"]
+[White "hash search in 218 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2K5/8/1k6/8/8/8/Q7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd5 Ka7 ( 1... Ka6 2. Kc7 Ka7 3. Qb7# ) 2. Qb5 Ka8 3. Qa6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "121"]
+[White "heuristic search in 77 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2K5/8/1k6/8/8/8/Q7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd5 Ka7 ( 1... Ka6 2. Kc7 Ka7 3. Qb7# ) 2. Qa5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "121"]
+[White "facts search in 226 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2K5/8/1k6/8/8/8/Q7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qd5 Ka7 ( 1... Ka6 2. Kc7 Ka7 3. Qa2# ) 2. Qb7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "122"]
+[White "hash search in 228 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3k4/8/8/3K4/1R6/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Ke8 ( 1... Kc8 2. Rb3 Kd8 3. Rb8# ) 2. Rf4 Kd8 3. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "122"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3k4/8/8/3K4/1R6/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Ke8 ( 1... Kc8 2. Rb3 Kd8 3. Rb8# ) 2. Rf4 Kd8 3. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "122"]
+[White "facts search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3k4/8/8/3K4/1R6/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Ke8 ( 1... Kc8 2. Rb6 Kd8 3. Rb8# ) 2. Rf4 Kd8 3. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "123"]
+[White "heuristic search in 138 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/2Q5/8/8/7K/8/5k2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qc2 Kg1 ( 1... Ke1 2. Kg3 Kf1 3. Qf2# ) 2. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "123"]
+[White "facts search in 215 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/2Q5/8/8/7K/8/5k2 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qc2 Kg1 ( 1... Ke1 2. Kg3 Kf1 3. Qf2# ) 2. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "124"]
+[White "hash search in 80 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4Q3/8/5k1K/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kh3 Kg1 ( 1... Kf1 2. Kg3 Kg1 3. Qe1# ) 2. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "124"]
+[White "heuristic search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4Q3/8/5k1K/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kh3 Kg1 ( 1... Kf1 2. Kg3 Kg1 3. Qe1# ) 2. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "124"]
+[White "facts search in 231 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4Q3/8/5k1K/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kh3 Kg1 ( 1... Kf1 2. Kg3 Kg1 3. Qb1# ) 2. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "125"]
+[White "heuristic search in 8 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4K3/6k1/8/Q7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg2+ Kh5 ( 1... Kh4 2. Kf5 Kh5 3. Qh1# ) 2. Kf5 Kh6 ( 2... Kh4 3. Qg4# ) 3. Qg6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "125"]
+[White "facts search in 167 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4K3/6k1/8/Q7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qg2+ Kh5 ( 1... Kh4 2. Kf5 Kh5 3. Qh3# ) 2. Kf5 Kh6 ( 2... Kh4 3. Qg4# ) 3. Qg6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "126"]
+[White "hash search in 218 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3k4/8/8/4K3/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Ke8 ( 1... Kc8 2. Rb1 Kd8 3. Rb8# ) 2. Rf1 Kd8 3. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "126"]
+[White "heuristic search in 7 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3k4/8/8/4K3/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Ke8 ( 1... Kc8 2. Rb1 Kd8 3. Rb8# ) 2. Rf1 Kd8 3. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "126"]
+[White "facts search in 67 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3k4/8/8/4K3/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kd6 Ke8 ( 1... Kc8 2. Rb1 Kd8 3. Rb8# ) 2. Rf1 Kd8 3. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "127"]
+[White "hash search in 113 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4K3/7k/8/R7/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf7 Kh8 ( 1... Kh6 2. Rb5 Kh7 3. Rh5# ) 2. Rg5 Kh7 3. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "127"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4K3/7k/8/R7/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf7 Kh8 ( 1... Kh6 2. Rb5 Kh7 3. Rh5# ) 2. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "127"]
+[White "facts search in 4 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4K3/7k/8/R7/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Kf7 Kh8 ( 1... Kh6 2. Rf5 Kh7 3. Rh5# ) 2. Rh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "128"]
+[White "heuristic search in 140 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2Q5/8/8/8/k7/3K4/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "3"]
+
+1. Qb7 Ka5 ( 1... Ka3 2. Kc3 Ka4 ( 2... Ka2 3. Qb2# ) 3. Qb4# ) 2. Kc4 Ka4 3. Qb4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "129"]
+[White "heuristic search in 9 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5K2/3Q4/8/7k/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qg7 Kh4 2. Qg2 Kh5 3. Kg7 Kh4 4. Kf6 Kh5 5. Qh3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "133"]
+[White "heuristic search in 56 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3k1K2/8/8/8/Q7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qc4 Kd7 2. Qc5 Ke8 ( 2... Kd8 3. Ke6 Ke8 4. Qe7# ) 3. Qe7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "135"]
+[White "heuristic search in 52 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/4k3/8/5K2/3Q4/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qd8 Kf7 2. Kf5 Kg7 3. Qe8 Kh7 ( 3... Kh6 4. Qg6# ) 4. Kf6 Kh6 5. Qg6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "137"]
+[White "heuristic search in 204 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/4Q3/8/5k1K w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qe4 Kf2 2. Kh2 Kf1 3. Kg3 Kg1 4. Qe1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "138"]
+[White "heuristic search in 187 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "Q7/8/8/8/3K4/7k/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qg8 Kh4 ( 1... Kh2 2. Ke4 Kh3 ( 2... Kh1 3. Kf3 Kh2 4. Qg2# ) 3. Kf3 Kh4 ( 3... Kh2 4. Qg2# ) 4. Qg4# ) 2. Ke4 Kh5 ( 2... Kh3 3. Kf3 Kh4 ( 3... Kh2 4. Qg2# ) 4. Qg4# ) 3. Kf5 Kh6 ( 3... Kh4 4. Qg4# ) 4. Qh8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "139"]
+[White "heuristic search in 218 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/Q7/K3k3 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qg2 Kd1 2. Kb2 Ke1 3. Kc3 Kd1 4. Qf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "140"]
+[White "heuristic search in 9 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k2K2/8/8/8/Q7/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qa7 Kd8 2. Kf7 Kc8 3. Ke6 Kd8 4. Qb8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "143"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/5K1R/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Ke1 Kb1 2. Kd1 Ka1 3. Kc2 Ka2 4. Rh3 Ka1 5. Ra3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "143"]
+[White "facts search in 178 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/5K1R/2k5 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Ke1 Kb1 2. Kd1 Ka1 3. Kc2 Ka2 4. Rh3 Ka1 5. Ra3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "146"]
+[White "heuristic search in 64 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/3k4/1K6/2Q5/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qf5 Ke3 2. Kc3 Ke2 3. Qf4 Ke1 ( 3... Kd1 4. Qf1# ) 4. Kd3 Kd1 5. Qd2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "148"]
+[White "heuristic search in 65 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1Q6/8/8/8/K1k5/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qe5 Kd3 2. Kb3 Kd2 3. Qe4 Kd1 ( 3... Kc1 4. Qc2# ) 4. Kc3 Kc1 5. Qe1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "150"]
+[White "heuristic search in 34 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/K7/2k5/Q7/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qe4 Kd6 2. Kb6 Kd7 3. Qe5 Kd8 ( 3... Kc8 4. Qc7# ) 4. Kc6 Kc8 5. Qc7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "152"]
+[White "heuristic search in 22 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3R4/8/8/8/7K/8/7k/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Rg8 Kh1 2. Kg3 Kg1 3. Rf8 Kh1 4. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "152"]
+[White "facts search in 254 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3R4/8/8/8/7K/8/7k/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Rg8 Kh1 2. Kg3 Kg1 3. Rf8 Kh1 4. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "153"]
+[White "heuristic search in 65 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/2k5/8/2K5/4Q3 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qe5 Kb4 2. Qd5 Ka4 ( 2... Ka3 3. Qb3# ) 3. Kc3 Ka3 4. Qa5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "154"]
+[White "heuristic search in 105 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4Q3/8/2K5/8/8/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qe2 Kc1 ( 1... Ka1 2. Kb5 Kb1 3. Kc4 Kc1 ( 3... Ka1 4. Kb3 Kb1 5. Qe1# ) 4. Kb3 Kb1 5. Qe1# ) 2. Kc5 Kb1 3. Kc4 Kc1 ( 3... Ka1 4. Kb3 Kb1 5. Qe1# ) 4. Kb3 Kb1 5. Qe1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "156"]
+[White "heuristic search in 23 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1R6/8/K7/8/8/8/8/k7 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Ka5 Ka2 2. Ka4 Ka1 3. Kb3 Kb1 4. Rc8 Ka1 5. Rc1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "158"]
+[White "heuristic search in 54 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7K/8/7k/4Q3/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Kg8 Kg6 2. Kf8 Kh7 ( 2... Kh6 3. Kf7 Kh7 4. Qh5# ) 3. Qh5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "158"]
+[White "facts search in 242 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7K/8/7k/4Q3/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Kg8 Kg6 2. Kf8 Kh7 ( 2... Kh6 3. Kf7 Kh7 4. Qh2# ) 3. Qg7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "161"]
+[White "heuristic search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6K1/8/8/8/7k/8/3Q4 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qg1 Kh4 2. Kg6 Kh3 3. Kf5 Kh4 4. Qh2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "161"]
+[White "facts search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6K1/8/8/8/7k/8/3Q4 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qg1 Kh4 2. Kg6 Kh3 3. Kf5 Kh4 4. Qg4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "162"]
+[White "heuristic search in 9 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k1K1/8/Q7/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qa7 Kd8 2. Kf7 Kc8 3. Ke6 Kd8 4. Qb8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "163"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2k1K2R/8/8/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Rh7 Kb8 2. Kd8 Ka8 3. Kc7 Ka7 4. Rh6 Ka8 5. Ra6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "164"]
+[White "heuristic search in 64 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/1Q6/1K1k4/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qf5 Ke3 2. Kc3 Ke2 3. Qf4 Ke1 ( 3... Kd1 4. Qf1# ) 4. Kd3 Kd1 5. Qd2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "165"]
+[White "heuristic search in 23 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/R7/8/8/8/8/3K1k2 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Ra2 Kg1 2. Ke1 Kh1 3. Kf2 Kh2 4. Ra3 Kh1 5. Rh3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "167"]
+[White "heuristic search in 87 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/Q2K4/8/8/8/7k/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qg1 Kh4 2. Ke6 Kh5 ( 2... Kh3 3. Kf5 Kh4 4. Qh2# ) 3. Kf5 Kh6 ( 3... Kh4 4. Qh2# ) 4. Qg6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "168"]
+[White "heuristic search in 55 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3Q4/8/8/4k3/8/4K3/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qd7 Kf6 2. Kf4 Kg6 3. Qe7 Kh6 ( 3... Kh5 4. Qg5# ) 4. Kf5 Kh5 5. Qg5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "171"]
+[White "heuristic search in 180 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7R/8/8/8/8/8/8/1k1K4 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Rh2 Ka1 2. Kc2 Ka2 3. Rh3 Ka1 4. Ra3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "172"]
+[White "heuristic search in 28 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "5Q2/8/8/8/8/8/6K1/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qf2 Kc1 2. Qa2 Kd1 3. Kf2 Kc1 4. Ke3 Kd1 5. Qb1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "173"]
+[White "heuristic search in 30 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1K6/3k4/Q7/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qf6 Ke8 2. Kb7 Kd7 3. Qe5 Kd8 4. Kc6 Kc8 5. Qc7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "174"]
+[White "heuristic search in 29 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "K3k3/8/8/8/8/2Q5/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qg7 Kd8 2. Kb7 Ke8 3. Kc6 Kd8 4. Qf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "176"]
+[White "heuristic search in 59 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2Q5/8/8/8/8/3k1K2/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qc5 Kd2 2. Qc4 Ke1 ( 2... Kd1 3. Ke3 Ke1 4. Qe2# ) 3. Qc1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "183"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7R/8/8/8/8/8/8/2k1K3 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Rh2 Kb1 2. Kd1 Ka1 3. Kc2 Ka2 4. Rh3 Ka1 5. Ra3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "185"]
+[White "heuristic search in 55 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4k3/8/3Q1K2/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qd7 Kf6 2. Kf4 Kg6 3. Qe7 Kh6 ( 3... Kh5 4. Qg5# ) 4. Kf5 Kh5 5. Qg5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "188"]
+[White "heuristic search in 4 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/2k5/8/1K5Q/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qd7 Kb6 2. Kb4 Ka6 3. Kc5 Ka5 4. Qb5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "188"]
+[White "facts search in 145 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/2k5/8/1K5Q/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qd7 Kb6 2. Kb4 Ka6 3. Kc5 Ka5 4. Qa7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "189"]
+[White "heuristic search in 58 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/3K4/8/4k3/8/3Q4/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Ke7 Kf4 2. Kf6 Kg4 3. Qe3 Kh5 ( 3... Kh4 4. Kf5 Kh5 5. Qg5# ) 4. Qh3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "192"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "1k6/8/8/8/1K6/8/8/3Q4 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qd7 Ka8 2. Kc5 Kb8 3. Kc6 Ka8 4. Qb7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "193"]
+[White "heuristic search in 8 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "6K1/8/5k2/8/8/8/8/3Q4 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qd5 Ke7 ( 1... Kg6 2. Qe5 Kh6 3. Kf7 Kh7 4. Qh5# ) 2. Kg7 Ke8 3. Kf6 Kf8 4. Qf7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "194"]
+[White "heuristic search in 22 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/k7/8/8/K7/8/1R6 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Ka4 Ka7 2. Ka5 Ka8 3. Kb6 Kb8 4. Rc1 Ka8 5. Rc8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "194"]
+[White "facts search in 166 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/k7/8/8/K7/8/1R6 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Ka4 Ka7 2. Ka5 Ka8 3. Kb6 Kb8 4. Rc1 Ka8 5. Rc8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "195"]
+[White "heuristic search in 22 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/k7/8/K7/8/8/2R5 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Rb1 Ka7 2. Ka5 Ka8 3. Kb6 Kb8 4. Rc1 Ka8 5. Rc8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "196"]
+[White "heuristic search in 31 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/Q1K5/8/3k4/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qe1 Kc2 2. Kc4 Kb2 3. Qd1 Ka3 ( 3... Ka2 4. Kc3 Ka3 5. Qb3# ) 4. Qa1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "199"]
+[White "facts search in 220 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/5k2/3Q3K w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qd3 Ke1 2. Kh2 Kf2 3. Qe4 Kf1 4. Kg3 Kg1 5. Qb1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "201"]
+[White "heuristic search in 4 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6K1/8/5k2/8/8/3Q4/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qe3 Kg4 2. Kg6 Kh4 3. Kf5 Kh5 4. Qg5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "201"]
+[White "facts search in 127 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6K1/8/5k2/8/8/3Q4/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qe3 Kg4 2. Kg6 Kh4 3. Kf5 Kh5 4. Qh3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "202"]
+[White "heuristic search in 79 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6R1/8/6K1/8/8/8/7k w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Kf4 Kh2 2. Kf3 Kh3 ( 2... Kh1 3. Kf2 Kh2 4. Rh7# ) 3. Rh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "202"]
+[White "facts search in 210 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6R1/8/6K1/8/8/8/7k w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Kf4 Kh2 2. Kf3 Kh3 ( 2... Kh1 3. Kf2 Kh2 4. Rh7# ) 3. Rh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "203"]
+[White "heuristic search in 22 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "2R5/8/8/8/7K/8/7k/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Rg8 Kh1 2. Kg3 Kg1 3. Rf8 Kh1 4. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "205"]
+[White "heuristic search in 65 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/4Q3/2k5/8/3K4/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Kc2 Kb4 2. Qd5 Ka4 ( 2... Ka3 3. Qb3# ) 3. Kc3 Ka3 4. Qa5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "210"]
+[White "heuristic search in 57 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/1Q6/3k1K2/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Kf3 Kc3 2. Ke3 Kc2 3. Qb4 Kd1 ( 3... Kc1 4. Kd3 Kd1 5. Qb1# ) 4. Qd2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "212"]
+[White "heuristic search in 67 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/3Q4/8/7k/3K4/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qg6 Kh3 2. Ke3 Kh4 ( 2... Kh2 3. Kf3 Kh3 ( 3... Kh1 4. Qg2# ) 4. Qh7# ) 3. Kf3 Kh3 4. Qh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "215"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/KQ6/4k3 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qg2 Kd1 2. Kb2 Ke1 3. Kc3 Kd1 4. Qf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "218"]
+[White "heuristic search in 22 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/R2K4/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Ke1 Kh1 2. Kf2 Kh2 3. Ra3 Kh1 4. Rh3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "218"]
+[White "facts search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/R2K4/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Ke1 Kh1 2. Kf2 Kh2 3. Ra3 Kh1 4. Rh3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "219"]
+[White "heuristic search in 62 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/1K6/3k4/6Q1/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qf4 Ke6 2. Kc6 Ke7 3. Qf5 Ke8 ( 3... Kd8 4. Qf8# ) 4. Kd6 Kd8 5. Qd7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "224"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/5k2/1Q6/6K1/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qe7 Kg6 2. Kg4 Kh6 3. Kf5 Kh5 4. Qg5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "224"]
+[White "facts search in 106 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/5k2/1Q6/6K1/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qe7 Kg6 2. Kg4 Kh6 3. Kf5 Kh5 4. Qh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "226"]
+[White "heuristic search in 160 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "Q7/8/8/3K4/8/8/8/6k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qa2 Kh1 ( 1... Kf1 2. Ke4 Kg1 ( 2... Ke1 3. Ke3 Kf1 ( 3... Kd1 4. Qb1# ) 4. Qf2# ) 3. Kf3 Kh1 ( 3... Kf1 4. Qb1# ) 4. Qg2# ) 2. Ke4 Kg1 3. Kf3 Kh1 ( 3... Kf1 4. Qb1# ) 4. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "232"]
+[White "heuristic search in 9 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/Q7/7K/8/8/7k/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qg1 Kh4 2. Kg6 Kh3 3. Kf5 Kh4 4. Qh2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "235"]
+[White "facts search in 26 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "k3K3/8/8/8/8/8/1R6/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Kd7 Ka7 2. Kc6 Ka8 ( 2... Ka6 3. Ra2# ) 3. Kc7 Ka7 4. Ra2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "236"]
+[White "heuristic search in 4 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/7R/1k2K3 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Kd1 Ka1 2. Kc2 Ka2 3. Rh3 Ka1 4. Ra3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "236"]
+[White "facts search in 177 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/7R/1k2K3 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Kd1 Ka1 2. Kc2 Ka2 3. Rh3 Ka1 4. Ra3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "238"]
+[White "heuristic search in 4 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4k3/2K5/8/8/8/8/Q7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qf2 Ke7 2. Qf5 Ke8 3. Kd6 Kd8 4. Qd7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "241"]
+[White "heuristic search in 35 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "4K3/8/4k3/8/8/2Q5/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qd4 Kf5 2. Kf7 Kg5 3. Qe4 Kh6 ( 3... Kh5 4. Kf6 Kh6 5. Qg6# ) 4. Qg6# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "242"]
+[White "facts search in 57 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/K7/8/8/4R3/k7 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Kb4 Kb1 2. Kc3 Kc1 ( 2... Ka1 3. Kb3 Kb1 4. Re1# ) 3. Re1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "244"]
+[White "heuristic search in 23 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "3R4/8/8/7K/8/7k/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Rg8 Kh2 2. Kh4 Kh1 3. Kg3 Kg1 4. Rf8 Kh1 5. Rf1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "253"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "7k/8/8/8/8/6K1/8/6R1 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Kh4 Kh7 2. Kh5 Kh8 3. Kg6 Kg8 4. Rf1 Kh8 5. Rf8# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "255"]
+[White "heuristic search in 22 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/R7/8/8/8/8/8/4K1k1 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Ra2 Kh1 2. Kf2 Kh2 3. Ra3 Kh1 4. Rh3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "258"]
+[White "heuristic search in 148 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/6Q1/8/7K/8/8/8/3k4 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qb2 Ke1 2. Kg4 Kf1 ( 2... Kd1 3. Kf3 Ke1 4. Qe2# ) 3. Kf3 Kg1 ( 3... Ke1 4. Qe2# ) 4. Qg2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "260"]
+[White "heuristic search in 37 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/5k2/7K/8/3Q4 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qd5 Ke3 2. Kg3 Ke2 3. Qd4 Kf1 ( 3... Ke1 4. Kf3 Kf1 5. Qf2# ) 4. Qd1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "262"]
+[White "heuristic search in 123 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7Q/8/k7/8/8/4K3 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qb6 Ka3 2. Kd1 Ka4 ( 2... Ka2 3. Kc2 Ka3 ( 3... Ka1 4. Qa6# ) 4. Qa5# ) 3. Kc2 Ka3 4. Qa5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "264"]
+[White "heuristic search in 31 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/5k2/3K4/4Q3/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qh5 Kg3 2. Ke3 Kg2 3. Qh4 Kg1 ( 3... Kf1 4. Qh1# ) 4. Kf3 Kf1 5. Qh1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "265"]
+[White "heuristic search in 198 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "6Q1/8/8/4K3/8/8/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qg2 Kc1 ( 1... Ka1 2. Kd4 Kb1 3. Kc3 Kc1 ( 3... Ka1 4. Qb2# ) 4. Qh1# ) 2. Kd4 Kd1 ( 2... Kb1 3. Kc3 Kc1 ( 3... Ka1 4. Qb2# ) 4. Qh1# ) 3. Kd3 Ke1 ( 3... Kc1 4. Qc2# ) 4. Qg1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "267"]
+[White "heuristic search in 8 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "Q4K2/8/8/8/7k/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qg2 Kh5 2. Kg7 Kh4 3. Kf6 Kh5 4. Qh3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "269"]
+[White "heuristic search in 6 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/7Q/8/8/2K2k2 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qh2 Ke1 2. Kc2 Kf1 3. Kd3 Ke1 4. Qe2# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "273"]
+[White "heuristic search in 22 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/K7/8/k7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Rb8 Ka1 2. Kb3 Kb1 3. Rc8 Ka1 4. Rc1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "273"]
+[White "facts search in 220 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "R7/8/8/8/K7/8/k7/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Rb8 Ka1 2. Kb3 Kb1 3. Rc8 Ka1 4. Rc1# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "276"]
+[White "heuristic search in 254 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/k7/8/1R1K4/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Kc5 Ka7 ( 1... Ka5 2. Rf4 Ka6 3. Rf7 Ka5 4. Ra7# ) 2. Kc6 Ka8 ( 2... Ka6 3. Ra4# ) 3. Kc7 Ka7 4. Ra4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "276"]
+[White "facts search in 103 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/k7/8/1R1K4/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Kc5 Ka7 ( 1... Ka5 2. Rh4 Ka6 3. Rh7 Ka5 4. Ra7# ) 2. Kc6 Ka8 ( 2... Ka6 3. Ra4# ) 3. Kc7 Ka7 4. Ra4# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "277"]
+[White "heuristic search in 5 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/8/5k2/8/5K2/8/4Q3 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qe7 Kg6 2. Kg4 Kh6 3. Kf5 Kh5 4. Qg5# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "278"]
+[White "heuristic search in 58 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/4K3/8/4k3/8/8/8/1Q6 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qd3 Kf4 2. Kf6 Kg4 3. Qe3 Kh5 ( 3... Kh4 4. Kf5 Kh5 5. Qg5# ) 4. Qh3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "280"]
+[White "heuristic search in 93 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "6Q1/8/6K1/8/8/8/8/7k w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Kf5 Kh2 2. Kf4 Kh3 ( 2... Kh1 3. Kf3 Kh2 4. Qg2# ) 3. Qg3# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "283"]
+[White "heuristic search in 139 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/4K3/k7/8/8/8/6Q1/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qb2 Ka7 ( 1... Ka5 2. Kd6 Ka6 ( 2... Ka4 3. Kc5 Ka5 4. Qa3# ) 3. Kc6 Ka7 ( 3... Ka5 4. Qa3# ) 4. Qb7# ) 2. Kd6 Ka8 ( 2... Ka6 3. Kc6 Ka7 ( 3... Ka5 4. Qa3# ) 4. Qb7# ) 3. Kc6 Ka7 4. Qb7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "284"]
+[White "heuristic search in 171 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "Q7/8/8/3K4/7k/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "4"]
+
+1. Qg8 Kh5 ( 1... Kh3 2. Ke4 Kh4 ( 2... Kh2 3. Kf3 Kh3 ( 3... Kh1 4. Qg2# ) 4. Qh7# ) 3. Kf4 Kh5 ( 3... Kh3 4. Qg3# ) 4. Qh7# ) 2. Ke4 Kh6 ( 2... Kh4 3. Kf4 Kh5 ( 3... Kh3 4. Qg3# ) 4. Qh7# ) 3. Kf4 Kh5 4. Qh7# 1-0
+
+[Event "Chess Weight Lab 09"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "286"]
+[White "heuristic search in 63 nodes"]
+[Black "All replies"]
+[Result "1-0"]
+[FEN "8/8/7Q/8/3k4/8/3K4/8 w - - 0 1"]
+[SetUp "1"]
+[Depth "5"]
+
+1. Qe6 Kc5 2. Kc3 Kb5 3. Qd6 Ka5 ( 3... Ka4 4. Qa6# ) 4. Kc4 Ka4 5. Qa6# 1-0

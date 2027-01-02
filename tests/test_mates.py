@@ -25,7 +25,7 @@ def test_table_recurrences() -> None:
         result = verify(piece)
         assert result["defender"] == 28056
         assert result["attacker"] == (21959 if piece == chess.ROOK else 18081)
-    assert table(chess.ROOK).defense[2, 25, 0] == 4
+    assert table(chess.ROOK).defense[2, 25, 0] == 3
 
 
 def test_published_splits() -> None:

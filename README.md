@@ -2,6 +2,41 @@
 
 Can a language model learn a chess skill through repeated weight edits? We test this on Qwen3-1.7B and publish the positions and model decisions for each experiment.
 
+## Experiment 09 · Can frozen weights solve deeper mates?
+
+[Paper (PDF)](paper/thinking/main.pdf) · [LaTeX](paper/thinking/main.tex) · [Study plan](https://github.com/mujakayadan/chess-weight-lab/issues/28) · [Puzzles and traces](thinking/) · [414 search proofs (PGN)](thinking/proofs.pgn?raw=true)
+
+**Repeating the last three Qwen blocks lost all 13 mate-in-three solutions.** Neither frozen Experiment 8 readout completed a mate in four or five at any budget. The table shows the readout given immediate move consequences. We held both the backbone and the scoring weights fixed. This tests a specific internal loop without training it for recurrence.
+
+| Decoder passes through blocks 25–27 | Mate in one / 48 | Mate in two / 48 | Mate in three / 128 | Mate in four or five / 158 |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 48 | 38 | 13 | 0 |
+| 2 | 23 | 0 | 0 | 0 |
+| 4 | 0 | 0 | 0 | 0 |
+| 8 | 7 | 0 | 0 | 0 |
+
+**External search helped.** We gave a recursive solver the deadline and required a proof against every defense. Expanding 32, 64, 128 and 256 White positions solved 3, 4, 7 and 16 of the 158 new puzzles with Qwen ordering the moves. A rule favoring fewer legal replies solved 35, 51, 60 and 70. Hash order solved zero. The budgets match position counts. Elapsed time varies. The new solution trees exclude all training and validation positions under board symmetries. They share continuations with the earlier test set.
+
+### Reproduce Experiment 09
+
+The CPU audit regenerates the puzzle set, checks the one-pass decisions and replays all search budgets. The first 128 PGN round numbers follow the Experiment 8 mates in three. Rounds 129–286 follow [roots.json](thinking/roots.json). Each successful ordering has a separate game. Try round 199 for a mate in five found only by the Qwen-ordered search.
+
+```sh
+uv sync --locked
+uv run --frozen python -m chess_weight_lab.mate_table
+uv run --frozen python -m chess_weight_lab.think_report
+uv run --frozen pytest tests/test_thinking.py
+```
+
+For GPU inference supply the original Experiment 8 files `probe-facts.npy` and `probe-squares.npy` in `results/mates`. The run requires their exact hashes and verifies the one-pass output. Weights stay outside Git. The CPU replay needs neither file.
+
+```sh
+uv run --frozen --extra gpu python -m chess_weight_lab.think results/mates results/thinking
+uv run --frozen python -m chess_weight_lab.think_report results/thinking --write
+```
+
+Answer indices follow hash-ordered moves. Decision nodes use the sorted Experiment 8 tree followed by sorted new nodes. The scores in `ranking.json` follow the sorted one-ply feature tuples in `think_data.vocabulary()`. In `visits.json`, null indicates no proof within 256 expansions. Compile `paper/thinking/figures/scaling.tex` with pdfLaTeX, then `paper/thinking/main.tex` with pdfLaTeX and Biber.
+
 ## Experiment 08 · Can short mates teach mate in three?
 
 [Paper (PDF)](paper/mates/main.pdf) · [LaTeX](paper/mates/main.tex) · [Puzzles and decisions](mates/) · [All 128 solutions (PGN)](mates/solutions.pgn?raw=true) · [13 Qwen solutions (PGN)](mates/proofs.pgn?raw=true)
